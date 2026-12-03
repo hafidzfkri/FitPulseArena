@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.FitPulseArena" parent="Base.Theme.FitPulseArena">
+        <item name="android:windowSplashScreenBackground">@color/fp_bg_obsidian</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_splash_arena_monogram</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
+</resources>

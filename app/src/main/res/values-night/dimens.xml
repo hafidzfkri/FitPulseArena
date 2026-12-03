@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Dark mode cards use tonal contrast (#222623 on #191B19) without stroke outline -->
+    <dimen name="fp_card_stroke_width">0dp</dimen>
+</resources>

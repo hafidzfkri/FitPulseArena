@@ -2,9 +2,20 @@
 <resources>
     <dimen name="fp_screen_margin">20dp</dimen>
     <dimen name="fp_section_gap">24dp</dimen>
-    <dimen name="fp_card_padding">16dp</dimen>
-    <dimen name="fp_card_radius">2dp</dimen>
-    <dimen name="fp_button_radius">4dp</dimen>
+    <dimen name="fp_card_gap">12dp</dimen>
+    <dimen name="fp_card_padding">18dp</dimen>
+    <dimen name="fp_hero_padding">22dp</dimen>
+    <dimen name="fp_card_radius">20dp</dimen>
+    <dimen name="fp_hero_radius">24dp</dimen>
+    <dimen name="fp_card_stroke_width">1dp</dimen>
+    <dimen name="fp_button_height">54dp</dimen>
+    <dimen name="fp_button_radius">16dp</dimen>
+    <dimen name="fp_chip_height">36dp</dimen>
+    <dimen name="fp_chip_radius">18dp</dimen>
+    <dimen name="fp_nav_pill_width">56dp</dimen>
+    <dimen name="fp_nav_pill_height">30dp</dimen>
+    <dimen name="fp_nav_pill_radius">15dp</dimen>
+    <dimen name="fp_touch_target_min">48dp</dimen>
     <dimen name="fp_hairline">1dp</dimen>
     <dimen name="fp_datum_rule">2dp</dimen>
 </resources>

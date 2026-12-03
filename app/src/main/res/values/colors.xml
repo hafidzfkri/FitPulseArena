@@ -1,24 +1,48 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Daylight Mode Palette: Raw Bone Paper & Deep Charcoal Ink (Direction C Print Editorial) -->
+<!-- Light Mode Palette: C - Hybrid (Warm Light #F1EFE8 + Crisp White Cards + Volt Fill #C6F36B) -->
 <resources>
-    <color name="fp_bg_obsidian">#EAE4D8</color>
-    <color name="fp_surface_card">#E1DACB</color>
-    <color name="fp_surface_track">#D6CCB9</color>
-    <color name="fp_rule_hairline">#BFB49F</color>
-    <color name="fp_text_ivory">#1C1A17</color>
+    <!-- Existing token names preserved (do not repurpose) -->
+    <color name="fp_bg_obsidian">#F1EFE8</color>
+    <color name="fp_surface_card">#FFFFFF</color>
+    <color name="fp_surface_track">#E7E5DC</color>
+    <color name="fp_rule_hairline">#E1DED3</color>
+    <color name="fp_text_ivory">#191B19</color>
     <color name="fp_text_secondary">#3D3933</color>
-    <color name="fp_text_muted">#6B6459</color>
-    <color name="fp_accent_volt">#1C1A17</color>
-    <color name="fp_brand_dot">#B87D4B</color>
-    <color name="fp_chart_active">#1C1A17</color>
-    <color name="fp_primary_btn_bg">#1C1A17</color>
-    <color name="fp_primary_btn_fg">#EAE4D8</color>
-    <color name="fp_on_accent">#EAE4D8</color>
-    <color name="fp_ink_dark">#EAE4D8</color>
+    <color name="fp_text_muted">#5E5A52</color>
+    <color name="fp_accent_volt">#191B19</color>
+    <color name="fp_brand_dot">#191B19</color>
+    <color name="fp_chart_active">#C6F36B</color>
+    <color name="fp_primary_btn_bg">#C6F36B</color>
+    <color name="fp_primary_btn_fg">#191B19</color>
+    <color name="fp_on_accent">#FFFFFF</color>
+    <color name="fp_ink_dark">#191B19</color>
     <color name="fp_danger">#B83A3A</color>
-    <color name="fp_nav_bar_bg">#E2DBCD</color>
-
-    <!-- Neutralized legacy aliases -->
-    <color name="fp_accent_amber">#6B6459</color>
+    <color name="fp_nav_bar_bg">#FFFFFF</color>
+    <color name="fp_accent_amber">#5E5A52</color>
     <color name="fp_accent_amber_subtle">#00000000</color>
+
+    <!-- New C - Hybrid Semantic Tokens (Strict >= 4.5:1 text contrast) -->
+    <color name="fp_volt_fill">#C6F36B</color>
+    <color name="fp_on_volt">#191B19</color>
+    <color name="fp_hero_bg">#191B19</color>
+    <color name="fp_on_hero_primary">#EAECE5</color>
+    <color name="fp_on_hero_secondary">#C6CBC5</color>
+    <color name="fp_on_hero_muted">#A4AAA5</color>
+    <color name="fp_hero_bar_inactive">#3D433F</color>
+    <color name="fp_hero_rule">#343A37</color>
+    <color name="fp_on_photo_primary">#EAECE5</color>
+    <color name="fp_on_photo_secondary">#D0D4CE</color>
+    <color name="fp_on_photo_muted">#B4BAB5</color>
+    <color name="fp_chip_bg">#FFFFFF</color>
+    <color name="fp_on_chip">#191B19</color>
+    <color name="fp_chip_on_bg">#191B19</color>
+    <color name="fp_on_chip_on">#C6F36B</color>
+    <color name="fp_tag_soft_volt_bg">#E2F3B8</color>
+    <color name="fp_tag_soft_volt_fg">#23330A</color>
+    <color name="fp_progress_ring_active">#191B19</color>
+    <color name="fp_set_dot_pending">#DCD9CE</color>
+    <color name="fp_switch_track_checked">#191B19</color>
+    <color name="fp_switch_track_unchecked">#DCD9CE</color>
+    <color name="fp_switch_thumb_checked">#C6F36B</color>
+    <color name="fp_switch_thumb_unchecked">#FFFFFF</color>
 </resources>

@@ -1,15 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Sharp 0dp Horizontal Timing Track for Active Workout Rest State (Non-Circular) -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:id="@android:id/background">
         <shape android:shape="rectangle">
+            <corners android:radius="999dp" />
             <solid android:color="@color/fp_surface_track" />
         </shape>
     </item>
     <item android:id="@android:id/progress">
         <scale android:scaleWidth="100%">
             <shape android:shape="rectangle">
-                <solid android:color="@color/fp_accent_volt" />
+                <corners android:radius="999dp" />
+                <solid android:color="@color/fp_progress_ring_active" />
             </shape>
         </scale>
     </item>

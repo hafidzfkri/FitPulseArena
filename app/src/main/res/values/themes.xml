@@ -2,11 +2,12 @@
 <resources>
     <style name="Base.Theme.FitPulseArena" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="colorPrimary">@color/fp_accent_volt</item>
-        <item name="colorOnPrimary">@color/fp_ink_dark</item>
-        <item name="colorSecondary">@color/fp_accent_amber</item>
-        <item name="colorOnSecondary">@color/fp_ink_dark</item>
+        <item name="colorOnPrimary">@color/fp_on_accent</item>
+        <item name="colorSecondary">@color/fp_volt_fill</item>
+        <item name="colorOnSecondary">@color/fp_on_volt</item>
         <item name="colorSurface">@color/fp_surface_card</item>
         <item name="colorOnSurface">@color/fp_text_ivory</item>
+        <item name="colorOutline">@color/fp_rule_hairline</item>
         <item name="android:windowBackground">@color/fp_bg_obsidian</item>
         <item name="android:statusBarColor">@color/fp_bg_obsidian</item>
         <item name="android:navigationBarColor">@color/fp_nav_bar_bg</item>
