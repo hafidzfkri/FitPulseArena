@@ -203,9 +203,17 @@
     <string name="profile_label_default_rest">Default rest</string>
     <string name="profile_switch_auto_rest">Auto-start rest timer</string>
     <string name="profile_switch_confirm_save">Confirm specification changes</string>
-    <string name="profile_btn_save">Save specification</string>
+    <string name="profile_btn_save">Save profile changes</string>
     <string name="profile_btn_edit_short">Edit profile</string>
-    <string name="profile_dialog_edit_title">Edit metrics &amp; identity</string>
+    <string name="profile_metric_height_label">Height</string>
+    <string name="profile_metric_weight_label">Weight</string>
+    <string name="profile_metric_target_label">Target</string>
+    <string name="profile_metric_cm_format">%1$s cm</string>
+    <string name="profile_metric_kg_format">%1$s kg</string>
+    <string name="profile_metric_sessions_format">%1$d sessions</string>
+    <string name="profile_level_xp_format">Level %1$d · %2$d XP</string>
+    <string name="settings_switch_dark_mode">Dark mode</string>
+    <string name="profile_dialog_edit_title">Edit profile &amp; body metrics</string>
     <string name="profile_dialog_goal_title">Weekly training target</string>
     <string name="profile_dialog_focus_title">Target muscle focus</string>
     <string name="profile_dialog_rest_title">Default rest timer</string>
@@ -220,18 +228,18 @@
     <string name="toast_profile_saved">Profile specification saved</string>
 
     <!-- Settings Section -->
-    <string name="settings_section_title">Application</string>
+    <string name="settings_section_title">SETTINGS</string>
     <string name="settings_label_language">Language</string>
     <string name="settings_lang_id">Indonesia</string>
     <string name="settings_lang_en">English</string>
     <string name="settings_label_theme">Theme</string>
     <string name="settings_theme_dark">Obsidian (Dark)</string>
-    <string name="settings_theme_light">Raw Bone (Daylight)</string>
+    <string name="settings_theme_light">Hybrid (Light)</string>
     <string name="settings_label_text_size">Text size</string>
     <string name="settings_size_small">Small</string>
     <string name="settings_size_medium">Medium</string>
     <string name="settings_size_large">Large</string>
-    <string name="settings_switch_reminder">Training schedule reminder</string>
+    <string name="settings_switch_reminder">Workout reminder</string>
     <string name="settings_summary_label">Active configuration</string>
     <string name="settings_summary_format">%1$s   /   %2$s   /   Text %3$s   /   Reminder %4$s</string>
     <string name="settings_short_id">ID</string>

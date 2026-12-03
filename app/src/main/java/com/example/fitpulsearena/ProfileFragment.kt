@@ -11,16 +11,19 @@ import androidx.lifecycle.lifecycleScope
 import com.example.fitpulsearena.databinding.DialogEditProfileBinding
 import com.example.fitpulsearena.databinding.FragmentProfileBinding
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import java.util.Locale
 import kotlinx.coroutines.launch
 
 /**
- * Tab 4 — Concept C: Warm Editorial Header, Interactive Training Tiles, Dark Mini-Map Strip,
- * dan Pengaturan Aplikasi Modern (Praktek_4, 6, 7, & 11).
+ * Tab 4 — Profil C - Hybrid:
+ * Avatar bulat Volt berinisial, nama condensed + bar XP, tiga kartu metrik (Tinggi/Berat/Target),
+ * tombol outline "Ubah profil", dan satu kartu pengaturan dengan MaterialSwitch bertema (Praktek_4, 6, 7, & 11).
  */
 class ProfileFragment : Fragment(R.layout.fragment_profile) {
 
     private var _binding: FragmentProfileBinding? = null
     private val binding get() = _binding!!
+    private var suppressDarkModeSwitchCallback = false
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -31,14 +34,35 @@ class ProfileFragment : Fragment(R.layout.fragment_profile) {
         val settings = SettingsManager(ctx)
         val dao = FitPulseDatabase.getInstance(ctx).fitPulseDao()
 
+        if (savedInstanceState == null) {
+            MotionHelper.revealEntrance(binding.profileContentRoot, baseDurationMs = 220L, translateDp = 8f)
+        }
+
         renderProfileHeaderAndTiles(profilePrefs)
         renderSettingsRows(settings)
         applyDynamicTextScale(settings)
 
-        // 1. Edit Profil & Metrik Tubuh (BMI) melalui Dialog Bersih
-        binding.btnEditProfile.setOnClickListener {
+        // Observe Level & XP for Header Bar
+        viewLifecycleOwner.lifecycleScope.launch {
+            dao.observeAllSessions().collect { sessions ->
+                val snapshot = ProgressionHelper.evaluate(sessions)
+                binding.tvProfileLevelXp.text = getString(
+                    R.string.profile_level_xp_format,
+                    snapshot.currentLevel,
+                    snapshot.totalXp
+                )
+                binding.progressProfileXp.max = snapshot.xpPerLevel
+                binding.progressProfileXp.progress = snapshot.xpInCurrentLevel
+            }
+        }
+
+        // 1. Edit Profil & Metrik Tubuh (BMI) melalui Tombol Outline / Kartu Tinggi & Berat
+        val openEditListener = View.OnClickListener {
             showEditProfileDialog(profilePrefs)
         }
+        binding.btnEditProfile.setOnClickListener(openEditListener)
+        binding.cardProfileHeight.setOnClickListener(openEditListener)
+        binding.cardProfileWeight.setOnClickListener(openEditListener)
 
         // 2. Target Mingguan (2x / 3x / 4x)
         binding.rowWeeklyGoal.setOnClickListener {
@@ -116,7 +140,20 @@ class ProfileFragment : Fragment(R.layout.fragment_profile) {
                 .show()
         }
 
-        // 5. Switch Auto-Start Rest Timer
+        // 5. MaterialSwitch Mode Gelap + Pengingat + Auto-Start Rest
+        binding.swDarkMode.setOnCheckedChangeListener { _, isChecked ->
+            if (suppressDarkModeSwitchCallback) return@setOnCheckedChangeListener
+            val targetTheme = if (isChecked) {
+                SettingsManager.THEME_DARK
+            } else {
+                SettingsManager.THEME_LIGHT
+            }
+            if (settings.getTheme() != targetTheme) {
+                settings.setTheme(targetTheme)
+                SettingsManager.applyAppThemeAndLocale(ctx)
+            }
+        }
+
         binding.swAutoStartRest.setOnCheckedChangeListener { _, isChecked ->
             if (profilePrefs.isAutoStartRestEnabled() != isChecked) {
                 saveQuickTrainingPreference(profilePrefs, autoStartRest = isChecked)
@@ -324,7 +361,22 @@ class ProfileFragment : Fragment(R.layout.fragment_profile) {
         val weeklyGoal = profilePrefs.getWeeklyGoal()
         val restSec = profilePrefs.getDefaultRestSeconds()
 
-        binding.tvProfileAthleteName.text = name
+        binding.tvProfileAthleteName.text = name.uppercase(Locale.getDefault())
+        val initial = name.trim().firstOrNull()?.uppercaseChar()?.toString() ?: "A"
+        binding.tvProfileInitial.text = initial
+
+        binding.tvProfileHeightValue.text = getString(
+            R.string.profile_metric_cm_format,
+            heightStr.ifBlank { "—" }
+        )
+        binding.tvProfileWeightValue.text = getString(
+            R.string.profile_metric_kg_format,
+            weightStr.ifBlank { "—" }
+        )
+        binding.tvWeeklyGoalValue.text = getString(
+            R.string.profile_metric_sessions_format,
+            weeklyGoal
+        )
 
         val bmiVal = ProfileValidator.calculateBmi(
             weightKg = weightStr.toDoubleOrNull() ?: 0.0,
@@ -341,12 +393,7 @@ class ProfileFragment : Fragment(R.layout.fragment_profile) {
         } else {
             getString(R.string.bmi_badge_unset)
         }
-        binding.tvProfileBmiBadge.text = getString(
-            R.string.profile_body_spec_format,
-            weightStr.ifBlank { "—" },
-            heightStr.ifBlank { "—" },
-            bmiFormatted
-        )
+        binding.tvProfileBmiBadge.text = bmiFormatted
 
         val formattedTime = profilePrefs.formatLastUpdated()
         binding.tvProfileLastSaved.text = if (formattedTime != null) {
@@ -354,8 +401,6 @@ class ProfileFragment : Fragment(R.layout.fragment_profile) {
         } else {
             getString(R.string.profile_last_updated_never)
         }
-
-        binding.tvWeeklyGoalValue.text = getString(R.string.profile_row_goal_value, weeklyGoal)
 
         val focusList = buildList {
             if (profilePrefs.isFocusUpper()) add("Upper")
@@ -373,12 +418,17 @@ class ProfileFragment : Fragment(R.layout.fragment_profile) {
     }
 
     private fun renderSettingsRows(settings: SettingsManager) {
+        val isDark = settings.getTheme() == SettingsManager.THEME_DARK
+        suppressDarkModeSwitchCallback = true
+        binding.swDarkMode.isChecked = isDark
+        suppressDarkModeSwitchCallback = false
+
         binding.tvLanguageValue.text = if (settings.getLanguage() == SettingsManager.LANG_EN) {
             "${getString(R.string.settings_lang_en)} ›"
         } else {
             "${getString(R.string.settings_lang_id)} ›"
         }
-        binding.tvThemeValue.text = if (settings.getTheme() == SettingsManager.THEME_LIGHT) {
+        binding.tvThemeValue.text = if (!isDark) {
             "${getString(R.string.settings_short_light)} ›"
         } else {
             "${getString(R.string.settings_short_dark)} ›"
@@ -394,9 +444,9 @@ class ProfileFragment : Fragment(R.layout.fragment_profile) {
     private fun applyDynamicTextScale(settings: SettingsManager) {
         binding.tvProfileAthleteName.setTextSize(
             TypedValue.COMPLEX_UNIT_SP,
-            settings.titleTextSizeSp() + 7f
+            settings.titleTextSizeSp() + 11f
         )
-        binding.tvProfileBmiBadge.setTextSize(
+        binding.tvProfileLevelXp.setTextSize(
             TypedValue.COMPLEX_UNIT_SP,
             settings.bodyTextSizeSp()
         )

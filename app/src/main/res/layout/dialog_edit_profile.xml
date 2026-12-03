@@ -1,30 +1,32 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
     android:paddingHorizontal="20dp"
-    android:paddingTop="12dp"
-    android:paddingBottom="4dp">
+    android:paddingTop="14dp"
+    android:paddingBottom="6dp">
 
     <TextView
         style="@style/TextAppearance.FitPulse.Meta"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:fontFamily="@font/archivo_medium"
         android:text="@string/profile_label_name" />
 
     <EditText
         android:id="@+id/etProfileName"
         style="@style/TextAppearance.FitPulse.Body"
         android:layout_width="match_parent"
-        android:layout_height="46dp"
-        android:layout_marginTop="4dp"
-        android:background="@drawable/bg_surface_card"
+        android:layout_height="@dimen/fp_touch_target_min"
+        android:layout_marginTop="6dp"
+        android:background="@drawable/bg_chip"
         android:hint="@string/profile_hint_name"
         android:importantForAutofill="no"
         android:inputType="textPersonName|textCapWords"
         android:maxLength="40"
-        android:paddingHorizontal="12dp"
+        android:paddingHorizontal="16dp"
         android:textColor="@color/fp_text_ivory"
         android:textColorHint="@color/fp_text_muted" />
 
@@ -32,13 +34,14 @@
         style="@style/TextAppearance.FitPulse.Meta"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
+        android:layout_marginTop="14dp"
+        android:fontFamily="@font/archivo_medium"
         android:text="@string/profile_label_body_metrics" />
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="4dp"
+        android:layout_marginTop="6dp"
         android:orientation="horizontal"
         android:weightSum="2">
 
@@ -46,16 +49,16 @@
             android:id="@+id/etProfileWeight"
             style="@style/TextAppearance.FitPulse.Body"
             android:layout_width="0dp"
-            android:layout_height="46dp"
+            android:layout_height="@dimen/fp_touch_target_min"
             android:layout_marginEnd="6dp"
             android:layout_weight="1"
-            android:background="@drawable/bg_surface_card"
+            android:background="@drawable/bg_chip"
             android:fontFeatureSettings="tnum"
             android:hint="@string/profile_hint_weight"
             android:importantForAutofill="no"
             android:inputType="numberDecimal"
             android:maxLength="5"
-            android:paddingHorizontal="12dp"
+            android:paddingHorizontal="16dp"
             android:textColor="@color/fp_text_ivory"
             android:textColorHint="@color/fp_text_muted" />
 
@@ -63,27 +66,31 @@
             android:id="@+id/etProfileHeight"
             style="@style/TextAppearance.FitPulse.Body"
             android:layout_width="0dp"
-            android:layout_height="46dp"
+            android:layout_height="@dimen/fp_touch_target_min"
             android:layout_marginStart="6dp"
             android:layout_weight="1"
-            android:background="@drawable/bg_surface_card"
+            android:background="@drawable/bg_chip"
             android:fontFeatureSettings="tnum"
             android:hint="@string/profile_hint_height"
             android:importantForAutofill="no"
             android:inputType="numberDecimal"
             android:maxLength="5"
-            android:paddingHorizontal="12dp"
+            android:paddingHorizontal="16dp"
             android:textColor="@color/fp_text_ivory"
             android:textColorHint="@color/fp_text_muted" />
     </LinearLayout>
 
-    <androidx.appcompat.widget.SwitchCompat
+    <com.google.android.material.materialswitch.MaterialSwitch
         android:id="@+id/swConfirmProfileSave"
-        style="@style/TextAppearance.FitPulse.Meta"
+        style="@style/TextAppearance.FitPulse.Body"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="10dp"
+        android:layout_height="52dp"
+        android:layout_marginTop="12dp"
         android:checked="true"
-        android:text="@string/profile_switch_confirm_save" />
+        android:text="@string/profile_switch_confirm_save"
+        android:textColor="@color/fp_text_ivory"
+        app:thumbTint="@color/selector_switch_thumb"
+        app:trackDecorationTint="@android:color/transparent"
+        app:trackTint="@color/selector_switch_track" />
 
 </LinearLayout>
