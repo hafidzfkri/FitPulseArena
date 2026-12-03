@@ -12,8 +12,9 @@ import com.example.fitpulsearena.databinding.FragmentHomeBinding
 import kotlinx.coroutines.launch
 
 /**
- * Tab 1 — Beranda FitPulse Arena (Komposisi I: Editorial Poster & Asymmetric Split Ledger).
- * Fokus langsung pada aksi Mulai Sesi Latihan, konsistensi 7 hari vertikal, dan Tantangan Mingguan.
+ * Tab 1 — Beranda FitPulse Arena (C - Hybrid):
+ * Header sapaan + chip level, kartu hero gelap 24dp dengan foto + scrim tonal,
+ * kartu ring progres mingguan 20dp, dan tiga kartu statistik sejajar.
  */
 class HomeFragment : Fragment(R.layout.fragment_home) {
 
@@ -27,7 +28,7 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
         val dao = FitPulseDatabase.getInstance(requireContext()).fitPulseDao()
 
         if (savedInstanceState == null) {
-            MotionHelper.revealEntrance(binding.homeContentRoot, baseDurationMs = 240L, translateDp = 6f)
+            MotionHelper.revealEntrance(binding.homeContentRoot, baseDurationMs = 220L, translateDp = 8f)
         }
 
         val featured = PresetWorkoutsData.programs.first()
@@ -75,26 +76,17 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
                 val ctx = requireContext()
                 val snapshot = ProgressionHelper.evaluate(sessions)
                 latestWeeklySessionsCount = snapshot.currentWeekSessionCount
-                val weeklyGoal = ProfilePrefsManager(ctx).getWeeklyGoal()
+                val weeklyGoal = ProfilePrefsManager(ctx).getWeeklyGoal().coerceAtLeast(1)
 
-                // 1. Quiet Masthead Level & Total XP
+                // 1. Level Chip
                 binding.tvLevelMeta.text = getString(
                     R.string.home_level_meta_format,
                     snapshot.currentLevel,
                     snapshot.totalXp
                 )
 
-                // 2. Asymmetric Left Column: Monumental Ratio + 7 Vertical Day Ticks
-                binding.tvWeeklyRatio.text = getString(
-                    R.string.home_weekly_ratio_format,
-                    snapshot.currentWeekSessionCount,
-                    weeklyGoal
-                )
-                binding.tvWeeklyCount.text = getString(
-                    R.string.home_weekly_sessions_format,
-                    snapshot.currentWeekSessionCount,
-                    weeklyGoal
-                )
+                // 2. Weekly Ring + Headline + 7-Day Strip
+                updateWeeklySummaryUi(snapshot.currentWeekSessionCount, weeklyGoal)
 
                 val primaryInk = ContextCompat.getColor(ctx, R.color.fp_text_ivory)
                 val mutedInk = ContextCompat.getColor(ctx, R.color.fp_text_muted)
@@ -110,16 +102,12 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
                     }
                 }
 
-                // 3. Asymmetric Right Column: 3-Segment Challenge Rule
-                val activeSegColor = ContextCompat.getColor(
-                    ctx,
-                    if (snapshot.isWeeklyChallengeCompleted) R.color.fp_accent_volt else R.color.fp_text_ivory
-                )
-                val inactiveSegColor = ContextCompat.getColor(ctx, R.color.fp_rule_hairline)
-
+                // 3. Challenge Segments
                 challengeSegments.forEachIndexed { index, segView ->
                     val filled = index < snapshot.weeklyChallengeProgress
-                    segView.setBackgroundColor(if (filled) activeSegColor else inactiveSegColor)
+                    segView.setBackgroundResource(
+                        if (filled) R.drawable.bg_day_tick_active else R.drawable.bg_day_tick_inactive
+                    )
                 }
 
                 if (snapshot.isWeeklyChallengeCompleted) {
@@ -131,8 +119,37 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
                         getString(R.string.home_weekly_challenge_reward)
                     binding.tvChallengeRewardBadge.setTextColor(mutedInk)
                 }
+
+                // 4. Three Side-by-Side Stat Cards
+                binding.tvHomeStatSessions.text = snapshot.totalCompletedWorkouts.toString()
+                binding.tvHomeStatMinutes.text = snapshot.totalDurationMinutes.toString()
+                binding.tvHomeStatXp.text = snapshot.totalXp.toString()
             }
         }
+    }
+
+    private fun updateWeeklySummaryUi(completedThisWeek: Int, weeklyGoal: Int) {
+        val safeGoal = weeklyGoal.coerceAtLeast(1)
+        binding.tvWeeklyRatio.text = getString(
+            R.string.home_weekly_ratio_format,
+            completedThisWeek,
+            safeGoal
+        )
+        binding.tvWeeklyCount.text = getString(
+            R.string.home_weekly_sessions_format,
+            completedThisWeek,
+            safeGoal
+        )
+        val remaining = (safeGoal - completedThisWeek).coerceAtLeast(0)
+        binding.tvChallengeHeadline.text = if (remaining == 0) {
+            getString(R.string.home_weekly_goal_reached_title)
+        } else {
+            getString(R.string.home_weekly_remaining_title_format, remaining)
+        }
+        val ringPermille = ((completedThisWeek.toFloat() / safeGoal.toFloat()) * 1000f)
+            .toInt()
+            .coerceIn(0, 1000)
+        binding.ringWeeklyProgress.progress = ringPermille
     }
 
     override fun onResume() {
@@ -140,23 +157,14 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
         val ctx = requireContext()
         val profilePrefs = ProfilePrefsManager(ctx)
         val settings = SettingsManager(ctx)
-        val goal = profilePrefs.getWeeklyGoal()
+        val goal = profilePrefs.getWeeklyGoal().coerceAtLeast(1)
 
         binding.tvGreeting.text = getString(
             R.string.greeting_named_format,
             profilePrefs.getName()
         )
         binding.tvGreeting.setTextSize(TypedValue.COMPLEX_UNIT_SP, settings.bodyTextSizeSp())
-        binding.tvWeeklyRatio.text = getString(
-            R.string.home_weekly_ratio_format,
-            latestWeeklySessionsCount,
-            goal
-        )
-        binding.tvWeeklyCount.text = getString(
-            R.string.home_weekly_sessions_format,
-            latestWeeklySessionsCount,
-            goal
-        )
+        updateWeeklySummaryUi(latestWeeklySessionsCount, goal)
     }
 
     private fun openWorkoutDetail(workoutId: String) {

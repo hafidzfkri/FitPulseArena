@@ -13,22 +13,27 @@
     <string name="nav_progress">Progres</string>
     <string name="nav_profile">Profil</string>
 
-    <!-- Home Fragment (Composition I: Editorial Poster & Asymmetric Split Ledger) -->
+    <!-- Home Fragment (C - Hybrid) -->
     <string name="home_brand_slash">FITPULSE / ARENA</string>
-    <string name="home_level_meta_default">Lv 01 · 0 XP</string>
-    <string name="home_level_meta_format">Lv %1$02d · %2$d XP</string>
-    <string name="greeting_evening">Malam, Raka</string>
-    <string name="greeting_named_format">Siap berlatih, %1$s</string>
-    <string name="greeting_subtitle">Fokus sesi hari ini</string>
-    <string name="label_todays_program">Fokus latihan saat ini</string>
-    <string name="home_hero_meta_format">%2$d gerakan   /   %1$d mnt</string>
-    <string name="btn_start_workout">Mulai sesi latihan</string>
-    <string name="btn_details">Lihat urutan gerakan</string>
-    <string name="home_weekly_consistency_label">Konsistensi mingguan</string>
-    <string name="home_weekly_ratio_default">00/03</string>
-    <string name="home_weekly_ratio_format">%1$02d/%2$02d</string>
-    <string name="home_weekly_sessions_default">0 / 3 sesi</string>
-    <string name="home_weekly_sessions_format">%1$d dari %2$d sesi selesai</string>
+    <string name="home_level_meta_default">Lv 1</string>
+    <string name="home_level_meta_format">Lv %1$d · %2$d XP</string>
+    <string name="greeting_evening">Selamat malam, Raka</string>
+    <string name="greeting_named_format">Selamat berlatih, %1$s</string>
+    <string name="greeting_subtitle">SIAP LATIHAN?</string>
+    <string name="label_todays_program">HARI INI</string>
+    <string name="home_hero_meta_format">%1$d menit · %2$d gerakan</string>
+    <string name="btn_start_workout">Mulai Latihan</string>
+    <string name="btn_details">Urutan ›</string>
+    <string name="home_weekly_consistency_label">sesi minggu ini</string>
+    <string name="home_weekly_ratio_default">0/3</string>
+    <string name="home_weekly_ratio_format">%1$d/%2$d</string>
+    <string name="home_weekly_sessions_default">Target mingguan menanti.</string>
+    <string name="home_weekly_sessions_format">%1$d dari %2$d sesi selesai minggu ini.</string>
+    <string name="home_weekly_remaining_title_format">Tinggal %1$d sesi lagi</string>
+    <string name="home_weekly_goal_reached_title">Target mingguan tercapai!</string>
+    <string name="home_stat_total_sessions_label">total sesi</string>
+    <string name="home_stat_total_minutes_label">mnt latihan</string>
+    <string name="home_stat_total_xp_label">total XP</string>
     <string name="day_mon">S</string>
     <string name="day_tue">S</string>
     <string name="day_wed">R</string>

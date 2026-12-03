@@ -13,22 +13,27 @@
     <string name="nav_progress">Progress</string>
     <string name="nav_profile">Profile</string>
 
-    <!-- Home Fragment (Composition I) -->
+    <!-- Home Fragment (C - Hybrid) -->
     <string name="home_brand_slash">FITPULSE / ARENA</string>
-    <string name="home_level_meta_default">Lv 01 · 0 XP</string>
-    <string name="home_level_meta_format">Lv %1$02d · %2$d XP</string>
-    <string name="greeting_evening">Evening, Raka</string>
-    <string name="greeting_named_format">Evening, %1$s</string>
-    <string name="greeting_subtitle">Current training focus</string>
-    <string name="label_todays_program">Current training focus</string>
-    <string name="home_hero_meta_format">%2$d exercises   /   %1$d min</string>
-    <string name="btn_start_workout">Start Session</string>
-    <string name="btn_details">View movement order</string>
-    <string name="home_weekly_consistency_label">Weekly consistency</string>
-    <string name="home_weekly_ratio_default">00/03</string>
-    <string name="home_weekly_ratio_format">%1$02d/%2$02d</string>
-    <string name="home_weekly_sessions_default">0 / 3 sessions</string>
-    <string name="home_weekly_sessions_format">%1$d of %2$d sessions done</string>
+    <string name="home_level_meta_default">Lv 1</string>
+    <string name="home_level_meta_format">Lv %1$d · %2$d XP</string>
+    <string name="greeting_evening">Good evening, Raka</string>
+    <string name="greeting_named_format">Ready to train, %1$s</string>
+    <string name="greeting_subtitle">READY TO TRAIN?</string>
+    <string name="label_todays_program">TODAY</string>
+    <string name="home_hero_meta_format">%1$d min · %2$d movements</string>
+    <string name="btn_start_workout">Start Workout</string>
+    <string name="btn_details">Details ›</string>
+    <string name="home_weekly_consistency_label">this week</string>
+    <string name="home_weekly_ratio_default">0/3</string>
+    <string name="home_weekly_ratio_format">%1$d/%2$d</string>
+    <string name="home_weekly_sessions_default">Your weekly target awaits.</string>
+    <string name="home_weekly_sessions_format">%1$d of %2$d sessions completed this week.</string>
+    <string name="home_weekly_remaining_title_format">%1$d more to go</string>
+    <string name="home_weekly_goal_reached_title">Weekly target reached!</string>
+    <string name="home_stat_total_sessions_label">total sessions</string>
+    <string name="home_stat_total_minutes_label">total minutes</string>
+    <string name="home_stat_total_xp_label">total XP</string>
     <string name="day_mon">M</string>
     <string name="day_tue">T</string>
     <string name="day_wed">W</string>
