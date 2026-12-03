@@ -140,14 +140,15 @@
     <string name="summary_share_chooser_title">Bagikan ringkasan latihan lewat</string>
     <string name="toast_no_share_app">Tidak ada aplikasi berbagi yang tersedia</string>
 
-    <!-- Progress Fragment: Dominant Insight, 8-Week Bar Chart & Thoughtful Empty State -->
+    <!-- Progress Fragment: Dark 8-Week Chart Hero Card, 3 Milestone Cards & History Cards -->
     <string name="progress_header_title">PROGRES</string>
-    <string name="progress_header_subtitle">Catatan nyata konsistensi dan volume latihan Anda.</string>
-    <string name="progress_dominant_sessions_format">%1$02d SESI</string>
-    <string name="progress_dominant_sub_format">%1$02d/%2$02d minggu ini   /   %3$d mnt total   /   %4$d set</string>
+    <string name="progress_header_subtitle">8 minggu terakhir</string>
+    <string name="progress_hero_eyebrow">MINGGU INI &amp; TOTAL</string>
+    <string name="progress_dominant_sessions_format">%1$d SESI</string>
+    <string name="progress_dominant_sub_format">%1$d/%2$d minggu ini · %3$d mnt total · %4$d set</string>
     <string name="progress_chart_title">Frekuensi 8 minggu terakhir</string>
     <string name="progress_chart_target_format">Target %1$dx/mgg</string>
-    <string name="progress_level_line_format">Level %1$02d — %2$d / %3$d XP</string>
+    <string name="progress_level_line_format">Level %1$d · %2$d / %3$d XP</string>
     <string name="progress_stat_workouts_val_default">0</string>
     <string name="progress_stat_workouts_label">Total latihan</string>
     <string name="progress_stat_duration_val_default">0 mnt</string>
@@ -163,11 +164,11 @@
     <string name="milestone_weekly_desc">3 sesi / mgg</string>
     <string name="milestone_dedicated_title">Dedicated</string>
     <string name="milestone_dedicated_desc">10 sesi / 25 set</string>
-    <string name="progress_section_history">Buku riwayat sesi</string>
-    <string name="progress_empty_zero_headline">00 SESI TERCATAT</string>
-    <string name="progress_empty_history">Selesaikan sesi pertama Anda untuk mulai merekam grafik konsistensi 8 minggu, akumulasi menit, dan riwayat beban.</string>
-    <string name="progress_empty_cta">Jelajahi program latihan</string>
-    <string name="history_row_meta_format">%1$s   /   %2$d mnt   /   %3$s</string>
+    <string name="progress_section_history">RIWAYAT</string>
+    <string name="progress_empty_zero_headline">0 SESI</string>
+    <string name="progress_empty_history">Selesaikan sesi pertama Anda untuk membuka grafik konsistensi 8 minggu, akumulasi menit, dan riwayat latihan.</string>
+    <string name="progress_empty_cta">Mulai Latihan Pertama</string>
+    <string name="history_row_meta_format">%1$s · %2$d mnt · %3$s</string>
 
     <!-- Profile Fragment: Calm Personal Training Specification Sheet -->
     <string name="profile_header_title">PROFIL</string>

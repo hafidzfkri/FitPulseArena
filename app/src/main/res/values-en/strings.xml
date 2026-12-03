@@ -142,12 +142,13 @@
 
     <!-- Progress Fragment -->
     <string name="progress_header_title">PROGRESS</string>
-    <string name="progress_header_subtitle">Verified consistency and volume from completed training sessions.</string>
-    <string name="progress_dominant_sessions_format">%1$02d SESSIONS</string>
-    <string name="progress_dominant_sub_format">%1$02d/%2$02d this week   /   %3$d total min   /   %4$d sets</string>
+    <string name="progress_header_subtitle">Last 8 weeks</string>
+    <string name="progress_hero_eyebrow">THIS WEEK &amp; TOTAL</string>
+    <string name="progress_dominant_sessions_format">%1$d SESSIONS</string>
+    <string name="progress_dominant_sub_format">%1$d/%2$d this week · %3$d total min · %4$d sets</string>
     <string name="progress_chart_title">Weekly sessions (last 8 weeks)</string>
     <string name="progress_chart_target_format">Target %1$dx/wk</string>
-    <string name="progress_level_line_format">Level %1$02d — %2$d / %3$d XP</string>
+    <string name="progress_level_line_format">Level %1$d · %2$d / %3$d XP</string>
     <string name="progress_stat_workouts_val_default">0</string>
     <string name="progress_stat_workouts_label">Total workouts</string>
     <string name="progress_stat_duration_val_default">0 min</string>
@@ -163,11 +164,11 @@
     <string name="milestone_weekly_desc">3x / week</string>
     <string name="milestone_dedicated_title">10 Sessions</string>
     <string name="milestone_dedicated_desc">10 sessions / 25 sets</string>
-    <string name="progress_section_history">Recent sessions</string>
-    <string name="progress_empty_zero_headline">00 SESSIONS RECORDED</string>
-    <string name="progress_empty_history">Complete your first session to unlock 8-week consistency trends, total minutes, and session logs.</string>
-    <string name="progress_empty_cta">Explore Training Programs</string>
-    <string name="history_row_meta_format">%1$s   /   %2$d min   /   %3$s</string>
+    <string name="progress_section_history">HISTORY</string>
+    <string name="progress_empty_zero_headline">0 SESSIONS</string>
+    <string name="progress_empty_history">Complete your first session to unlock your 8-week consistency chart, total minutes, and session history.</string>
+    <string name="progress_empty_cta">Start First Workout</string>
+    <string name="history_row_meta_format">%1$s · %2$d min · %3$s</string>
 
     <!-- Profile Fragment -->
     <string name="profile_header_title">PROFILE</string>

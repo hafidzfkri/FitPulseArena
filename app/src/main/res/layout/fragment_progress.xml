@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Progress Screen: 1 Dominant Insight, 1 Meaningful 8-Week Chart, 3 Typographic Milestones & Thoughtful Empty State -->
+<!-- Progress Screen C - Hybrid: 32sp Title, 24dp Dark Insight + 8-Week Bar Chart Card, 3 Milestone Cards & History Cards -->
 <androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/fp_bg_obsidian"
+    android:clipToPadding="false"
     android:fillViewport="true">
 
     <LinearLayout
@@ -11,293 +12,406 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="@dimen/fp_screen_margin">
+        android:paddingHorizontal="@dimen/fp_screen_margin"
+        android:paddingTop="16dp"
+        android:paddingBottom="24dp">
 
-        <!-- A. THOUGHTFUL DAY-1 EMPTY STATE (Shown when sessions.isEmpty()) -->
+        <!-- Screen Title + Subtitle -->
+        <TextView
+            style="@style/TextAppearance.FitPulse.ScreenTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:includeFontPadding="false"
+            android:text="@string/progress_header_title" />
+
+        <TextView
+            style="@style/TextAppearance.FitPulse.Body"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:text="@string/progress_header_subtitle"
+            android:textColor="@color/fp_text_muted" />
+
+        <!-- A. DAY-1 EMPTY STATE (Matching C-Hybrid Dark Hero + Tonal Card) -->
         <LinearLayout
             android:id="@+id/containerProgressEmpty"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
             android:orientation="vertical"
-            android:paddingVertical="12dp"
             android:visibility="gone">
-
-            <TextView
-                style="@style/TextAppearance.FitPulse.Meta"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/progress_header_title" />
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:fontFamily="@font/barlow_condensed_bold"
-                android:fontFeatureSettings="tnum"
-                android:includeFontPadding="false"
-                android:letterSpacing="-0.02"
-                android:text="@string/progress_empty_zero_headline"
-                android:textColor="@color/fp_text_muted"
-                android:textSize="48sp" />
-
-            <!-- Ghosted 8-Week Baseline Ticks -->
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="@dimen/fp_hairline"
-                android:layout_marginTop="24dp"
-                android:background="@drawable/bg_dashed_target_line"
-                android:layerType="software" />
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="68dp"
-                android:gravity="bottom"
-                android:orientation="horizontal"
-                android:weightSum="8">
-                <View android:layout_width="0dp" android:layout_height="6dp" android:layout_marginHorizontal="4dp" android:layout_weight="1" android:background="@color/fp_surface_track" />
-                <View android:layout_width="0dp" android:layout_height="6dp" android:layout_marginHorizontal="4dp" android:layout_weight="1" android:background="@color/fp_surface_track" />
-                <View android:layout_width="0dp" android:layout_height="6dp" android:layout_marginHorizontal="4dp" android:layout_weight="1" android:background="@color/fp_surface_track" />
-                <View android:layout_width="0dp" android:layout_height="6dp" android:layout_marginHorizontal="4dp" android:layout_weight="1" android:background="@color/fp_surface_track" />
-                <View android:layout_width="0dp" android:layout_height="6dp" android:layout_marginHorizontal="4dp" android:layout_weight="1" android:background="@color/fp_surface_track" />
-                <View android:layout_width="0dp" android:layout_height="6dp" android:layout_marginHorizontal="4dp" android:layout_weight="1" android:background="@color/fp_surface_track" />
-                <View android:layout_width="0dp" android:layout_height="6dp" android:layout_marginHorizontal="4dp" android:layout_weight="1" android:background="@color/fp_surface_track" />
-                <View android:layout_width="0dp" android:layout_height="6dp" android:layout_marginHorizontal="4dp" android:layout_weight="1" android:background="@color/fp_surface_track" />
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_hero"
+                android:orientation="vertical"
+                android:padding="@dimen/fp_hero_padding">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/archivo_bold"
+                    android:letterSpacing="0.06"
+                    android:text="@string/progress_hero_eyebrow"
+                    android:textAllCaps="true"
+                    android:textColor="@color/fp_volt_fill"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:fontFamily="@font/barlow_condensed_bold"
+                    android:fontFeatureSettings="tnum"
+                    android:includeFontPadding="false"
+                    android:letterSpacing="-0.01"
+                    android:text="@string/progress_empty_zero_headline"
+                    android:textColor="@color/fp_on_hero_primary"
+                    android:textSize="48sp" />
+
+                <!-- Ghosted 8-Week Rounded Bars -->
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="2dp"
+                    android:layout_marginTop="20dp"
+                    android:background="@drawable/bg_dashed_target_line"
+                    android:layerType="software" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="64dp"
+                    android:gravity="bottom"
+                    android:orientation="horizontal"
+                    android:weightSum="8">
+                    <View android:layout_width="0dp" android:layout_height="12dp" android:layout_marginHorizontal="3dp" android:layout_weight="1" android:background="@drawable/bg_chart_bar_inactive" />
+                    <View android:layout_width="0dp" android:layout_height="12dp" android:layout_marginHorizontal="3dp" android:layout_weight="1" android:background="@drawable/bg_chart_bar_inactive" />
+                    <View android:layout_width="0dp" android:layout_height="12dp" android:layout_marginHorizontal="3dp" android:layout_weight="1" android:background="@drawable/bg_chart_bar_inactive" />
+                    <View android:layout_width="0dp" android:layout_height="12dp" android:layout_marginHorizontal="3dp" android:layout_weight="1" android:background="@drawable/bg_chart_bar_inactive" />
+                    <View android:layout_width="0dp" android:layout_height="12dp" android:layout_marginHorizontal="3dp" android:layout_weight="1" android:background="@drawable/bg_chart_bar_inactive" />
+                    <View android:layout_width="0dp" android:layout_height="12dp" android:layout_marginHorizontal="3dp" android:layout_weight="1" android:background="@drawable/bg_chart_bar_inactive" />
+                    <View android:layout_width="0dp" android:layout_height="12dp" android:layout_marginHorizontal="3dp" android:layout_weight="1" android:background="@drawable/bg_chart_bar_inactive" />
+                    <View android:layout_width="0dp" android:layout_height="16dp" android:layout_marginHorizontal="3dp" android:layout_weight="1" android:background="@drawable/bg_chart_bar_active" />
+                </LinearLayout>
             </LinearLayout>
 
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="@dimen/fp_hairline"
-                android:background="@color/fp_rule_hairline" />
-
-            <TextView
-                android:id="@+id/tvEmptyHistory"
-                style="@style/TextAppearance.FitPulse.Body"
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
-                android:lineSpacingExtra="3dp"
-                android:text="@string/progress_empty_history" />
+                android:layout_marginTop="@dimen/fp_card_gap"
+                android:background="@drawable/bg_card_tonal"
+                android:orientation="vertical"
+                android:padding="@dimen/fp_card_padding">
 
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnEmptyExploreTrain"
-                style="@style/EditorialOutlineButtonStyle"
-                android:layout_width="match_parent"
-                android:layout_height="50dp"
-                android:layout_marginTop="20dp"
-                android:text="@string/progress_empty_cta" />
+                <TextView
+                    android:id="@+id/tvEmptyHistory"
+                    style="@style/TextAppearance.FitPulse.Body"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:lineSpacingExtra="3dp"
+                    android:text="@string/progress_empty_history" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnEmptyExploreTrain"
+                    style="@style/VoltPrimaryButtonStyle"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/fp_button_height"
+                    android:layout_marginTop="16dp"
+                    android:text="@string/progress_empty_cta" />
+            </LinearLayout>
         </LinearLayout>
 
-        <!-- B. ACTIVE TRAINING STORY (Shown when sessions.isNotEmpty()) -->
+        <!-- B. POPULATED STATE (Dark Insight + 8-Week Chart Card, 3 Milestone Cards, History Cards) -->
         <LinearLayout
             android:id="@+id/containerProgressPopulated"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
             android:orientation="vertical">
 
-            <!-- 1. One Dominant Performance Insight (Open Typographic Layout) -->
-            <TextView
-                android:id="@+id/tvStatTotalWorkouts"
-                style="@style/TextAppearance.FitPulse.DisplayHero"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:fontFeatureSettings="tnum"
-                android:includeFontPadding="false"
-                android:textSize="54sp" />
-
-            <TextView
-                android:id="@+id/tvDominantSubInsight"
-                style="@style/TextAppearance.FitPulse.Body"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:fontFeatureSettings="tnum" />
-
-            <!-- 2. One Meaningful Chart: 8-Week Vertical Session Bar Chart -->
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="@dimen/fp_hairline"
-                android:layout_marginTop="20dp"
-                android:background="@color/fp_rule_hairline" />
-
+            <!-- 1. Dark Hero Insight Card ("x SESI" + 8-Week Bar Chart Inside) -->
             <LinearLayout
+                android:id="@+id/cardProgressHero"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
+                android:background="@drawable/bg_hero"
+                android:orientation="vertical"
+                android:padding="@dimen/fp_hero_padding">
 
-                <TextView
-                    style="@style/TextAppearance.FitPulse.CompactLabel"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="@string/progress_chart_title" />
-
-                <TextView
-                    android:id="@+id/tvChartTargetLabel"
-                    style="@style/TextAppearance.FitPulse.Meta"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:fontFeatureSettings="tnum" />
-            </LinearLayout>
-
-            <FrameLayout
-                android:layout_width="match_parent"
-                android:layout_height="112dp"
-                android:layout_marginTop="12dp">
-
-                <!-- Dashed Target Line -->
-                <View
-                    android:layout_width="match_parent"
-                    android:layout_height="2dp"
-                    android:layout_gravity="top"
-                    android:layout_marginTop="24dp"
-                    android:background="@drawable/bg_dashed_target_line"
-                    android:layerType="software" />
-
-                <!-- 8 Proportional Weekly Bars (Weeks 1-7 Graphite, Week 8 Current Volt/Charcoal) -->
                 <LinearLayout
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:gravity="bottom"
-                    android:orientation="horizontal"
-                    android:weightSum="8">
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
 
-                    <View android:id="@+id/barWeek1" android:layout_width="0dp" android:layout_height="8dp" android:layout_marginHorizontal="4dp" android:layout_weight="1" android:background="@color/fp_rule_hairline" />
-                    <View android:id="@+id/barWeek2" android:layout_width="0dp" android:layout_height="8dp" android:layout_marginHorizontal="4dp" android:layout_weight="1" android:background="@color/fp_rule_hairline" />
-                    <View android:id="@+id/barWeek3" android:layout_width="0dp" android:layout_height="8dp" android:layout_marginHorizontal="4dp" android:layout_weight="1" android:background="@color/fp_rule_hairline" />
-                    <View android:id="@+id/barWeek4" android:layout_width="0dp" android:layout_height="8dp" android:layout_marginHorizontal="4dp" android:layout_weight="1" android:background="@color/fp_rule_hairline" />
-                    <View android:id="@+id/barWeek5" android:layout_width="0dp" android:layout_height="8dp" android:layout_marginHorizontal="4dp" android:layout_weight="1" android:background="@color/fp_rule_hairline" />
-                    <View android:id="@+id/barWeek6" android:layout_width="0dp" android:layout_height="8dp" android:layout_marginHorizontal="4dp" android:layout_weight="1" android:background="@color/fp_rule_hairline" />
-                    <View android:id="@+id/barWeek7" android:layout_width="0dp" android:layout_height="8dp" android:layout_marginHorizontal="4dp" android:layout_weight="1" android:background="@color/fp_rule_hairline" />
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:fontFamily="@font/archivo_bold"
+                        android:letterSpacing="0.06"
+                        android:text="@string/progress_hero_eyebrow"
+                        android:textAllCaps="true"
+                        android:textColor="@color/fp_volt_fill"
+                        android:textSize="12sp" />
+
+                    <TextView
+                        android:id="@+id/tvChartTargetLabel"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/archivo_medium"
+                        android:fontFeatureSettings="tnum"
+                        android:textColor="@color/fp_on_hero_muted"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tvStatTotalWorkouts"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:fontFamily="@font/barlow_condensed_bold"
+                    android:fontFeatureSettings="tnum"
+                    android:includeFontPadding="false"
+                    android:letterSpacing="-0.01"
+                    android:textColor="@color/fp_on_hero_primary"
+                    android:textSize="50sp" />
+
+                <TextView
+                    android:id="@+id/tvDominantSubInsight"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:fontFamily="@font/archivo_regular"
+                    android:fontFeatureSettings="tnum"
+                    android:textColor="@color/fp_on_hero_muted"
+                    android:textSize="13sp" />
+
+                <!-- 8-Week Rounded Bar Chart Inside Dark Card -->
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="112dp"
+                    android:layout_marginTop="16dp">
+
+                    <!-- Dashed Target Line -->
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="2dp"
+                        android:layout_gravity="top"
+                        android:layout_marginTop="24dp"
+                        android:background="@drawable/bg_dashed_target_line"
+                        android:layerType="software" />
 
                     <LinearLayout
-                        android:layout_width="0dp"
+                        android:layout_width="match_parent"
                         android:layout_height="match_parent"
-                        android:layout_marginHorizontal="4dp"
-                        android:layout_weight="1"
-                        android:gravity="bottom|center_horizontal"
-                        android:orientation="vertical">
+                        android:gravity="bottom"
+                        android:orientation="horizontal"
+                        android:weightSum="8">
 
-                        <TextView
-                            android:id="@+id/tvCurrentWeekBarCount"
-                            style="@style/TextAppearance.FitPulse.CompactLabel"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginBottom="3dp"
-                            android:fontFeatureSettings="tnum"
-                            android:textSize="11sp" />
+                        <View android:id="@+id/barWeek1" android:layout_width="0dp" android:layout_height="14dp" android:layout_marginHorizontal="3dp" android:layout_weight="1" android:background="@drawable/bg_chart_bar_inactive" />
+                        <View android:id="@+id/barWeek2" android:layout_width="0dp" android:layout_height="14dp" android:layout_marginHorizontal="3dp" android:layout_weight="1" android:background="@drawable/bg_chart_bar_inactive" />
+                        <View android:id="@+id/barWeek3" android:layout_width="0dp" android:layout_height="14dp" android:layout_marginHorizontal="3dp" android:layout_weight="1" android:background="@drawable/bg_chart_bar_inactive" />
+                        <View android:id="@+id/barWeek4" android:layout_width="0dp" android:layout_height="14dp" android:layout_marginHorizontal="3dp" android:layout_weight="1" android:background="@drawable/bg_chart_bar_inactive" />
+                        <View android:id="@+id/barWeek5" android:layout_width="0dp" android:layout_height="14dp" android:layout_marginHorizontal="3dp" android:layout_weight="1" android:background="@drawable/bg_chart_bar_inactive" />
+                        <View android:id="@+id/barWeek6" android:layout_width="0dp" android:layout_height="14dp" android:layout_marginHorizontal="3dp" android:layout_weight="1" android:background="@drawable/bg_chart_bar_inactive" />
+                        <View android:id="@+id/barWeek7" android:layout_width="0dp" android:layout_height="14dp" android:layout_marginHorizontal="3dp" android:layout_weight="1" android:background="@drawable/bg_chart_bar_inactive" />
 
-                        <View
-                            android:id="@+id/barWeek8"
-                            android:layout_width="match_parent"
-                            android:layout_height="12dp"
-                            android:background="@color/fp_chart_active" />
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_marginHorizontal="3dp"
+                            android:layout_weight="1"
+                            android:gravity="bottom|center_horizontal"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:id="@+id/tvCurrentWeekBarCount"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginBottom="3dp"
+                                android:fontFamily="@font/archivo_bold"
+                                android:fontFeatureSettings="tnum"
+                                android:textColor="@color/fp_volt_fill"
+                                android:textSize="11sp" />
+
+                            <View
+                                android:id="@+id/barWeek8"
+                                android:layout_width="match_parent"
+                                android:layout_height="18dp"
+                                android:background="@drawable/bg_chart_bar_active" />
+                        </LinearLayout>
                     </LinearLayout>
-                </LinearLayout>
-            </FrameLayout>
+                </FrameLayout>
 
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="@dimen/fp_hairline"
-                android:background="@color/fp_rule_hairline" />
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="5dp"
-                android:orientation="horizontal"
-                android:weightSum="8">
-                <TextView style="@style/TextAppearance.FitPulse.Meta" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="1" android:textSize="10sp" />
-                <TextView style="@style/TextAppearance.FitPulse.Meta" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="2" android:textSize="10sp" />
-                <TextView style="@style/TextAppearance.FitPulse.Meta" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="3" android:textSize="10sp" />
-                <TextView style="@style/TextAppearance.FitPulse.Meta" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="4" android:textSize="10sp" />
-                <TextView style="@style/TextAppearance.FitPulse.Meta" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="5" android:textSize="10sp" />
-                <TextView style="@style/TextAppearance.FitPulse.Meta" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="6" android:textSize="10sp" />
-                <TextView style="@style/TextAppearance.FitPulse.Meta" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="7" android:textSize="10sp" />
-                <TextView style="@style/TextAppearance.FitPulse.CompactLabel" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:text="8" android:textSize="10sp" />
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/fp_hairline"
+                    android:layout_marginTop="2dp"
+                    android:background="@color/fp_hero_rule" />
             </LinearLayout>
 
-            <!-- 3. Progression Bar & 3 Restrained Typographic Milestones (Zero Hexagons) -->
-            <TextView
-                android:id="@+id/tvProgressLevelLine"
-                style="@style/TextAppearance.FitPulse.CompactLabel"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="22dp"
-                android:fontFeatureSettings="tnum" />
-
-            <ProgressBar
-                android:id="@+id/progressProgressLevelXp"
-                style="?android:attr/progressBarStyleHorizontal"
-                android:layout_width="match_parent"
-                android:layout_height="3dp"
-                android:layout_marginTop="8dp"
-                android:max="300"
-                android:progress="0"
-                android:progressDrawable="@drawable/progress_horizontal_rest_track" />
-
+            <!-- 2. Three Side-by-Side Milestone Tonal Cards (20dp radius) -->
             <LinearLayout
+                android:id="@+id/rowProgressMilestones"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
+                android:layout_marginTop="@dimen/fp_card_gap"
+                android:baselineAligned="false"
                 android:orientation="horizontal"
                 android:weightSum="3">
 
                 <LinearLayout
                     android:layout_width="0dp"
-                    android:layout_height="wrap_content"
+                    android:layout_height="match_parent"
+                    android:layout_marginEnd="6dp"
                     android:layout_weight="1"
+                    android:background="@drawable/bg_card_tonal"
                     android:orientation="vertical"
-                    android:paddingEnd="8dp">
-                    <TextView android:id="@+id/tvMilestoneFirstTitle" style="@style/TextAppearance.FitPulse.CompactLabel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/milestone_first_pulse_title" />
-                    <TextView style="@style/TextAppearance.FitPulse.Meta" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="@string/milestone_first_pulse_desc" android:textSize="11sp" />
-                </LinearLayout>
+                    android:padding="14dp">
 
-                <View android:layout_width="@dimen/fp_hairline" android:layout_height="match_parent" android:background="@color/fp_rule_hairline" />
+                    <TextView
+                        android:id="@+id/tvMilestoneFirstBadge"
+                        style="@style/TextAppearance.FitPulse.StatLarge"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:text="01" />
+
+                    <TextView
+                        android:id="@+id/tvMilestoneFirstTitle"
+                        style="@style/TextAppearance.FitPulse.CompactLabel"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:fontFamily="@font/archivo_semibold"
+                        android:text="@string/milestone_first_pulse_title" />
+
+                    <TextView
+                        style="@style/TextAppearance.FitPulse.Meta"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="@string/milestone_first_pulse_desc"
+                        android:textSize="11sp" />
+                </LinearLayout>
 
                 <LinearLayout
                     android:layout_width="0dp"
-                    android:layout_height="wrap_content"
+                    android:layout_height="match_parent"
+                    android:layout_marginHorizontal="6dp"
                     android:layout_weight="1"
+                    android:background="@drawable/bg_card_tonal"
                     android:orientation="vertical"
-                    android:paddingHorizontal="10dp">
-                    <TextView android:id="@+id/tvMilestoneWeeklyTitle" style="@style/TextAppearance.FitPulse.CompactLabel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/milestone_weekly_title" />
-                    <TextView style="@style/TextAppearance.FitPulse.Meta" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="@string/milestone_weekly_desc" android:textSize="11sp" />
-                </LinearLayout>
+                    android:padding="14dp">
 
-                <View android:layout_width="@dimen/fp_hairline" android:layout_height="match_parent" android:background="@color/fp_rule_hairline" />
+                    <TextView
+                        android:id="@+id/tvMilestoneWeeklyBadge"
+                        style="@style/TextAppearance.FitPulse.StatLarge"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:text="3x" />
+
+                    <TextView
+                        android:id="@+id/tvMilestoneWeeklyTitle"
+                        style="@style/TextAppearance.FitPulse.CompactLabel"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:fontFamily="@font/archivo_semibold"
+                        android:text="@string/milestone_weekly_title" />
+
+                    <TextView
+                        style="@style/TextAppearance.FitPulse.Meta"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="@string/milestone_weekly_desc"
+                        android:textSize="11sp" />
+                </LinearLayout>
 
                 <LinearLayout
                     android:layout_width="0dp"
-                    android:layout_height="wrap_content"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="6dp"
                     android:layout_weight="1"
+                    android:background="@drawable/bg_card_tonal"
                     android:orientation="vertical"
-                    android:paddingStart="10dp">
-                    <TextView android:id="@+id/tvMilestoneDedicatedTitle" style="@style/TextAppearance.FitPulse.CompactLabel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/milestone_dedicated_title" />
-                    <TextView style="@style/TextAppearance.FitPulse.Meta" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="@string/milestone_dedicated_desc" android:textSize="11sp" />
+                    android:padding="14dp">
+
+                    <TextView
+                        android:id="@+id/tvMilestoneDedicatedBadge"
+                        style="@style/TextAppearance.FitPulse.StatLarge"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:includeFontPadding="false"
+                        android:text="10" />
+
+                    <TextView
+                        android:id="@+id/tvMilestoneDedicatedTitle"
+                        style="@style/TextAppearance.FitPulse.CompactLabel"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:fontFamily="@font/archivo_semibold"
+                        android:text="@string/milestone_dedicated_title" />
+
+                    <TextView
+                        style="@style/TextAppearance.FitPulse.Meta"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="@string/milestone_dedicated_desc"
+                        android:textSize="11sp" />
                 </LinearLayout>
             </LinearLayout>
 
-            <View
+            <!-- 3. Level & XP Tonal Card -->
+            <LinearLayout
+                android:id="@+id/cardProgressLevelXp"
                 android:layout_width="match_parent"
-                android:layout_height="@dimen/fp_hairline"
-                android:layout_marginTop="16dp"
-                android:background="@color/fp_rule_hairline" />
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/fp_card_gap"
+                android:background="@drawable/bg_card_tonal"
+                android:orientation="vertical"
+                android:padding="16dp">
 
-            <!-- 4. Recent Sessions Chronological Ledger -->
+                <TextView
+                    android:id="@+id/tvProgressLevelLine"
+                    style="@style/TextAppearance.FitPulse.CompactLabel"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/archivo_semibold"
+                    android:fontFeatureSettings="tnum" />
+
+                <ProgressBar
+                    android:id="@+id/progressProgressLevelXp"
+                    style="?android:attr/progressBarStyleHorizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="8dp"
+                    android:layout_marginTop="8dp"
+                    android:max="300"
+                    android:progress="0"
+                    android:progressDrawable="@drawable/progress_xp_bar" />
+            </LinearLayout>
+
+            <!-- 4. Recent Session History Cards -->
             <TextView
-                style="@style/TextAppearance.FitPulse.CompactLabel"
+                style="@style/TextAppearance.FitPulse.Meta"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
-                android:text="@string/progress_section_history" />
+                android:layout_marginTop="@dimen/fp_section_gap"
+                android:fontFamily="@font/archivo_bold"
+                android:letterSpacing="0.06"
+                android:text="@string/progress_section_history"
+                android:textAllCaps="true" />
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/rvSessionHistory"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
+                android:layout_marginTop="10dp"
                 android:nestedScrollingEnabled="false" />
         </LinearLayout>
 

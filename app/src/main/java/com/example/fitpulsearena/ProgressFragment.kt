@@ -12,8 +12,9 @@ import com.example.fitpulsearena.databinding.FragmentProgressBinding
 import kotlinx.coroutines.launch
 
 /**
- * Tab 3 — Cerita Progres Latihan: 1 Insight Utama, 1 Grafik Batang Frekuensi 8 Minggu,
- * 3 Pencapaian Tipografis Tanpa Heksagon, serta Empty State Terarah (Praktek_1 & Praktek_13).
+ * Tab 3 — Cerita Progres Latihan (C - Hybrid):
+ * Kartu insight gelap 24dp dengan grafik 8 minggu di dalamnya (bar minggu ini Volt),
+ * tiga kartu milestone tonal 20dp, daftar riwayat sesi sebagai kartu, dan empty state serasi.
  */
 class ProgressFragment : Fragment(R.layout.fragment_progress) {
 
@@ -21,6 +22,10 @@ class ProgressFragment : Fragment(R.layout.fragment_progress) {
         super.onViewCreated(view, savedInstanceState)
         val binding = FragmentProgressBinding.bind(view)
         val dao = FitPulseDatabase.getInstance(requireContext()).fitPulseDao()
+
+        if (savedInstanceState == null) {
+            MotionHelper.revealEntrance(binding.progressContentRoot, baseDurationMs = 220L, translateDp = 8f)
+        }
 
         val historyAdapter = SessionHistoryAdapter()
         binding.rvSessionHistory.layoutManager = LinearLayoutManager(requireContext())
@@ -57,7 +62,7 @@ class ProgressFragment : Fragment(R.layout.fragment_progress) {
                 val weeklyGoal = ProfilePrefsManager(ctx).getWeeklyGoal()
                 val eightWeekCounts = ProgressionHelper.computeEightWeekSessionCounts(sessions)
 
-                // 1. Dominant Performance Insight
+                // 1. Dominant Performance Insight in Dark Hero Card
                 binding.tvStatTotalWorkouts.text = getString(
                     R.string.progress_dominant_sessions_format,
                     snapshot.totalCompletedWorkouts
@@ -70,7 +75,7 @@ class ProgressFragment : Fragment(R.layout.fragment_progress) {
                     snapshot.totalCompletedSets
                 )
 
-                // 2. 8-Week Vertical Bar Chart
+                // 2. 8-Week Vertical Bar Chart Inside Dark Card
                 binding.tvChartTargetLabel.text = getString(
                     R.string.progress_chart_target_format,
                     weeklyGoal
@@ -78,7 +83,7 @@ class ProgressFragment : Fragment(R.layout.fragment_progress) {
                 val maxBarScale = maxOf(weeklyGoal + 1, eightWeekCounts.maxOrNull() ?: 4, 4)
                 val density = ctx.resources.displayMetrics.density
                 val maxBarHeightPx = (86f * density).toInt()
-                val minBarHeightPx = (6f * density).toInt()
+                val minBarHeightPx = (14f * density).toInt()
 
                 eightWeekCounts.forEachIndexed { idx, count ->
                     val barView = weekBarViews[idx]
@@ -95,7 +100,7 @@ class ProgressFragment : Fragment(R.layout.fragment_progress) {
                 }
                 binding.tvCurrentWeekBarCount.text = eightWeekCounts.last().toString()
 
-                // 3. Level/XP Line & 3 Typographic Milestones
+                // 3. Level/XP Card & 3 Milestone Cards
                 binding.tvProgressLevelLine.text = getString(
                     R.string.progress_level_line_format,
                     snapshot.currentLevel,
@@ -108,29 +113,42 @@ class ProgressFragment : Fragment(R.layout.fragment_progress) {
                 val activeColor = ContextCompat.getColor(ctx, R.color.fp_text_ivory)
                 val mutedColor = ContextCompat.getColor(ctx, R.color.fp_text_muted)
 
-                fun bindMilestone(tv: TextView, baseResId: Int, unlocked: Boolean) {
-                    val base = getString(baseResId)
-                    tv.text = if (unlocked) "$base ✓" else base
-                    tv.setTextColor(if (unlocked) activeColor else mutedColor)
+                fun bindMilestone(
+                    badgeTv: TextView,
+                    titleTv: TextView,
+                    defaultBadge: String,
+                    baseResId: Int,
+                    unlocked: Boolean
+                ) {
+                    badgeTv.text = if (unlocked) "✓" else defaultBadge
+                    badgeTv.setTextColor(if (unlocked) activeColor else mutedColor)
+                    titleTv.text = getString(baseResId)
+                    titleTv.setTextColor(if (unlocked) activeColor else mutedColor)
                 }
 
                 bindMilestone(
+                    binding.tvMilestoneFirstBadge,
                     binding.tvMilestoneFirstTitle,
+                    "01",
                     R.string.milestone_first_pulse_title,
                     snapshot.unlockedFirstPulse
                 )
                 bindMilestone(
+                    binding.tvMilestoneWeeklyBadge,
                     binding.tvMilestoneWeeklyTitle,
+                    "${weeklyGoal}x",
                     R.string.milestone_weekly_title,
                     snapshot.unlockedWeeklyFinisher
                 )
                 bindMilestone(
+                    binding.tvMilestoneDedicatedBadge,
                     binding.tvMilestoneDedicatedTitle,
+                    "10",
                     R.string.milestone_dedicated_title,
                     snapshot.unlockedDedicatedAthlete
                 )
 
-                // 4. Recent Sessions Ledger
+                // 4. Recent Sessions Cards
                 historyAdapter.submitList(sessions)
             }
         }
