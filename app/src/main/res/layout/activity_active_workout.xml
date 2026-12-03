@@ -1,25 +1,28 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Active Workout Performance Tool + Non-Circular Typography-Led Horizontal Rest Timer (Praktek_5) -->
+<!-- Active Workout C - Hybrid: Top Bar, 20dp Reference Card, 40sp Condensed Name, Ring Rest Timer Card, Volt CTA -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/frameActiveWorkout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/fp_bg_obsidian">
 
-    <!-- LAYER 1: Focused Execution Instrument -->
     <androidx.core.widget.NestedScrollView
         android:id="@+id/scrollWorkoutContent"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
+        android:clipToPadding="false"
         android:fillViewport="true">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="@dimen/fp_screen_margin">
+            android:paddingHorizontal="@dimen/fp_screen_margin"
+            android:paddingTop="12dp"
+            android:paddingBottom="24dp">
 
-            <!-- Top Utility Strip: End | 02 / 06 | Audio Ready -->
+            <!-- 1. Top Strip: Batal | Gerakan x / y | Audio siap -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -28,26 +31,30 @@
 
                 <TextView
                     android:id="@+id/btnCancelSession"
-                    style="@style/TextAppearance.FitPulse.CompactLabel"
+                    style="@style/TextAppearance.FitPulse.Body"
                     android:layout_width="wrap_content"
-                    android:layout_height="44dp"
-                    android:background="?attr/selectableItemBackground"
+                    android:layout_height="@dimen/fp_touch_target_min"
+                    android:background="?attr/selectableItemBackgroundBorderless"
                     android:clickable="true"
                     android:focusable="true"
+                    android:fontFamily="@font/archivo_medium"
                     android:gravity="center_vertical"
-                    android:paddingEnd="14dp"
+                    android:minWidth="@dimen/fp_touch_target_min"
+                    android:paddingEnd="12dp"
                     android:text="@string/active_btn_cancel"
-                    android:textColor="@color/fp_text_secondary" />
+                    android:textColor="@color/fp_text_muted" />
 
                 <TextView
                     android:id="@+id/tvActiveWorkoutMeta"
-                    style="@style/TextAppearance.FitPulse.CompactLabel"
+                    style="@style/TextAppearance.FitPulse.Body"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
+                    android:fontFamily="@font/archivo_bold"
                     android:fontFeatureSettings="tnum"
                     android:gravity="center"
-                    android:textSize="13sp" />
+                    android:textColor="@color/fp_text_ivory"
+                    android:textSize="14sp" />
 
                 <TextView
                     android:id="@+id/tvAudioCueStatus"
@@ -55,36 +62,51 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/active_audio_loading"
-                    android:textSize="11sp" />
+                    android:textSize="13sp" />
             </LinearLayout>
 
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="@dimen/fp_hairline"
-                android:layout_marginTop="4dp"
-                android:background="@color/fp_rule_hairline" />
-
-            <!-- Current Movement Focus Block (Zero Card Container) -->
+            <!-- 2. Current Movement Block (20dp Rounded Reference Card + 40sp Condensed Title + Set x Reps) -->
             <LinearLayout
                 android:id="@+id/cardCurrentExercise"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
+                android:layout_marginTop="8dp"
                 android:orientation="vertical">
 
-                <ImageView
-                    android:id="@+id/ivExerciseReference"
+                <!-- 20dp Reference Card -->
+                <FrameLayout
                     android:layout_width="match_parent"
-                    android:layout_height="120dp"
-                    android:background="@drawable/bg_surface_card"
-                    android:importantForAccessibility="no"
-                    android:scaleType="centerCrop"
-                    android:src="@drawable/img_ref_bench_press" />
+                    android:layout_height="152dp"
+                    android:background="@drawable/bg_hero"
+                    android:clipToOutline="true">
+
+                    <ImageView
+                        android:id="@+id/ivExerciseReference"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:alpha="0.30"
+                        android:importantForAccessibility="no"
+                        android:scaleType="centerCrop"
+                        android:src="@drawable/img_ref_bench_press" />
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:background="@drawable/scrim_hero_tonal" />
+
+                    <ImageView
+                        android:layout_width="52dp"
+                        android:layout_height="52dp"
+                        android:layout_gravity="center"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_train"
+                        app:tint="@color/fp_volt_fill" />
+                </FrameLayout>
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
+                    android:layout_marginTop="14dp"
                     android:gravity="center_vertical"
                     android:orientation="horizontal">
 
@@ -93,7 +115,8 @@
                         style="@style/TextAppearance.FitPulse.Meta"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:fontFeatureSettings="tnum" />
+                        android:fontFeatureSettings="tnum"
+                        android:textSize="13sp" />
 
                     <TextView
                         android:id="@+id/tvCurrentExerciseTarget"
@@ -101,8 +124,10 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
+                        android:fontFamily="@font/archivo_bold"
                         android:fontFeatureSettings="tnum"
-                        android:gravity="end" />
+                        android:gravity="end"
+                        android:textSize="13sp" />
                 </LinearLayout>
 
                 <TextView
@@ -110,8 +135,9 @@
                     style="@style/TextAppearance.FitPulse.DisplayWorkout"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:includeFontPadding="false" />
+                    android:layout_marginTop="4dp"
+                    android:includeFontPadding="false"
+                    android:textSize="40sp" />
 
                 <TextView
                     android:id="@+id/tvCurrentExerciseInstruction"
@@ -119,9 +145,10 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
-                    android:textSize="13sp" />
+                    android:lineSpacingExtra="2dp"
+                    android:textColor="@color/fp_text_muted" />
 
-                <!-- Clean Previous / Next Movement Controls -->
+                <!-- Previous / Next Movement Controls -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -133,29 +160,163 @@
                         android:id="@+id/btnPrevExercise"
                         style="@style/EditorialOutlineButtonStyle"
                         android:layout_width="0dp"
-                        android:layout_height="44dp"
+                        android:layout_height="@dimen/fp_touch_target_min"
                         android:layout_marginEnd="6dp"
                         android:layout_weight="1"
+                        android:minHeight="@dimen/fp_touch_target_min"
                         android:text="@string/active_btn_prev_exercise" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnNextExercise"
                         style="@style/EditorialOutlineButtonStyle"
                         android:layout_width="0dp"
-                        android:layout_height="44dp"
+                        android:layout_height="@dimen/fp_touch_target_min"
                         android:layout_marginStart="6dp"
                         android:layout_weight="1"
+                        android:minHeight="@dimen/fp_touch_target_min"
                         android:text="@string/active_btn_next_exercise" />
                 </LinearLayout>
             </LinearLayout>
 
-            <View
+            <!-- 3. Rest Timer Card (20dp Tonal Card: Ring Progress + Countdown + Set Indicator Dots) -->
+            <LinearLayout
+                android:id="@+id/overlayRestTimer"
                 android:layout_width="match_parent"
-                android:layout_height="@dimen/fp_hairline"
+                android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:background="@color/fp_rule_hairline" />
+                android:background="@drawable/bg_card_tonal"
+                android:orientation="vertical"
+                android:padding="@dimen/fp_card_padding">
 
-            <!-- Thumb-Friendly Weight (kg) & Reps Execution Controls (Large >=52dp Touch Zones) -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <!-- Circular Ring + Centered Countdown -->
+                    <FrameLayout
+                        android:layout_width="96dp"
+                        android:layout_height="96dp"
+                        android:layout_marginEnd="16dp">
+
+                        <com.google.android.material.progressindicator.CircularProgressIndicator
+                            android:id="@+id/ringRestTimer"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:indeterminate="false"
+                            android:max="1000"
+                            android:progress="1000"
+                            app:indicatorColor="@color/fp_progress_ring_active"
+                            app:indicatorSize="92dp"
+                            app:trackColor="@color/fp_surface_track"
+                            app:trackCornerRadius="5dp"
+                            app:trackThickness="9dp" />
+
+                        <TextView
+                            android:id="@+id/tvRestCountdown"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center"
+                            android:fontFamily="@font/barlow_condensed_bold"
+                            android:fontFeatureSettings="tnum"
+                            android:includeFontPadding="false"
+                            android:text="01:00"
+                            android:textColor="@color/fp_text_ivory"
+                            android:textSize="26sp" />
+                    </FrameLayout>
+
+                    <!-- Right Column: Status + Set Indicator Dots (10dp -> 28dp active pill) + Sub-label -->
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/tvRestStatusLabel"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/archivo_bold"
+                            android:text="@string/active_rest_standby_label"
+                            android:textColor="@color/fp_text_ivory"
+                            android:textSize="16sp" />
+
+                        <!-- Dynamic Set Dots Container -->
+                        <LinearLayout
+                            android:id="@+id/containerSetDots"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal" />
+
+                        <TextView
+                            android:id="@+id/tvSetProgressMeta"
+                            style="@style/TextAppearance.FitPulse.Meta"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:fontFeatureSettings="tnum" />
+
+                        <TextView
+                            android:id="@+id/tvRestNextHint"
+                            style="@style/TextAppearance.FitPulse.Meta"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:fontFeatureSettings="tnum"
+                            android:maxLines="2"
+                            android:text="@string/rest_hint_next_set"
+                            android:visibility="gone" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- Preserved ProgressBar ID (kept populated with permille progress alongside ringRestTimer) -->
+                <ProgressBar
+                    android:id="@+id/progressRestTrack"
+                    style="?android:attr/progressBarStyleHorizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:max="1000"
+                    android:progress="1000"
+                    android:progressDrawable="@drawable/progress_horizontal_rest_track"
+                    android:visibility="gone" />
+
+                <!-- Active Rest Controls (Visible while rest countdown is active) -->
+                <LinearLayout
+                    android:id="@+id/rowRestInlineActions"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:orientation="horizontal"
+                    android:visibility="gone"
+                    android:weightSum="2">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnPauseResumeRest"
+                        style="@style/EditorialOutlineButtonStyle"
+                        android:layout_width="0dp"
+                        android:layout_height="@dimen/fp_touch_target_min"
+                        android:layout_marginEnd="6dp"
+                        android:layout_weight="1"
+                        android:minHeight="@dimen/fp_touch_target_min"
+                        android:text="@string/rest_btn_pause" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnAdd15SecRest"
+                        style="@style/EditorialOutlineButtonStyle"
+                        android:layout_width="0dp"
+                        android:layout_height="@dimen/fp_touch_target_min"
+                        android:layout_marginStart="6dp"
+                        android:layout_weight="1"
+                        android:minHeight="@dimen/fp_touch_target_min"
+                        android:text="@string/rest_btn_plus_15" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- 4. Weight (kg) & Reps Steppers (20dp Tonal Cards, >=48dp Touch Zones) -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -182,17 +343,17 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
+                android:layout_marginTop="8dp"
                 android:orientation="horizontal"
                 android:weightSum="2">
 
-                <!-- Left Control Block: Weight (kg) -->
+                <!-- Weight (kg) -->
                 <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="6dp"
                     android:layout_weight="1"
-                    android:background="@drawable/bg_surface_card"
+                    android:background="@drawable/bg_card_tonal"
                     android:gravity="center_horizontal"
                     android:orientation="vertical"
                     android:padding="10dp">
@@ -201,24 +362,24 @@
                         style="@style/TextAppearance.FitPulse.Meta"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="@string/active_label_weight_kg"
-                        android:textSize="11sp" />
+                        android:text="@string/active_label_weight_kg" />
 
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
+                        android:layout_marginTop="2dp"
                         android:gravity="center_vertical"
                         android:orientation="horizontal">
 
                         <TextView
                             android:id="@+id/btnWeightMinus"
-                            android:layout_width="44dp"
-                            android:layout_height="48dp"
-                            android:background="?attr/selectableItemBackground"
+                            android:layout_width="@dimen/fp_touch_target_min"
+                            android:layout_height="@dimen/fp_touch_target_min"
+                            android:background="?attr/selectableItemBackgroundBorderless"
                             android:clickable="true"
+                            android:contentDescription="@string/cd_decrease_weight"
                             android:focusable="true"
-                            android:fontFamily="@font/archivo_semibold"
+                            android:fontFamily="@font/archivo_bold"
                             android:gravity="center"
                             android:text="−"
                             android:textColor="@color/fp_text_secondary"
@@ -227,7 +388,7 @@
                         <EditText
                             android:id="@+id/etWeightInput"
                             android:layout_width="0dp"
-                            android:layout_height="48dp"
+                            android:layout_height="@dimen/fp_touch_target_min"
                             android:layout_weight="1"
                             android:background="@null"
                             android:fontFamily="@font/barlow_condensed_bold"
@@ -240,16 +401,17 @@
                             android:text="20"
                             android:textColor="@color/fp_text_ivory"
                             android:textColorHint="@color/fp_text_muted"
-                            android:textSize="30sp" />
+                            android:textSize="28sp" />
 
                         <TextView
                             android:id="@+id/btnWeightPlus"
-                            android:layout_width="44dp"
-                            android:layout_height="48dp"
-                            android:background="?attr/selectableItemBackground"
+                            android:layout_width="@dimen/fp_touch_target_min"
+                            android:layout_height="@dimen/fp_touch_target_min"
+                            android:background="?attr/selectableItemBackgroundBorderless"
                             android:clickable="true"
+                            android:contentDescription="@string/cd_increase_weight"
                             android:focusable="true"
-                            android:fontFamily="@font/archivo_semibold"
+                            android:fontFamily="@font/archivo_bold"
                             android:gravity="center"
                             android:text="+"
                             android:textColor="@color/fp_text_secondary"
@@ -257,13 +419,13 @@
                     </LinearLayout>
                 </LinearLayout>
 
-                <!-- Right Control Block: Reps -->
+                <!-- Reps -->
                 <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="6dp"
                     android:layout_weight="1"
-                    android:background="@drawable/bg_surface_card"
+                    android:background="@drawable/bg_card_tonal"
                     android:gravity="center_horizontal"
                     android:orientation="vertical"
                     android:padding="10dp">
@@ -272,24 +434,24 @@
                         style="@style/TextAppearance.FitPulse.Meta"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="@string/active_label_reps"
-                        android:textSize="11sp" />
+                        android:text="@string/active_label_reps" />
 
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
+                        android:layout_marginTop="2dp"
                         android:gravity="center_vertical"
                         android:orientation="horizontal">
 
                         <TextView
                             android:id="@+id/btnRepsMinus"
-                            android:layout_width="44dp"
-                            android:layout_height="48dp"
-                            android:background="?attr/selectableItemBackground"
+                            android:layout_width="@dimen/fp_touch_target_min"
+                            android:layout_height="@dimen/fp_touch_target_min"
+                            android:background="?attr/selectableItemBackgroundBorderless"
                             android:clickable="true"
+                            android:contentDescription="@string/cd_decrease_reps"
                             android:focusable="true"
-                            android:fontFamily="@font/archivo_semibold"
+                            android:fontFamily="@font/archivo_bold"
                             android:gravity="center"
                             android:text="−"
                             android:textColor="@color/fp_text_secondary"
@@ -298,7 +460,7 @@
                         <EditText
                             android:id="@+id/etRepsInput"
                             android:layout_width="0dp"
-                            android:layout_height="48dp"
+                            android:layout_height="@dimen/fp_touch_target_min"
                             android:layout_weight="1"
                             android:background="@null"
                             android:fontFamily="@font/barlow_condensed_bold"
@@ -310,16 +472,17 @@
                             android:maxLength="3"
                             android:textColor="@color/fp_text_ivory"
                             android:textColorHint="@color/fp_text_muted"
-                            android:textSize="30sp" />
+                            android:textSize="28sp" />
 
                         <TextView
                             android:id="@+id/btnRepsPlus"
-                            android:layout_width="44dp"
-                            android:layout_height="48dp"
-                            android:background="?attr/selectableItemBackground"
+                            android:layout_width="@dimen/fp_touch_target_min"
+                            android:layout_height="@dimen/fp_touch_target_min"
+                            android:background="?attr/selectableItemBackgroundBorderless"
                             android:clickable="true"
+                            android:contentDescription="@string/cd_increase_reps"
                             android:focusable="true"
-                            android:fontFamily="@font/archivo_semibold"
+                            android:fontFamily="@font/archivo_bold"
                             android:gravity="center"
                             android:text="+"
                             android:textColor="@color/fp_text_secondary"
@@ -328,22 +491,29 @@
                 </LinearLayout>
             </LinearLayout>
 
-            <!-- Dominant Set Completion Action -->
+            <!-- 5. Primary Full-Width Volt "Selesai Set" + Secondary Outline "Lewati istirahat" -->
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnLogSet"
                 style="@style/VoltPrimaryButtonStyle"
                 android:layout_width="match_parent"
-                android:layout_height="56dp"
-                android:layout_marginTop="12dp"
-                android:text="@string/active_btn_log_set"
-                android:textSize="15sp" />
+                android:layout_height="@dimen/fp_button_height"
+                android:layout_marginTop="16dp"
+                android:text="@string/active_btn_log_set" />
 
-            <!-- Open Session Set Ledger -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnSkipRest"
+                style="@style/EditorialOutlineButtonStyle"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/fp_button_height"
+                android:layout_marginTop="10dp"
+                android:text="@string/rest_btn_skip" />
+
+            <!-- 6. Session Set Ledger + Finish Session Footer -->
             <TextView
                 style="@style/TextAppearance.FitPulse.Meta"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="18dp"
+                android:layout_marginTop="20dp"
                 android:text="@string/active_logged_sets_header" />
 
             <TextView
@@ -366,7 +536,6 @@
                 android:layout_height="0dp"
                 android:layout_weight="1" />
 
-            <!-- Quiet Next Exercise + Finish Footer -->
             <View
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/fp_hairline"
@@ -376,7 +545,7 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
+                android:layout_marginTop="12dp"
                 android:gravity="center_vertical"
                 android:orientation="horizontal">
 
@@ -392,148 +561,13 @@
                     android:id="@+id/btnFinishWorkout"
                     style="@style/EditorialOutlineButtonStyle"
                     android:layout_width="wrap_content"
-                    android:layout_height="46dp"
+                    android:layout_height="@dimen/fp_touch_target_min"
+                    android:minHeight="@dimen/fp_touch_target_min"
                     android:paddingHorizontal="18dp"
                     android:text="@string/active_btn_finish_workout" />
             </LinearLayout>
 
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
-
-    <!-- LAYER 2: Non-Circular Typography-Led Countdown + Horizontal Timing Track (Praktek_5) -->
-    <LinearLayout
-        android:id="@+id/overlayRestTimer"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:background="@color/fp_bg_obsidian"
-        android:clickable="true"
-        android:focusable="true"
-        android:orientation="vertical"
-        android:padding="24dp"
-        android:visibility="gone">
-
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1" />
-
-        <LinearLayout
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
-
-            <View
-                android:layout_width="6dp"
-                android:layout_height="6dp"
-                android:layout_marginEnd="8dp"
-                android:background="@color/fp_accent_volt" />
-
-            <TextView
-                android:id="@+id/tvRestStatusLabel"
-                style="@style/TextAppearance.FitPulse.CompactLabel"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/rest_status_running" />
-        </LinearLayout>
-
-        <!-- Monumental Tabular Countdown (Flush-Left, Readable from Floor/Bench) -->
-        <TextView
-            android:id="@+id/tvRestCountdown"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:fontFamily="@font/barlow_condensed_bold"
-            android:fontFeatureSettings="tnum"
-            android:includeFontPadding="false"
-            android:letterSpacing="-0.02"
-            android:text="01:00"
-            android:textColor="@color/fp_text_ivory"
-            android:textSize="92sp" />
-
-        <!-- Linear Horizontal Timing Track (6dp, Non-Circular) -->
-        <ProgressBar
-            android:id="@+id/progressRestTrack"
-            style="?android:attr/progressBarStyleHorizontal"
-            android:layout_width="match_parent"
-            android:layout_height="6dp"
-            android:layout_marginTop="12dp"
-            android:max="1000"
-            android:progress="1000"
-            android:progressDrawable="@drawable/progress_horizontal_rest_track" />
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
-            android:orientation="horizontal">
-            <TextView style="@style/TextAppearance.FitPulse.Meta" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:fontFeatureSettings="tnum" android:text="0s" android:textSize="10sp" />
-            <TextView style="@style/TextAppearance.FitPulse.Meta" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:fontFeatureSettings="tnum" android:gravity="center_horizontal" android:text="15s" android:textSize="10sp" />
-            <TextView style="@style/TextAppearance.FitPulse.Meta" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:fontFeatureSettings="tnum" android:gravity="center_horizontal" android:text="30s" android:textSize="10sp" />
-            <TextView style="@style/TextAppearance.FitPulse.Meta" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:fontFeatureSettings="tnum" android:gravity="center_horizontal" android:text="45s" android:textSize="10sp" />
-            <TextView style="@style/TextAppearance.FitPulse.Meta" android:layout_width="wrap_content" android:layout_height="wrap_content" android:fontFeatureSettings="tnum" android:text="60s" android:textSize="10sp" />
-        </LinearLayout>
-
-        <!-- Open Hairline Up-Next Preview (Zero 4-Sided Box) -->
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="@dimen/fp_hairline"
-            android:layout_marginTop="24dp"
-            android:background="@color/fp_rule_hairline" />
-
-        <TextView
-            android:id="@+id/tvRestNextHint"
-            style="@style/TextAppearance.FitPulse.Body"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:paddingVertical="14dp"
-            android:fontFeatureSettings="tnum"
-            android:text="@string/rest_hint_next_set"
-            android:textColor="@color/fp_text_ivory" />
-
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="@dimen/fp_hairline"
-            android:background="@color/fp_rule_hairline" />
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="24dp"
-            android:orientation="horizontal"
-            android:weightSum="2">
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnPauseResumeRest"
-                style="@style/EditorialOutlineButtonStyle"
-                android:layout_width="0dp"
-                android:layout_height="52dp"
-                android:layout_marginEnd="6dp"
-                android:layout_weight="1"
-                android:text="@string/rest_btn_pause" />
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnAdd15SecRest"
-                style="@style/EditorialOutlineButtonStyle"
-                android:layout_width="0dp"
-                android:layout_height="52dp"
-                android:layout_marginStart="6dp"
-                android:layout_weight="1"
-                android:text="@string/rest_btn_plus_15" />
-        </LinearLayout>
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnSkipRest"
-            style="@style/VoltPrimaryButtonStyle"
-            android:layout_width="match_parent"
-            android:layout_height="54dp"
-            android:layout_marginTop="10dp"
-            android:text="@string/rest_btn_skip" />
-
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1" />
-    </LinearLayout>
 
 </FrameLayout>

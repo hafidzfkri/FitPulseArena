@@ -6,6 +6,7 @@ import android.media.AudioAttributes
 import android.media.SoundPool
 import android.os.Bundle
 import android.os.CountDownTimer
+import android.view.HapticFeedbackConstants
 import android.view.View
 import android.widget.LinearLayout
 import android.widget.TextView
@@ -23,9 +24,10 @@ import java.io.File
 import java.util.Locale
 
 /**
- * Instrumen Eksekusi Latihan Aktif dengan kontrol beban/repetisi ramah sentuhan,
- * Rest Timer Non-Lingkaran (Typography-Led 92sp + Horizontal Timing Track 6dp),
- * dan efek suara WAV SoundPool (Praktek_4, 5, & 12).
+ * Instrumen Eksekusi Latihan Aktif (C - Hybrid):
+ * Kartu referensi 20dp, nama gerakan condensed 40sp, kartu Rest Timer bercincin progres +
+ * titik indikator set aktif memanjang (10dp -> 28dp), tombol Volt Selesai Set dengan umpan balik
+ * centang + haptic ringan, dan efek suara WAV SoundPool (Praktek_4, 5, & 12).
  */
 class ActiveWorkoutActivity : AppCompatActivity() {
 
@@ -38,6 +40,7 @@ class ActiveWorkoutActivity : AppCompatActivity() {
 
     private var currentExerciseIndex = 0
     private var completedSets = 0
+    private var setsDoneInCurrentExercise = 0
     private var totalReps = 0
     private var sessionStartMillis = 0L
     private val loggedSetLines = arrayListOf<String>()
@@ -46,7 +49,9 @@ class ActiveWorkoutActivity : AppCompatActivity() {
     private var totalRestMillis = 60_000L
     private var remainingRestMillis = 60_000L
     private var remainingRestSeconds = 60
+    private var isRestRunning = false
     private var isRestPaused = false
+    private var resetButtonLabelRunnable: Runnable? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         SettingsManager.applyAppThemeAndLocale(this)
@@ -64,10 +69,16 @@ class ActiveWorkoutActivity : AppCompatActivity() {
         val workoutId = intent.getStringExtra(EXTRA_WORKOUT_ID).orEmpty()
         program = PresetWorkoutsData.findById(workoutId) ?: PresetWorkoutsData.programs.first()
 
+        val defaultRestSec = ProfilePrefsManager(this).getDefaultRestSeconds()
+        totalRestMillis = defaultRestSec * 1_000L
+        remainingRestMillis = totalRestMillis
+        remainingRestSeconds = defaultRestSec
+
         if (savedInstanceState != null) {
             currentExerciseIndex = savedInstanceState.getInt(KEY_EXERCISE_INDEX, 0)
                 .coerceIn(0, program.exercises.lastIndex)
             completedSets = savedInstanceState.getInt(KEY_COMPLETED_SETS, 0)
+            setsDoneInCurrentExercise = savedInstanceState.getInt(KEY_EXERCISE_SETS_DONE, 0)
             totalReps = savedInstanceState.getInt(KEY_TOTAL_REPS, 0)
             sessionStartMillis = savedInstanceState.getLong(KEY_START_MILLIS, System.currentTimeMillis())
             binding.etWeightInput.setText(savedInstanceState.getString(KEY_WEIGHT_INPUT, "20"))
@@ -83,6 +94,7 @@ class ActiveWorkoutActivity : AppCompatActivity() {
         setupSessionControls()
         renderCurrentExercise(prefillInputs = savedInstanceState == null)
         renderCountersAndLogList()
+        renderStandbyRestCard()
     }
 
     private fun setupSoundPoolAndWavCues() {
@@ -124,7 +136,7 @@ class ActiveWorkoutActivity : AppCompatActivity() {
 
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
-                if (binding.overlayRestTimer.isVisible) {
+                if (isRestRunning) {
                     hideRestOverlay()
                 } else {
                     confirmDiscardSession()
@@ -135,7 +147,9 @@ class ActiveWorkoutActivity : AppCompatActivity() {
         binding.btnPrevExercise.setOnClickListener {
             if (currentExerciseIndex > 0) {
                 currentExerciseIndex--
+                setsDoneInCurrentExercise = 0
                 renderCurrentExercise(prefillInputs = true)
+                renderSetIndicatorDots(animateActiveDot = true)
                 MotionHelper.slideExerciseTransition(binding.cardCurrentExercise, movingForward = false)
             }
         }
@@ -143,12 +157,13 @@ class ActiveWorkoutActivity : AppCompatActivity() {
         binding.btnNextExercise.setOnClickListener {
             if (currentExerciseIndex < program.exercises.lastIndex) {
                 currentExerciseIndex++
+                setsDoneInCurrentExercise = 0
                 renderCurrentExercise(prefillInputs = true)
+                renderSetIndicatorDots(animateActiveDot = true)
                 MotionHelper.slideExerciseTransition(binding.cardCurrentExercise, movingForward = true)
             }
         }
 
-        // Thumb-friendly Weight & Reps Steppers
         binding.btnWeightMinus.setOnClickListener {
             binding.etWeightInput.setText(
                 WorkoutSessionCalculator.stepWeightKg(binding.etWeightInput.text?.toString().orEmpty(), -2.5)
@@ -183,6 +198,17 @@ class ActiveWorkoutActivity : AppCompatActivity() {
         }
 
         binding.btnAdd15SecRest.setOnClickListener {
+            if (!isRestRunning) {
+                val defaultRest = ProfilePrefsManager(this).getDefaultRestSeconds() + 15
+                showAndStartRestOverlay(
+                    restSeconds = defaultRest,
+                    nextWeightDisplay = binding.etWeightInput.text?.toString().orEmpty().ifBlank { "0" },
+                    nextReps = WorkoutSessionCalculator.parseValidReps(
+                        binding.etRepsInput.text?.toString().orEmpty()
+                    ) ?: program.exercises[currentExerciseIndex].reps
+                )
+                return@setOnClickListener
+            }
             remainingRestMillis += 15_000L
             totalRestMillis = maxOf(totalRestMillis, remainingRestMillis)
             remainingRestSeconds = ((remainingRestMillis + 999L) / 1_000L).toInt()
@@ -250,7 +276,96 @@ class ActiveWorkoutActivity : AppCompatActivity() {
             binding.etRepsInput.error = null
         }
 
-        binding.btnLogSet.text = getString(R.string.active_btn_log_set_numbered, completedSets + 1)
+        binding.btnLogSet.text = getString(R.string.active_btn_log_set)
+        renderSetIndicatorDots(animateActiveDot = false)
+    }
+
+    private fun renderSetIndicatorDots(animateActiveDot: Boolean) {
+        val targetSets = program.exercises[currentExerciseIndex].sets.coerceIn(1, 8)
+        val activeSetZeroBased = setsDoneInCurrentExercise.coerceAtMost(targetSets - 1)
+        val displaySetOneBased = (setsDoneInCurrentExercise + 1).coerceAtMost(targetSets)
+
+        binding.tvSetProgressMeta.text = getString(
+            R.string.active_set_progress_format,
+            displaySetOneBased,
+            targetSets
+        )
+
+        val container = binding.containerSetDots
+        container.removeAllViews()
+        val density = resources.displayMetrics.density
+        val dotHeightPx = (10f * density).toInt().coerceAtLeast(1)
+        val roundWidthPx = dotHeightPx
+        val elongatedWidthPx = (28f * density).toInt().coerceAtLeast(roundWidthPx)
+        val gapPx = (6f * density).toInt()
+
+        for (idx in 0 until targetSets) {
+            val isActive = idx == activeSetZeroBased && setsDoneInCurrentExercise < targetSets
+            val isDone = idx < setsDoneInCurrentExercise
+            val dotView = View(this).apply {
+                layoutParams = LinearLayout.LayoutParams(
+                    if (isActive) elongatedWidthPx else roundWidthPx,
+                    dotHeightPx
+                ).apply {
+                    if (idx < targetSets - 1) marginEnd = gapPx
+                }
+                setBackgroundResource(
+                    when {
+                        isActive -> R.drawable.bg_set_dot_active
+                        isDone -> R.drawable.bg_set_dot_done
+                        else -> R.drawable.bg_set_dot_pending
+                    }
+                )
+            }
+            container.addView(dotView)
+
+            if (isActive && animateActiveDot) {
+                val dur = MotionHelper.duration(this, 200L)
+                if (dur > 0L) {
+                    dotView.pivotX = 0f
+                    dotView.scaleX = 0.36f
+                    dotView.animate()
+                        .scaleX(1f)
+                        .setDuration(dur)
+                        .setInterpolator(MotionHelper.EASE_OUT_ATHLETIC)
+                        .start()
+                }
+            }
+        }
+    }
+
+    private fun playLogSetButtonCheckFeedback(setNumber: Int) {
+        binding.btnLogSet.performHapticFeedback(
+            if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.R) {
+                HapticFeedbackConstants.CONFIRM
+            } else {
+                HapticFeedbackConstants.CLOCK_TICK
+            }
+        )
+
+        resetButtonLabelRunnable?.let { binding.btnLogSet.removeCallbacks(it) }
+        binding.btnLogSet.text = getString(R.string.active_btn_log_set_checked, setNumber)
+
+        val dur = MotionHelper.duration(this, 180L)
+        if (dur > 0L) {
+            binding.btnLogSet.animate().cancel()
+            binding.btnLogSet.scaleX = 0.97f
+            binding.btnLogSet.scaleY = 0.97f
+            binding.btnLogSet.animate()
+                .scaleX(1f)
+                .scaleY(1f)
+                .setDuration(dur)
+                .setInterpolator(MotionHelper.EASE_OUT_ATHLETIC)
+                .start()
+        }
+
+        val restoreRunnable = Runnable {
+            if (!isFinishing && !isDestroyed) {
+                binding.btnLogSet.text = getString(R.string.active_btn_log_set)
+            }
+        }
+        resetButtonLabelRunnable = restoreRunnable
+        binding.btnLogSet.postDelayed(restoreRunnable, 650L)
     }
 
     private fun handleLogSet() {
@@ -273,6 +388,7 @@ class ActiveWorkoutActivity : AppCompatActivity() {
 
         val currentExercise = program.exercises[currentExerciseIndex]
         completedSets++
+        setsDoneInCurrentExercise++
         totalReps += validReps
 
         val logLine = getString(
@@ -285,8 +401,9 @@ class ActiveWorkoutActivity : AppCompatActivity() {
         loggedSetLines.add(0, logLine)
 
         playAudioCue(NadaGenerator.CUE_SET_DONE)
+        playLogSetButtonCheckFeedback(completedSets)
         renderCountersAndLogList()
-        binding.btnLogSet.text = getString(R.string.active_btn_log_set_numbered, completedSets + 1)
+        renderSetIndicatorDots(animateActiveDot = true)
 
         val profilePrefs = ProfilePrefsManager(this)
         if (profilePrefs.isAutoStartRestEnabled()) {
@@ -330,17 +447,34 @@ class ActiveWorkoutActivity : AppCompatActivity() {
         }
     }
 
+    private fun renderStandbyRestCard() {
+        val defaultSec = ProfilePrefsManager(this).getDefaultRestSeconds()
+        isRestRunning = false
+        isRestPaused = false
+        totalRestMillis = defaultSec * 1_000L
+        remainingRestMillis = totalRestMillis
+        remainingRestSeconds = defaultSec
+
+        binding.overlayRestTimer.isVisible = true
+        binding.tvRestStatusLabel.text = getString(R.string.active_rest_standby_label)
+        binding.tvRestNextHint.isVisible = false
+        binding.rowRestInlineActions.isVisible = false
+        updateRestTimerUi()
+    }
+
     private fun showAndStartRestOverlay(
         restSeconds: Int,
         nextWeightDisplay: String,
         nextReps: Int
     ) {
+        isRestRunning = true
         isRestPaused = false
         totalRestMillis = restSeconds * 1_000L
         remainingRestMillis = totalRestMillis
         remainingRestSeconds = restSeconds
 
         val currentExercise = program.exercises[currentExerciseIndex]
+        binding.overlayRestTimer.isVisible = true
         binding.tvRestStatusLabel.text = getString(R.string.rest_status_running)
         binding.btnPauseResumeRest.text = getString(R.string.rest_btn_pause)
         binding.tvRestNextHint.text = getString(
@@ -350,37 +484,21 @@ class ActiveWorkoutActivity : AppCompatActivity() {
             nextWeightDisplay,
             nextReps
         )
+        binding.tvRestNextHint.isVisible = true
+        binding.rowRestInlineActions.isVisible = true
         updateRestTimerUi()
-
-        val openDur = MotionHelper.duration(this, 220L)
-        binding.overlayRestTimer.animate().cancel()
-        binding.overlayRestTimer.isVisible = true
-        if (openDur == 0L) {
-            binding.overlayRestTimer.alpha = 1f
-            binding.overlayRestTimer.scaleX = 1f
-            binding.overlayRestTimer.scaleY = 1f
-        } else {
-            binding.overlayRestTimer.alpha = 0f
-            binding.overlayRestTimer.scaleX = 0.98f
-            binding.overlayRestTimer.scaleY = 0.98f
-            binding.overlayRestTimer.animate()
-                .alpha(1f)
-                .scaleX(1f)
-                .scaleY(1f)
-                .setDuration(openDur)
-                .setInterpolator(MotionHelper.EASE_OUT_ATHLETIC)
-                .start()
-        }
 
         runRestCountdown(remainingRestMillis)
     }
 
     private fun updateRestTimerUi() {
         binding.tvRestCountdown.text = WorkoutSessionCalculator.formatCountdown(remainingRestSeconds)
-        binding.progressRestTrack.progress = WorkoutSessionCalculator.computeRestTrackProgressPermille(
+        val permille = WorkoutSessionCalculator.computeRestTrackProgressPermille(
             remainingMillis = remainingRestMillis,
             totalMillis = totalRestMillis
         )
+        binding.progressRestTrack.progress = permille
+        binding.ringRestTimer.progress = permille
     }
 
     private fun runRestCountdown(durationMillis: Long) {
@@ -403,6 +521,7 @@ class ActiveWorkoutActivity : AppCompatActivity() {
     }
 
     private fun togglePauseResumeRest() {
+        if (!isRestRunning) return
         if (!isRestPaused) {
             isRestPaused = true
             restTimer?.cancel()
@@ -418,8 +537,7 @@ class ActiveWorkoutActivity : AppCompatActivity() {
 
     private fun hideRestOverlay() {
         restTimer?.cancel()
-        isRestPaused = false
-        binding.overlayRestTimer.isVisible = false
+        renderStandbyRestCard()
     }
 
     private fun handleFinishWorkout() {
@@ -473,6 +591,7 @@ class ActiveWorkoutActivity : AppCompatActivity() {
         super.onSaveInstanceState(outState)
         outState.putInt(KEY_EXERCISE_INDEX, currentExerciseIndex)
         outState.putInt(KEY_COMPLETED_SETS, completedSets)
+        outState.putInt(KEY_EXERCISE_SETS_DONE, setsDoneInCurrentExercise)
         outState.putInt(KEY_TOTAL_REPS, totalReps)
         outState.putLong(KEY_START_MILLIS, sessionStartMillis)
         outState.putString(KEY_WEIGHT_INPUT, binding.etWeightInput.text?.toString().orEmpty())
@@ -480,6 +599,7 @@ class ActiveWorkoutActivity : AppCompatActivity() {
     }
 
     override fun onDestroy() {
+        resetButtonLabelRunnable?.let { binding.btnLogSet.removeCallbacks(it) }
         restTimer?.cancel()
         soundPool.release()
         super.onDestroy()
@@ -490,6 +610,7 @@ class ActiveWorkoutActivity : AppCompatActivity() {
 
         private const val KEY_EXERCISE_INDEX = "key_exercise_index"
         private const val KEY_COMPLETED_SETS = "key_completed_sets"
+        private const val KEY_EXERCISE_SETS_DONE = "key_exercise_sets_done"
         private const val KEY_TOTAL_REPS = "key_total_reps"
         private const val KEY_START_MILLIS = "key_start_millis"
         private const val KEY_WEIGHT_INPUT = "key_weight_input"

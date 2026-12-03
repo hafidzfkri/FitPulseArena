@@ -80,26 +80,33 @@
     <string name="toast_exercise_saved">Gerakan baru tersimpan ke database</string>
     <string name="toast_tips_phase6">Catatan pelatih siap dibuka</string>
 
-    <!-- Active Workout Performance Tool & Non-Circular Horizontal Rest Timer (Praktek_4, 5, 12) -->
-    <string name="active_btn_cancel">Akhiri</string>
+    <!-- Active Workout Performance Tool & Ring Rest Timer Card (Praktek_4, 5, 12) -->
+    <string name="active_btn_cancel">Batal</string>
     <string name="active_audio_loading">Audio…</string>
     <string name="active_audio_ready">Audio siap</string>
-    <string name="active_meta_progress_format">%1$02d / %2$02d</string>
+    <string name="active_meta_progress_format">Gerakan %1$d / %2$d</string>
     <string name="active_step_badge_format">Gerakan %1$02d</string>
-    <string name="active_target_sets_reps_format">Target %1$d × %2$d</string>
+    <string name="active_target_sets_reps_format">%1$d set × %2$d reps</string>
     <string name="active_btn_prev_exercise">Sebelumnya</string>
     <string name="active_btn_next_exercise">Berikutnya</string>
     <string name="active_section_set_logger">Eksekusi set aktif</string>
     <string name="active_label_weight_kg">Beban (kg)</string>
     <string name="active_label_reps">Repetisi</string>
+    <string name="cd_decrease_weight">Kurangi beban</string>
+    <string name="cd_increase_weight">Tambah beban</string>
+    <string name="cd_decrease_reps">Kurangi repetisi</string>
+    <string name="cd_increase_reps">Tambah repetisi</string>
     <string name="active_sets_done_format">%1$d set selesai</string>
     <string name="active_total_reps_format">%1$d total repetisi</string>
     <string name="active_hint_reps_input">10</string>
     <string name="active_hint_weight_input">20</string>
-    <string name="active_btn_log_set">Selesaikan Set</string>
-    <string name="active_btn_log_set_numbered">Selesaikan Set %1$02d</string>
+    <string name="active_btn_log_set">Selesai Set</string>
+    <string name="active_btn_log_set_numbered">Selesai Set</string>
+    <string name="active_btn_log_set_checked">✓ Set %1$d Tercatat</string>
+    <string name="active_set_progress_format">Set %1$d dari %2$d</string>
+    <string name="active_rest_standby_label">Siap eksekusi</string>
     <string name="active_logged_sets_header">Catatan set sesi ini</string>
-    <string name="active_logged_empty">Belum ada set tercatat. Atur beban dan repetisi lalu tekan Selesaikan Set.</string>
+    <string name="active_logged_empty">Belum ada set tercatat. Atur beban dan repetisi lalu tekan Selesai Set.</string>
     <string name="active_logged_row_format">Set %1$02d   %2$s   —   %3$s kg × %4$d</string>
     <string name="active_next_movement_format">Lanjut: %1$s</string>
     <string name="active_next_movement_final">Gerakan terakhir dalam program</string>
@@ -110,8 +117,8 @@
     <string name="dialog_cancel_workout_msg">Catatan set pada sesi ini belum disimpan ke buku riwayat latihan.</string>
     <string name="dialog_btn_confirm_cancel">Akhiri sesi</string>
     <string name="dialog_btn_keep_training">Lanjut berlatih</string>
-    <string name="rest_status_running">Jeda istirahat aktif</string>
-    <string name="rest_status_paused">Jeda istirahat dihentikan sementara</string>
+    <string name="rest_status_running">Istirahat</string>
+    <string name="rest_status_paused">Istirahat dijeda</string>
     <string name="rest_hint_next_set">Atur napas dan siapkan posisi untuk set berikutnya.</string>
     <string name="rest_up_next_format">Berikutnya: Set %1$02d — %2$s (%3$s kg × %4$d)</string>
     <string name="rest_btn_pause">Jeda</string>

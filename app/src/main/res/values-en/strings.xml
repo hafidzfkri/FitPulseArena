@@ -80,24 +80,31 @@
     <string name="toast_exercise_saved">New movement saved to database</string>
     <string name="toast_tips_phase6">Coach notes ready</string>
 
-    <!-- Active Workout Performance Tool & Horizontal Rest Timer -->
-    <string name="active_btn_cancel">End</string>
+    <!-- Active Workout Performance Tool & Ring Rest Timer Card -->
+    <string name="active_btn_cancel">Cancel</string>
     <string name="active_audio_loading">Audio…</string>
     <string name="active_audio_ready">Audio ready</string>
-    <string name="active_meta_progress_format">%1$02d / %2$02d</string>
+    <string name="active_meta_progress_format">Movement %1$d / %2$d</string>
     <string name="active_step_badge_format">Movement %1$02d</string>
-    <string name="active_target_sets_reps_format">Target %1$d × %2$d</string>
+    <string name="active_target_sets_reps_format">%1$d sets × %2$d reps</string>
     <string name="active_btn_prev_exercise">Previous</string>
     <string name="active_btn_next_exercise">Next</string>
     <string name="active_section_set_logger">Active set execution</string>
     <string name="active_label_weight_kg">Weight (kg)</string>
     <string name="active_label_reps">Reps</string>
+    <string name="cd_decrease_weight">Decrease weight</string>
+    <string name="cd_increase_weight">Increase weight</string>
+    <string name="cd_decrease_reps">Decrease reps</string>
+    <string name="cd_increase_reps">Increase reps</string>
     <string name="active_sets_done_format">%1$d sets done</string>
     <string name="active_total_reps_format">%1$d total reps</string>
     <string name="active_hint_reps_input">10</string>
     <string name="active_hint_weight_input">20</string>
     <string name="active_btn_log_set">Complete Set</string>
-    <string name="active_btn_log_set_numbered">Complete Set %1$02d</string>
+    <string name="active_btn_log_set_numbered">Complete Set</string>
+    <string name="active_btn_log_set_checked">✓ Set %1$d Logged</string>
+    <string name="active_set_progress_format">Set %1$d of %2$d</string>
+    <string name="active_rest_standby_label">Ready for set</string>
     <string name="active_logged_sets_header">Session set ledger</string>
     <string name="active_logged_empty">No sets recorded yet. Set weight and reps, then tap Complete Set.</string>
     <string name="active_logged_row_format">Set %1$02d   %2$s   —   %3$s kg × %4$d</string>
@@ -110,7 +117,7 @@
     <string name="dialog_cancel_workout_msg">Completed sets from this session have not been saved to your training log.</string>
     <string name="dialog_btn_confirm_cancel">End session</string>
     <string name="dialog_btn_keep_training">Keep training</string>
-    <string name="rest_status_running">Resting</string>
+    <string name="rest_status_running">Rest</string>
     <string name="rest_status_paused">Rest paused</string>
     <string name="rest_hint_next_set">Control breathing and set your stance for the next set.</string>
     <string name="rest_up_next_format">Up Next: Set %1$02d — %2$s (%3$s kg × %4$d)</string>
