@@ -9,7 +9,7 @@
 
     <!-- Bottom Navigation (Praktek_10) -->
     <string name="nav_home">Beranda</string>
-    <string name="nav_train">Latihan</string>
+    <string name="nav_train">Latih</string>
     <string name="nav_progress">Progres</string>
     <string name="nav_profile">Profil</string>
 

@@ -2,19 +2,20 @@ package com.example.fitpulsearena
 
 import android.os.Build
 import android.os.Bundle
+import android.view.HapticFeedbackConstants
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import androidx.core.view.doOnLayout
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
 import com.example.fitpulsearena.databinding.ActivityMainBinding
+import com.google.android.material.transition.MaterialFadeThrough
 
 /**
- * Single-Activity Host dengan Architectural Top-Datum BottomNavigationView 4-Tab (Praktek_10)
- * serta koreografi cold-start Splash "ENTER THE ARENA" (<=820 ms, tanpa delay buatan).
+ * Single-Activity Host dengan Material 3 Pill BottomNavigationView 4-Tab (Praktek_10),
+ * transisi MaterialFadeThrough 200 ms, serta cold-start Splash "ENTER THE ARENA".
  */
 class MainActivity : AppCompatActivity() {
 
@@ -45,7 +46,7 @@ class MainActivity : AppCompatActivity() {
             insets
         }
         ViewCompat.setOnApplyWindowInsetsListener(binding.bottomNav) { nav, insets ->
-            nav.setPadding(0, 0, 0, 0)
+            nav.setPadding(0, nav.paddingTop, 0, nav.paddingBottom)
             insets
         }
 
@@ -54,14 +55,12 @@ class MainActivity : AppCompatActivity() {
             maybePlayEnterTheArenaSplash()
         }
 
-        binding.bottomNav.doOnLayout {
-            updateNavDatumPosition(tabIndexForMenuId(binding.bottomNav.selectedItemId), animate = false)
-        }
-
         binding.bottomNav.setOnItemSelectedListener { item ->
+            val previousItemId = binding.bottomNav.selectedItemId
             supportFragmentManager.popBackStack(null, FragmentManager.POP_BACK_STACK_INCLUSIVE)
-            val tabIndex = tabIndexForMenuId(item.itemId)
-            updateNavDatumPosition(tabIndex, animate = true)
+            if (item.itemId != previousItemId) {
+                binding.bottomNav.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
+            }
 
             when (item.itemId) {
                 R.id.menu_home -> {
@@ -89,43 +88,16 @@ class MainActivity : AppCompatActivity() {
         binding.bottomNav.selectedItemId = menuItemId
     }
 
-    private fun tabIndexForMenuId(menuId: Int): Int = when (menuId) {
-        R.id.menu_home -> 0
-        R.id.menu_train -> 1
-        R.id.menu_progress -> 2
-        R.id.menu_profile -> 3
-        else -> 0
-    }
-
-    private fun updateNavDatumPosition(tabIndex: Int, animate: Boolean) {
-        val totalWidth = binding.bottomNav.width
-        if (totalWidth <= 0) return
-        val tabWidth = totalWidth / 4
-        val params = binding.navActiveDatum.layoutParams
-        if (params.width != tabWidth) {
-            params.width = tabWidth
-            binding.navActiveDatum.layoutParams = params
-        }
-        val targetX = (tabIndex * tabWidth).toFloat()
-        val dur = if (animate) MotionHelper.duration(this, 150L) else 0L
-        binding.navActiveDatum.animate().cancel()
-        if (dur == 0L) {
-            binding.navActiveDatum.translationX = targetX
-        } else {
-            binding.navActiveDatum.animate()
-                .translationX(targetX)
-                .setDuration(dur)
-                .setInterpolator(MotionHelper.EASE_OUT_ATHLETIC)
-                .start()
-        }
-    }
-
     private fun replacePrimaryTab(fragment: Fragment, animateFade: Boolean = true) {
-        val tx = supportFragmentManager.beginTransaction()
-        if (animateFade && !MotionHelper.isReducedMotionEnabled(this)) {
-            tx.setCustomAnimations(android.R.anim.fade_in, android.R.anim.fade_out)
+        val dur = if (animateFade) MotionHelper.duration(this, 200L) else 0L
+        if (dur > 0L) {
+            val current = supportFragmentManager.findFragmentById(R.id.fragmentContainer)
+            current?.exitTransition = MaterialFadeThrough().apply { duration = dur }
+            fragment.enterTransition = MaterialFadeThrough().apply { duration = dur }
         }
-        tx.replace(R.id.fragmentContainer, fragment).commit()
+        supportFragmentManager.beginTransaction()
+            .replace(R.id.fragmentContainer, fragment)
+            .commit()
     }
 
     private fun maybePlayEnterTheArenaSplash() {

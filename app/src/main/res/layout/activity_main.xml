@@ -21,41 +21,39 @@
             android:layout_height="0dp"
             android:layout_weight="1" />
 
-        <!-- Architectural Top-Datum Navigation Bar (1dp rule + 2dp sliding active datum) -->
-        <FrameLayout
+        <!-- Subtle 1dp Top Hairline Divider (legacy navActiveDatum ID preserved & hidden) -->
+        <View
             android:layout_width="match_parent"
-            android:layout_height="2dp"
-            android:background="@color/fp_nav_bar_bg">
+            android:layout_height="@dimen/fp_hairline"
+            android:background="@color/fp_rule_hairline" />
 
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="@dimen/fp_hairline"
-                android:layout_gravity="top"
-                android:background="@color/fp_rule_hairline" />
+        <View
+            android:id="@+id/navActiveDatum"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:visibility="gone" />
 
-            <View
-                android:id="@+id/navActiveDatum"
-                android:layout_width="90dp"
-                android:layout_height="2dp"
-                android:background="@color/fp_accent_volt" />
-        </FrameLayout>
-
+        <!-- Material 3 Bottom Navigation with 56x30dp Volt Pill Active Indicator -->
         <com.google.android.material.bottomnavigation.BottomNavigationView
             android:id="@+id/bottomNav"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:background="@color/fp_nav_bar_bg"
+            android:paddingTop="4dp"
+            android:paddingBottom="4dp"
             app:elevation="0dp"
-            app:itemActiveIndicatorStyle="@null"
-            app:itemIconSize="20dp"
-            app:itemIconTint="@color/selector_bottom_nav"
+            app:itemActiveIndicatorStyle="@style/FitPulseBottomNavIndicator"
+            app:itemIconSize="22dp"
+            app:itemIconTint="@color/selector_bottom_nav_icon"
             app:itemRippleColor="@android:color/transparent"
-            app:itemTextColor="@color/selector_bottom_nav"
+            app:itemTextAppearanceActive="@style/TextAppearance.FitPulse.BottomNavActive"
+            app:itemTextAppearanceInactive="@style/TextAppearance.FitPulse.BottomNavInactive"
+            app:itemTextColor="@color/selector_bottom_nav_text"
             app:labelVisibilityMode="labeled"
             app:menu="@menu/bottom_nav_menu" />
     </LinearLayout>
 
-    <!-- LAYER 2: "ENTER THE ARENA" Typography-Led Cold Start Splash (<=820ms, Zero Spinner/Circle) -->
+    <!-- LAYER 2: "ENTER THE ARENA" Typography-Led Cold Start Splash (<=820ms, Aligned to C-Hybrid Palette) -->
     <LinearLayout
         android:id="@+id/overlayArenaSplash"
         android:layout_width="match_parent"
@@ -123,10 +121,10 @@
 
         <View
             android:id="@+id/viewSplashRule"
-            android:layout_width="48dp"
-            android:layout_height="2dp"
+            android:layout_width="56dp"
+            android:layout_height="4dp"
             android:layout_marginTop="14dp"
-            android:background="@color/fp_rule_hairline" />
+            android:background="@drawable/bg_day_tick_active" />
 
         <TextView
             android:id="@+id/tvSplashTagline"
