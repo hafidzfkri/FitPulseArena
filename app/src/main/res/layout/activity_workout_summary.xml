@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/summaryRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/fp_bg_obsidian"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:id="@+id/summaryContentBlock"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/fp_screen_margin">
+
+        <TextView
+            style="@style/TextAppearance.FitPulse.Meta"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/summary_badge_completed" />
+
+        <TextView
+            android:id="@+id/tvSummaryWorkoutCode"
+            style="@style/TextAppearance.FitPulse.DisplayHero"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:includeFontPadding="false" />
+
+        <TextView
+            android:id="@+id/tvSummaryWorkoutTitle"
+            style="@style/TextAppearance.FitPulse.CompactLabel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:textSize="15sp" />
+
+        <TextView
+            android:id="@+id/tvSummaryTimestamp"
+            style="@style/TextAppearance.FitPulse.Meta"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:fontFeatureSettings="tnum" />
+
+        <!-- Open 2x2 Architectural Summary Matrix (Divided by 1dp Hairlines, Zero Rounded Card) -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/fp_datum_rule"
+            android:layout_marginTop="24dp"
+            android:background="@color/fp_rule_hairline" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:weightSum="2">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:paddingVertical="18dp"
+                android:paddingEnd="12dp">
+
+                <TextView
+                    style="@style/TextAppearance.FitPulse.Meta"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/summary_stat_duration_label" />
+
+                <TextView
+                    android:id="@+id/tvSummaryDuration"
+                    style="@style/TextAppearance.FitPulse.StatLarge"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp" />
+            </LinearLayout>
+
+            <View
+                android:layout_width="@dimen/fp_hairline"
+                android:layout_height="match_parent"
+                android:background="@color/fp_rule_hairline" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:paddingVertical="18dp"
+                android:paddingStart="16dp">
+
+                <TextView
+                    style="@style/TextAppearance.FitPulse.Meta"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/summary_stat_sets_label" />
+
+                <TextView
+                    android:id="@+id/tvSummarySets"
+                    style="@style/TextAppearance.FitPulse.StatLarge"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/fp_hairline"
+            android:background="@color/fp_rule_hairline" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:weightSum="2">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:paddingVertical="18dp"
+                android:paddingEnd="12dp">
+
+                <TextView
+                    style="@style/TextAppearance.FitPulse.Meta"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/summary_stat_reps_label" />
+
+                <TextView
+                    android:id="@+id/tvSummaryReps"
+                    style="@style/TextAppearance.FitPulse.StatLarge"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp" />
+            </LinearLayout>
+
+            <View
+                android:layout_width="@dimen/fp_hairline"
+                android:layout_height="match_parent"
+                android:background="@color/fp_rule_hairline" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:paddingVertical="18dp"
+                android:paddingStart="16dp">
+
+                <TextView
+                    style="@style/TextAppearance.FitPulse.Meta"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/summary_stat_xp_label" />
+
+                <TextView
+                    android:id="@+id/tvSummaryXp"
+                    style="@style/TextAppearance.FitPulse.StatLarge"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:textColor="@color/fp_accent_volt" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/fp_hairline"
+            android:background="@color/fp_rule_hairline" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnShareSummary"
+            style="@style/EditorialOutlineButtonStyle"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginTop="@dimen/fp_section_gap"
+            android:text="@string/summary_btn_share" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnDoneSummary"
+            style="@style/VoltPrimaryButtonStyle"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="10dp"
+            android:text="@string/summary_btn_done" />
+
+    </LinearLayout>
+</ScrollView>

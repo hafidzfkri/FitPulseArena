@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Flat Matte Plane replacing old fake gradient (Zero gradient per Section 03.C) -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/fp_surface_card" />
+    <corners android:radius="@dimen/fp_card_radius" />
+    <stroke
+        android:width="@dimen/fp_hairline"
+        android:color="@color/fp_rule_hairline" />
+</shape>

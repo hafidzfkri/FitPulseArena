@@ -1,0 +1,396 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Home Screen Composition I: Editorial Poster & Asymmetric Split Ledger (Zero Card Stack) -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/fp_bg_obsidian"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:id="@+id/homeContentRoot"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- 1. Quiet Club Masthead: FITPULSE / ARENA. + Level/XP on Right -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="@dimen/fp_screen_margin"
+            android:paddingTop="14dp"
+            android:paddingBottom="12dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/barlow_condensed_bold"
+                android:letterSpacing="-0.01"
+                android:text="@string/home_brand_slash"
+                android:textColor="@color/fp_text_ivory"
+                android:textSize="18sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/barlow_condensed_bold"
+                android:text="."
+                android:textColor="@color/fp_brand_dot"
+                android:textSize="18sp" />
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1" />
+
+            <TextView
+                android:id="@+id/tvLevelMeta"
+                style="@style/TextAppearance.FitPulse.Meta"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFeatureSettings="tnum"
+                android:text="@string/home_level_meta_default" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/fp_hairline"
+            android:background="@color/fp_rule_hairline" />
+
+        <!-- 2. Conversational 1-Line Greeting Strip -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="@dimen/fp_screen_margin"
+            android:paddingVertical="10dp">
+
+            <TextView
+                android:id="@+id/tvGreeting"
+                style="@style/TextAppearance.FitPulse.Body"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:fontFamily="@font/archivo_medium"
+                android:text="@string/greeting_evening"
+                android:textColor="@color/fp_text_ivory" />
+
+            <TextView
+                android:id="@+id/tvSubtitle"
+                style="@style/TextAppearance.FitPulse.Meta"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/greeting_subtitle" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/fp_hairline"
+            android:background="@color/fp_rule_hairline" />
+
+        <!-- 3. Edge-to-Edge Editorial Workout Feature (Zero Rounded Card Container) -->
+        <FrameLayout
+            android:id="@+id/heroPosterBlock"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="#191B19">
+
+            <ImageView
+                android:id="@+id/ivHeroBarbellCrop"
+                android:layout_width="match_parent"
+                android:layout_height="292dp"
+                android:importantForAccessibility="no"
+                android:scaleType="centerCrop"
+                android:src="@drawable/img_hero_barbell_grip" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="292dp"
+                android:background="@drawable/scrim_editorial_photo" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="bottom"
+                android:orientation="vertical"
+                android:paddingHorizontal="@dimen/fp_screen_margin"
+                android:paddingTop="72dp"
+                android:paddingBottom="20dp">
+
+                <LinearLayout
+                    android:id="@+id/zoneHeroDetails"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="?attr/selectableItemBackground"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:orientation="vertical"
+                    android:paddingBottom="4dp">
+
+                    <TextView
+                        android:id="@+id/tvHeroTitle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/barlow_condensed_bold"
+                        android:includeFontPadding="false"
+                        android:letterSpacing="-0.02"
+                        android:textColor="#EAECE5"
+                        android:textSize="50sp" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/tvHeroMeta"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:fontFamily="@font/archivo_medium"
+                            android:fontFeatureSettings="tnum"
+                            android:textColor="#D0D4CE"
+                            android:textSize="13sp" />
+
+                        <TextView
+                            android:id="@+id/tvHeroDetailsLink"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/archivo_medium"
+                            android:text="@string/btn_details"
+                            android:textColor="#A4AAA5"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnHeroStart"
+                    style="@style/VoltPrimaryButtonStyle"
+                    android:layout_width="match_parent"
+                    android:layout_height="52dp"
+                    android:layout_marginTop="14dp"
+                    android:text="@string/btn_start_workout" />
+            </LinearLayout>
+        </FrameLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/fp_hairline"
+            android:background="@color/fp_rule_hairline" />
+
+        <!-- 4. Asymmetric 2-Column Open Architectural Ledger (55% Consistency | 45% Challenge) -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:weightSum="100">
+
+            <!-- Left Column (55%): Large 03/04 Numeral + 7 Minimal Vertical Day Ticks -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="55"
+                android:orientation="vertical"
+                android:paddingHorizontal="@dimen/fp_screen_margin"
+                android:paddingVertical="18dp">
+
+                <TextView
+                    style="@style/TextAppearance.FitPulse.Meta"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/home_weekly_consistency_label" />
+
+                <TextView
+                    android:id="@+id/tvWeeklyRatio"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:fontFamily="@font/barlow_condensed_bold"
+                    android:fontFeatureSettings="tnum"
+                    android:includeFontPadding="false"
+                    android:letterSpacing="-0.02"
+                    android:text="@string/home_weekly_ratio_default"
+                    android:textColor="@color/fp_text_ivory"
+                    android:textSize="44sp" />
+
+                <TextView
+                    android:id="@+id/tvWeeklyCount"
+                    style="@style/TextAppearance.FitPulse.Meta"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:fontFeatureSettings="tnum"
+                    android:text="@string/home_weekly_sessions_default" />
+
+                <!-- 7 Minimal Vertical Ticks (Not 7 chunky boxes) -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:orientation="horizontal"
+                    android:weightSum="7">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center_horizontal"
+                        android:orientation="vertical">
+                        <View android:id="@+id/tickDayMon" android:layout_width="4dp" android:layout_height="16dp" android:background="@drawable/bg_day_tick_inactive" />
+                        <TextView android:id="@+id/tvDayMon" style="@style/TextAppearance.FitPulse.Meta" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/day_mon" android:textSize="10sp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center_horizontal"
+                        android:orientation="vertical">
+                        <View android:id="@+id/tickDayTue" android:layout_width="4dp" android:layout_height="16dp" android:background="@drawable/bg_day_tick_inactive" />
+                        <TextView android:id="@+id/tvDayTue" style="@style/TextAppearance.FitPulse.Meta" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/day_tue" android:textSize="10sp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center_horizontal"
+                        android:orientation="vertical">
+                        <View android:id="@+id/tickDayWed" android:layout_width="4dp" android:layout_height="16dp" android:background="@drawable/bg_day_tick_inactive" />
+                        <TextView android:id="@+id/tvDayWed" style="@style/TextAppearance.FitPulse.Meta" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/day_wed" android:textSize="10sp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center_horizontal"
+                        android:orientation="vertical">
+                        <View android:id="@+id/tickDayThu" android:layout_width="4dp" android:layout_height="16dp" android:background="@drawable/bg_day_tick_inactive" />
+                        <TextView android:id="@+id/tvDayThu" style="@style/TextAppearance.FitPulse.Meta" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/day_thu" android:textSize="10sp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center_horizontal"
+                        android:orientation="vertical">
+                        <View android:id="@+id/tickDayFri" android:layout_width="4dp" android:layout_height="16dp" android:background="@drawable/bg_day_tick_inactive" />
+                        <TextView android:id="@+id/tvDayFri" style="@style/TextAppearance.FitPulse.Meta" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/day_fri" android:textSize="10sp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center_horizontal"
+                        android:orientation="vertical">
+                        <View android:id="@+id/tickDaySat" android:layout_width="4dp" android:layout_height="16dp" android:background="@drawable/bg_day_tick_inactive" />
+                        <TextView android:id="@+id/tvDaySat" style="@style/TextAppearance.FitPulse.Meta" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/day_sat" android:textSize="10sp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center_horizontal"
+                        android:orientation="vertical">
+                        <View android:id="@+id/tickDaySun" android:layout_width="4dp" android:layout_height="16dp" android:background="@drawable/bg_day_tick_inactive" />
+                        <TextView android:id="@+id/tvDaySun" style="@style/TextAppearance.FitPulse.Meta" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="@string/day_sun" android:textSize="10sp" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+
+            <View
+                android:layout_width="@dimen/fp_hairline"
+                android:layout_height="match_parent"
+                android:background="@color/fp_rule_hairline" />
+
+            <!-- Right Column (45%): Editorial Weekly Challenge -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="45"
+                android:orientation="vertical"
+                android:paddingHorizontal="16dp"
+                android:paddingVertical="18dp">
+
+                <TextView
+                    style="@style/TextAppearance.FitPulse.Meta"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/home_weekly_challenge_label" />
+
+                <TextView
+                    android:id="@+id/tvChallengeHeadline"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:fontFamily="@font/barlow_condensed_bold"
+                    android:lineSpacingMultiplier="0.92"
+                    android:text="@string/home_weekly_challenge_headline"
+                    android:textColor="@color/fp_text_ivory"
+                    android:textSize="26sp" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1" />
+
+                <!-- 3-Segment Clean Challenge Rule -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:orientation="horizontal"
+                    android:weightSum="3">
+
+                    <View
+                        android:id="@+id/segChallenge1"
+                        android:layout_width="0dp"
+                        android:layout_height="3dp"
+                        android:layout_marginEnd="3dp"
+                        android:layout_weight="1"
+                        android:background="@color/fp_rule_hairline" />
+
+                    <View
+                        android:id="@+id/segChallenge2"
+                        android:layout_width="0dp"
+                        android:layout_height="3dp"
+                        android:layout_marginHorizontal="1.5dp"
+                        android:layout_weight="1"
+                        android:background="@color/fp_rule_hairline" />
+
+                    <View
+                        android:id="@+id/segChallenge3"
+                        android:layout_width="0dp"
+                        android:layout_height="3dp"
+                        android:layout_marginStart="3dp"
+                        android:layout_weight="1"
+                        android:background="@color/fp_rule_hairline" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tvChallengeRewardBadge"
+                    style="@style/TextAppearance.FitPulse.Meta"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:fontFeatureSettings="tnum"
+                    android:text="@string/home_weekly_challenge_reward" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/fp_hairline"
+            android:background="@color/fp_rule_hairline" />
+
+    </LinearLayout>
+</ScrollView>

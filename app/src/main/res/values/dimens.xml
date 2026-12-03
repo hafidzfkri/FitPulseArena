@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="fp_screen_margin">20dp</dimen>
+    <dimen name="fp_section_gap">24dp</dimen>
+    <dimen name="fp_card_padding">16dp</dimen>
+    <dimen name="fp_card_radius">2dp</dimen>
+    <dimen name="fp_button_radius">4dp</dimen>
+    <dimen name="fp_hairline">1dp</dimen>
+    <dimen name="fp_datum_rule">2dp</dimen>
+</resources>

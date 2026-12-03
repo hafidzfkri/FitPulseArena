@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/fp_bg_obsidian"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/fp_screen_margin">
+
+        <TextView
+            android:id="@+id/btnBackDetail"
+            style="@style/TextAppearance.FitPulse.CompactLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:background="?attr/selectableItemBackground"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:paddingEnd="14dp"
+            android:text="@string/detail_btn_back"
+            android:textColor="@color/fp_text_secondary" />
+
+        <TextView
+            android:id="@+id/tvDetailMeta"
+            style="@style/TextAppearance.FitPulse.Meta"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:fontFeatureSettings="tnum" />
+
+        <TextView
+            android:id="@+id/tvDetailHeading"
+            style="@style/TextAppearance.FitPulse.DisplayHero"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:includeFontPadding="false" />
+
+        <TextView
+            android:id="@+id/tvDetailSubtitle"
+            style="@style/TextAppearance.FitPulse.CompactLabel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:textSize="15sp" />
+
+        <TextView
+            android:id="@+id/tvDetailSummary"
+            style="@style/TextAppearance.FitPulse.Body"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/fp_datum_rule"
+            android:layout_marginTop="18dp"
+            android:background="@color/fp_rule_hairline" />
+
+        <TextView
+            style="@style/TextAppearance.FitPulse.CompactLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:text="@string/detail_section_movements" />
+
+        <LinearLayout
+            android:id="@+id/containerDetailSteps"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="vertical" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnStartFromDetail"
+            style="@style/VoltPrimaryButtonStyle"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="24dp"
+            android:text="@string/detail_btn_start_session" />
+
+    </LinearLayout>
+</ScrollView>

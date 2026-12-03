@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Daylight Mode Palette: Raw Bone Paper & Deep Charcoal Ink (Direction C Print Editorial) -->
+<resources>
+    <color name="fp_bg_obsidian">#EAE4D8</color>
+    <color name="fp_surface_card">#E1DACB</color>
+    <color name="fp_surface_track">#D6CCB9</color>
+    <color name="fp_rule_hairline">#BFB49F</color>
+    <color name="fp_text_ivory">#1C1A17</color>
+    <color name="fp_text_secondary">#3D3933</color>
+    <color name="fp_text_muted">#6B6459</color>
+    <color name="fp_accent_volt">#1C1A17</color>
+    <color name="fp_brand_dot">#B87D4B</color>
+    <color name="fp_chart_active">#1C1A17</color>
+    <color name="fp_primary_btn_bg">#1C1A17</color>
+    <color name="fp_primary_btn_fg">#EAE4D8</color>
+    <color name="fp_on_accent">#EAE4D8</color>
+    <color name="fp_ink_dark">#EAE4D8</color>
+    <color name="fp_danger">#B83A3A</color>
+    <color name="fp_nav_bar_bg">#E2DBCD</color>
+
+    <!-- Neutralized legacy aliases -->
+    <color name="fp_accent_amber">#6B6459</color>
+    <color name="fp_accent_amber_subtle">#00000000</color>
+</resources>

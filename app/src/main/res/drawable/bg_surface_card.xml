@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Matte Architectural Plane (2dp crisp corners, 1dp hairline, ZERO decorative gradient) -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/fp_surface_card" />
+    <corners android:radius="@dimen/fp_card_radius" />
+    <stroke
+        android:width="@dimen/fp_hairline"
+        android:color="@color/fp_rule_hairline" />
+</shape>

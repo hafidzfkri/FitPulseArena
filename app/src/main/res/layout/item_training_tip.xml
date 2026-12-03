@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="?attr/selectableItemBackground"
+    android:clickable="true"
+    android:focusable="true"
+    android:orientation="vertical"
+    android:paddingVertical="12dp">
+
+    <TextView
+        android:id="@+id/tvTipTitle"
+        style="@style/TextAppearance.FitPulse.Body"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/archivo_semibold"
+        android:textSize="15sp" />
+
+    <TextView
+        android:id="@+id/tvTipBody"
+        style="@style/TextAppearance.FitPulse.Body"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:ellipsize="end"
+        android:maxLines="2"
+        android:textColor="@color/fp_text_muted"
+        android:textSize="13sp" />
+
+    <TextView
+        android:id="@+id/tvTipMeta"
+        style="@style/TextAppearance.FitPulse.Meta"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:fontFeatureSettings="tnum"
+        android:textColor="@color/fp_accent_amber" />
+
+</LinearLayout>

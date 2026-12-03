@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dropdown Options for Praktek_4 Spinner -->
+<resources>
+    <string-array name="rest_duration_options">
+        <item>30 detik (Conditioning cepat)</item>
+        <item>60 detik (Standar kekuatan)</item>
+        <item>90 detik (Beban berat)</item>
+    </string-array>
+</resources>

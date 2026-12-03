@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingHorizontal="20dp"
+    android:paddingTop="12dp"
+    android:paddingBottom="4dp">
+
+    <EditText
+        android:id="@+id/etNewExerciseName"
+        style="@style/TextAppearance.FitPulse.Body"
+        android:layout_width="match_parent"
+        android:layout_height="46dp"
+        android:background="@drawable/bg_surface_card"
+        android:hint="@string/hint_exercise_name"
+        android:importantForAutofill="no"
+        android:inputType="textCapWords"
+        android:paddingHorizontal="12dp"
+        android:textColorHint="@color/fp_text_muted" />
+
+    <EditText
+        android:id="@+id/etNewExerciseMuscle"
+        style="@style/TextAppearance.FitPulse.Body"
+        android:layout_width="match_parent"
+        android:layout_height="46dp"
+        android:layout_marginTop="10dp"
+        android:background="@drawable/bg_surface_card"
+        android:hint="@string/hint_exercise_muscle"
+        android:importantForAutofill="no"
+        android:inputType="textCapWords"
+        android:paddingHorizontal="12dp"
+        android:textColorHint="@color/fp_text_muted" />
+
+    <EditText
+        android:id="@+id/etNewExerciseEquipment"
+        style="@style/TextAppearance.FitPulse.Body"
+        android:layout_width="match_parent"
+        android:layout_height="46dp"
+        android:layout_marginTop="10dp"
+        android:background="@drawable/bg_surface_card"
+        android:hint="@string/hint_exercise_equipment"
+        android:importantForAutofill="no"
+        android:inputType="textCapWords"
+        android:paddingHorizontal="12dp"
+        android:textColorHint="@color/fp_text_muted" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:orientation="horizontal"
+        android:weightSum="2">
+
+        <EditText
+            android:id="@+id/etNewExerciseSets"
+            style="@style/TextAppearance.FitPulse.Body"
+            android:layout_width="0dp"
+            android:layout_height="46dp"
+            android:layout_marginEnd="5dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_surface_card"
+            android:hint="@string/hint_exercise_sets"
+            android:importantForAutofill="no"
+            android:inputType="number"
+            android:paddingHorizontal="12dp"
+            android:textColorHint="@color/fp_text_muted" />
+
+        <EditText
+            android:id="@+id/etNewExerciseReps"
+            style="@style/TextAppearance.FitPulse.Body"
+            android:layout_width="0dp"
+            android:layout_height="46dp"
+            android:layout_marginStart="5dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_surface_card"
+            android:hint="@string/hint_exercise_reps"
+            android:importantForAutofill="no"
+            android:inputType="number"
+            android:paddingHorizontal="12dp"
+            android:textColorHint="@color/fp_text_muted" />
+    </LinearLayout>
+
+    <EditText
+        android:id="@+id/etNewExerciseInstructions"
+        style="@style/TextAppearance.FitPulse.Body"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:background="@drawable/bg_surface_card"
+        android:gravity="top|start"
+        android:hint="@string/hint_exercise_instructions"
+        android:importantForAutofill="no"
+        android:inputType="textMultiLine|textCapSentences"
+        android:minLines="2"
+        android:padding="12dp"
+        android:textColorHint="@color/fp_text_muted" />
+
+</LinearLayout>

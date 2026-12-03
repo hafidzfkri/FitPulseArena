@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Minimalist Dark Vector Mini-Map Backdrop for Nearby Training Spots Strip -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="360dp"
+    android:height="140dp"
+    android:viewportWidth="360"
+    android:viewportHeight="140">
+
+    <!-- Base matte map ground -->
+    <path
+        android:fillColor="#1E211F"
+        android:pathData="M0,0 H360 V140 H0 Z" />
+
+    <!-- Subtle urban blocks -->
+    <path
+        android:fillColor="#252926"
+        android:pathData="M18,16 H92 V54 H18 Z M112,16 H206 V48 H112 Z M226,18 H340 V58 H226 Z M24,72 H104 V122 H24 Z M124,68 H212 V118 H124 Z M234,76 H342 V124 H234 Z" />
+
+    <!-- Minimal arterial road network -->
+    <path
+        android:strokeColor="#323834"
+        android:strokeWidth="3.5"
+        android:pathData="M0,62 L360,68 M108,0 L116,140 M220,0 L214,140 M0,114 L360,120" />
+    <path
+        android:strokeColor="#2C312E"
+        android:strokeWidth="1.8"
+        android:pathData="M0,26 L360,22 M54,0 L50,140 M286,0 L292,140" />
+
+    <!-- Subtle Acid Volt Location Pin -->
+    <path
+        android:fillColor="#33C6F36B"
+        android:pathData="M180,68 m-18,0 a18,18 0 1,0 36,0 a18,18 0 1,0 -36,0" />
+    <path
+        android:fillColor="#C6F36B"
+        android:pathData="M180,44 C170.6,44 163,51.6 163,61 C163,73.5 180,90 180,90 C180,90 197,73.5 197,61 C197,51.6 189.4,44 180,44 Z" />
+    <path
+        android:fillColor="#191B19"
+        android:pathData="M180,61 m-5.5,0 a5.5,5.5 0 1,0 11,0 a5.5,5.5 0 1,0 -11,0" />
+</vector>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Primary Matte Obsidian + Surgical 2% Volt Palette (Refined Direction A) -->
+<resources>
+    <color name="fp_bg_obsidian">#191B19</color>
+    <color name="fp_surface_card">#222623</color>
+    <color name="fp_surface_track">#2A2E2B</color>
+    <color name="fp_rule_hairline">#343A37</color>
+    <color name="fp_text_ivory">#EAECE5</color>
+    <color name="fp_text_secondary">#C6CBC5</color>
+    <color name="fp_text_muted">#8A8F8B</color>
+    <color name="fp_accent_volt">#C6F36B</color>
+    <color name="fp_brand_dot">#C6F36B</color>
+    <color name="fp_chart_active">#C6F36B</color>
+    <color name="fp_primary_btn_bg">#C6F36B</color>
+    <color name="fp_primary_btn_fg">#191B19</color>
+    <color name="fp_on_accent">#191B19</color>
+    <color name="fp_ink_dark">#191B19</color>
+    <color name="fp_danger">#D95B5B</color>
+    <color name="fp_nav_bar_bg">#141614</color>
+
+    <!-- Retired competing dual-accent Amber tokens mapped cleanly to quiet editorial neutrals -->
+    <color name="fp_accent_amber">#8A8F8B</color>
+    <color name="fp_accent_amber_subtle">#00000000</color>
+</resources>

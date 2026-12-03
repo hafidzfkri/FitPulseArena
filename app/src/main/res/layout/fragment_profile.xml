@@ -1,0 +1,357 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Concept C: Warm Editorial Header + Sleek Training Controls + Dark Mini-Map Preview + Clean Preferences -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/fp_bg_obsidian"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingBottom="28dp">
+
+        <!-- 1. Atmospheric Monochrome Editorial Header -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="196dp"
+            android:background="#191B19">
+
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:alpha="0.45"
+                android:importantForAccessibility="no"
+                android:scaleType="centerCrop"
+                android:src="@drawable/img_hero_barbell_grip" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/scrim_profile_header" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="bottom"
+                android:orientation="vertical"
+                android:paddingHorizontal="@dimen/fp_screen_margin"
+                android:paddingBottom="18dp">
+
+                <TextView
+                    android:id="@+id/tvProfileAthleteName"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/archivo_bold"
+                    android:letterSpacing="-0.02"
+                    android:text="@string/profile_card_athlete_name_default"
+                    android:textColor="@color/fp_text_ivory"
+                    android:textSize="28sp" />
+
+                <TextView
+                    android:id="@+id/tvProfileBmiBadge"
+                    style="@style/TextAppearance.FitPulse.Body"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:fontFeatureSettings="tnum"
+                    android:textColor="@color/fp_text_secondary" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnEditProfile"
+                        style="@style/EditorialOutlineButtonStyle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="40dp"
+                        android:minHeight="40dp"
+                        android:paddingHorizontal="16dp"
+                        android:text="@string/profile_btn_edit_short" />
+
+                    <TextView
+                        android:id="@+id/tvProfileLastSaved"
+                        style="@style/TextAppearance.FitPulse.Meta"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:layout_weight="1"
+                        android:fontFeatureSettings="tnum"
+                        android:gravity="end"
+                        android:textSize="11sp" />
+                </LinearLayout>
+            </LinearLayout>
+        </FrameLayout>
+
+        <!-- 2. Three Sleek Modern Training Control Tiles -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="@dimen/fp_screen_margin">
+
+            <!-- Tile 1: Weekly Target -->
+            <LinearLayout
+                android:id="@+id/rowWeeklyGoal"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:background="@drawable/bg_profile_tile"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="16dp">
+
+                <TextView
+                    style="@style/TextAppearance.FitPulse.Body"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:fontFamily="@font/archivo_medium"
+                    android:text="@string/profile_label_weekly_goal"
+                    android:textColor="@color/fp_text_ivory" />
+
+                <TextView
+                    android:id="@+id/tvWeeklyGoalValue"
+                    style="@style/TextAppearance.FitPulse.CompactLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFeatureSettings="tnum"
+                    android:textColor="@color/fp_accent_volt" />
+            </LinearLayout>
+
+            <!-- Tile 2: Muscle Focus -->
+            <LinearLayout
+                android:id="@+id/rowFocusAreas"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/bg_profile_tile"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="16dp">
+
+                <TextView
+                    style="@style/TextAppearance.FitPulse.Body"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:fontFamily="@font/archivo_medium"
+                    android:text="@string/profile_label_focus_areas"
+                    android:textColor="@color/fp_text_ivory" />
+
+                <TextView
+                    android:id="@+id/tvFocusValue"
+                    style="@style/TextAppearance.FitPulse.CompactLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/fp_accent_volt" />
+            </LinearLayout>
+
+            <!-- Tile 3: Rest Timer -->
+            <LinearLayout
+                android:id="@+id/rowDefaultRest"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/bg_profile_tile"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="16dp">
+
+                <TextView
+                    style="@style/TextAppearance.FitPulse.Body"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:fontFamily="@font/archivo_medium"
+                    android:text="@string/profile_label_default_rest"
+                    android:textColor="@color/fp_text_ivory" />
+
+                <TextView
+                    android:id="@+id/tvRestValue"
+                    style="@style/TextAppearance.FitPulse.CompactLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFeatureSettings="tnum"
+                    android:textColor="@color/fp_accent_volt" />
+            </LinearLayout>
+
+            <!-- Auto-Start Rest Toggle -->
+            <androidx.appcompat.widget.SwitchCompat
+                android:id="@+id/swAutoStartRest"
+                style="@style/TextAppearance.FitPulse.Body"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="6dp"
+                android:paddingHorizontal="4dp"
+                android:text="@string/profile_switch_auto_rest"
+                android:textColor="@color/fp_text_secondary" />
+
+            <!-- 3. Featured Dark Mini-Map Preview Strip (Nearby Gym & Workout Spots) -->
+            <FrameLayout
+                android:id="@+id/btnOpenGymFinder"
+                android:layout_width="match_parent"
+                android:layout_height="142dp"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/bg_profile_tile"
+                android:clickable="true"
+                android:clipToOutline="true"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground">
+
+                <ImageView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:importantForAccessibility="no"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/bg_dark_mini_map" />
+
+                <TextView
+                    style="@style/TextAppearance.FitPulse.CompactLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="top|start"
+                    android:padding="14dp"
+                    android:text="@string/profile_btn_spot_finder"
+                    android:textColor="#EAECE5"
+                    android:textSize="14sp" />
+
+                <TextView
+                    style="@style/TextAppearance.FitPulse.CompactLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="bottom|end"
+                    android:padding="14dp"
+                    android:text="@string/profile_map_open_cta"
+                    android:textColor="#C6F36B"
+                    android:textSize="13sp" />
+            </FrameLayout>
+
+            <!-- 4. Spacious App Preferences List -->
+            <LinearLayout
+                android:id="@+id/rowLanguage"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="16dp"
+                android:background="?attr/selectableItemBackground"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="4dp">
+
+                <TextView
+                    style="@style/TextAppearance.FitPulse.Body"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/settings_label_language"
+                    android:textColor="@color/fp_text_ivory" />
+
+                <TextView
+                    android:id="@+id/tvLanguageValue"
+                    style="@style/TextAppearance.FitPulse.Meta"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
+            </LinearLayout>
+
+            <View android:layout_width="match_parent" android:layout_height="@dimen/fp_hairline" android:background="@color/fp_rule_hairline" />
+
+            <LinearLayout
+                android:id="@+id/rowTheme"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:background="?attr/selectableItemBackground"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="4dp">
+
+                <TextView
+                    style="@style/TextAppearance.FitPulse.Body"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/settings_label_theme"
+                    android:textColor="@color/fp_text_ivory" />
+
+                <TextView
+                    android:id="@+id/tvThemeValue"
+                    style="@style/TextAppearance.FitPulse.Meta"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
+            </LinearLayout>
+
+            <View android:layout_width="match_parent" android:layout_height="@dimen/fp_hairline" android:background="@color/fp_rule_hairline" />
+
+            <LinearLayout
+                android:id="@+id/rowTextSize"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:background="?attr/selectableItemBackground"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="4dp">
+
+                <TextView
+                    style="@style/TextAppearance.FitPulse.Body"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/settings_label_text_size"
+                    android:textColor="@color/fp_text_ivory" />
+
+                <TextView
+                    android:id="@+id/tvTextSizeValue"
+                    style="@style/TextAppearance.FitPulse.Meta"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" />
+            </LinearLayout>
+
+            <View android:layout_width="match_parent" android:layout_height="@dimen/fp_hairline" android:background="@color/fp_rule_hairline" />
+
+            <androidx.appcompat.widget.SwitchCompat
+                android:id="@+id/swWorkoutReminder"
+                style="@style/TextAppearance.FitPulse.Body"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:paddingHorizontal="4dp"
+                android:text="@string/settings_switch_reminder"
+                android:textColor="@color/fp_text_ivory" />
+
+            <View android:layout_width="match_parent" android:layout_height="@dimen/fp_hairline" android:background="@color/fp_rule_hairline" />
+
+            <TextView
+                android:id="@+id/btnResetAllData"
+                style="@style/TextAppearance.FitPulse.CompactLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:layout_marginTop="10dp"
+                android:background="?attr/selectableItemBackground"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:paddingHorizontal="4dp"
+                android:text="@string/settings_btn_reset_all"
+                android:textColor="@color/fp_danger" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>

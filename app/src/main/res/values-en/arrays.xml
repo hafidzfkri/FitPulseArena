@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="rest_duration_options">
+        <item>30 sec (Fast conditioning)</item>
+        <item>60 sec (Strength standard)</item>
+        <item>90 sec (Heavy compound)</item>
+    </string-array>
+</resources>
