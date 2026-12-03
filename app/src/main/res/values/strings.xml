@@ -50,15 +50,18 @@
     <string name="preset_row_subtitle_format">%1$d mnt   /   %2$d set   /   Jeda %3$dd</string>
 
     <!-- Train Fragment & Room Exercise Library (Praktek_13) -->
-    <string name="train_header_title">LATIHAN</string>
-    <string name="train_header_subtitle">Pilih program terstruktur atau telusuri kamus gerakan lokal.</string>
+    <string name="train_header_title">LATIH</string>
+    <string name="train_header_subtitle">Pilih program atau susun sendiri</string>
     <string name="train_btn_tips">Catatan pelatih</string>
+    <string name="train_recommended_eyebrow">REKOMENDASI</string>
+    <string name="train_preset_meta_format">%1$d menit · %2$d gerakan</string>
+    <string name="cd_start_recommended_workout">Mulai program rekomendasi</string>
     <string name="train_section_programs">Program utama</string>
     <string name="train_section_library">Indeks gerakan</string>
     <string name="train_filter_all">Semua</string>
-    <string name="train_filter_upper">Upper</string>
-    <string name="train_filter_lower">Lower</string>
-    <string name="train_filter_core">Core</string>
+    <string name="train_filter_upper">Dada &amp; Atas</string>
+    <string name="train_filter_lower">Kaki</string>
+    <string name="train_filter_core">Inti</string>
     <string name="train_exercise_count_format">%1$d gerakan</string>
     <string name="train_btn_add_exercise">+ Tambah</string>
     <string name="train_btn_search">Cari</string>

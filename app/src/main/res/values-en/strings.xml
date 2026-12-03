@@ -51,13 +51,16 @@
 
     <!-- Train Fragment & Room Exercise Library -->
     <string name="train_header_title">TRAIN</string>
-    <string name="train_header_subtitle">Select a structured program or scan the local exercise index.</string>
+    <string name="train_header_subtitle">Choose a program or build your own</string>
     <string name="train_btn_tips">Coach notes</string>
+    <string name="train_recommended_eyebrow">RECOMMENDED</string>
+    <string name="train_preset_meta_format">%1$d min · %2$d movements</string>
+    <string name="cd_start_recommended_workout">Start recommended workout</string>
     <string name="train_section_programs">Core programs</string>
     <string name="train_section_library">Exercise index</string>
     <string name="train_filter_all">All</string>
-    <string name="train_filter_upper">Upper</string>
-    <string name="train_filter_lower">Lower</string>
+    <string name="train_filter_upper">Chest &amp; Upper</string>
+    <string name="train_filter_lower">Legs</string>
     <string name="train_filter_core">Core</string>
     <string name="train_exercise_count_format">%1$d movements</string>
     <string name="train_btn_add_exercise">+ Add</string>

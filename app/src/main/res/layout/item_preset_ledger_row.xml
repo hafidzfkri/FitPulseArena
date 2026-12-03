@@ -1,69 +1,66 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Open Architectural Preset Band (Top/Bottom Hairline Only — Zero 4-Sided Box Borders) -->
+<!-- Preset Workout Tonal Card (20dp radius, 02/03 Condensed Index, Title, Meta, Soft-Volt Tag Chip) -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/rowPresetRoot"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="?attr/selectableItemBackground"
+    android:layout_marginBottom="@dimen/fp_card_gap"
+    android:background="@drawable/bg_card_tonal"
     android:clickable="true"
     android:focusable="true"
-    android:orientation="vertical">
+    android:gravity="center_vertical"
+    android:minHeight="76dp"
+    android:orientation="horizontal"
+    android:paddingHorizontal="18dp"
+    android:paddingVertical="16dp"
+    android:stateListAnimator="@animator/press_scale_tactile">
+
+    <TextView
+        android:id="@+id/tvRowIndex"
+        android:layout_width="40dp"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/barlow_condensed_bold"
+        android:fontFeatureSettings="tnum"
+        android:includeFontPadding="false"
+        android:text="02"
+        android:textColor="@color/fp_text_muted"
+        android:textSize="30sp" />
 
     <LinearLayout
-        android:layout_width="match_parent"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
-        android:paddingVertical="14dp">
+        android:layout_weight="1"
+        android:orientation="vertical">
 
         <TextView
-            android:id="@+id/tvRowIndex"
-            android:layout_width="34dp"
+            android:id="@+id/tvRowTitle"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:fontFamily="@font/barlow_condensed_bold"
-            android:fontFeatureSettings="tnum"
             android:includeFontPadding="false"
-            android:text="02"
-            android:textColor="@color/fp_text_muted"
-            android:textSize="28sp" />
-
-        <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:orientation="vertical">
-
-            <TextView
-                android:id="@+id/tvRowTitle"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:fontFamily="@font/barlow_condensed_bold"
-                android:includeFontPadding="false"
-                android:letterSpacing="-0.01"
-                android:textColor="@color/fp_text_ivory"
-                android:textSize="22sp" />
-
-            <TextView
-                android:id="@+id/tvRowSubtitle"
-                style="@style/TextAppearance.FitPulse.Meta"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
-                android:fontFeatureSettings="tnum" />
-        </LinearLayout>
+            android:letterSpacing="-0.01"
+            android:textColor="@color/fp_text_ivory"
+            android:textSize="24sp" />
 
         <TextView
-            android:id="@+id/tvRowTag"
+            android:id="@+id/tvRowSubtitle"
             style="@style/TextAppearance.FitPulse.Meta"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="10dp"
+            android:layout_marginTop="2dp"
             android:fontFeatureSettings="tnum" />
     </LinearLayout>
 
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="@dimen/fp_hairline"
-        android:background="@color/fp_rule_hairline" />
+    <TextView
+        android:id="@+id/tvRowTag"
+        android:layout_width="wrap_content"
+        android:layout_height="28dp"
+        android:layout_marginStart="10dp"
+        android:background="@drawable/bg_tag_soft_volt"
+        android:fontFamily="@font/archivo_semibold"
+        android:gravity="center"
+        android:paddingHorizontal="12dp"
+        android:textColor="@color/fp_tag_soft_volt_fg"
+        android:textSize="12sp" />
 
 </LinearLayout>

@@ -1,7 +1,6 @@
 package com.example.fitpulsearena
 
 import android.content.Intent
-import android.graphics.Color
 import android.os.Bundle
 import android.view.View
 import android.view.inputmethod.EditorInfo
@@ -9,6 +8,7 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.core.content.ContextCompat
+import androidx.core.content.res.ResourcesCompat
 import androidx.core.view.isVisible
 import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.Fragment
@@ -23,8 +23,9 @@ import java.util.Locale
 import kotlinx.coroutines.launch
 
 /**
- * Tab 2 — Katalog Latihan Editorial: Triptych 3 Program Utama + Indeks Gerakan Room
- * dengan pencarian SQLite LIKE & filter fokus garis bawah non-pil (Praktek_13).
+ * Tab 2 — Katalog Latih (C - Hybrid):
+ * Baris chip filter 36dp, kartu rekomendasi gelap 24dp dengan tombol play bulat Volt,
+ * daftar kartu preset tonal 20dp, dan indeks gerakan Room Database (Praktek_13).
  */
 class TrainFragment : Fragment(R.layout.fragment_train) {
 
@@ -36,25 +37,36 @@ class TrainFragment : Fragment(R.layout.fragment_train) {
         val binding = FragmentTrainBinding.bind(view)
         val dao = FitPulseDatabase.getInstance(requireContext()).fitPulseDao()
 
+        if (savedInstanceState == null) {
+            MotionHelper.revealEntrance(binding.trainContentRoot, baseDurationMs = 220L, translateDp = 8f)
+        }
+
         binding.btnTrainingTips.setOnClickListener {
             startActivity(Intent(requireContext(), TrainingTipsActivity::class.java))
         }
 
-        // 1. Render 3 Program Utama sebagai Triptych Berbeda Komposisi (Bukan 3 Kartu Identik)
+        // 1. Render Preset Workouts: Featured Dark Card + Tonal Preset Cards
         binding.containerTrainPresets.removeAllViews()
         PresetWorkoutsData.programs.forEachIndexed { index, program ->
+            val metaText = getString(
+                R.string.train_preset_meta_format,
+                program.estimatedMinutes,
+                program.exercises.size
+            )
             if (index == 0) {
                 val featuredBinding = ItemPresetFeaturedBinding.inflate(
                     layoutInflater,
                     binding.containerTrainPresets,
                     false
                 )
-                featuredBinding.tvFeaturedIndex.text = "01"
+                featuredBinding.tvFeaturedIndex.text = String.format(Locale.US, "%02d", index + 1)
                 featuredBinding.tvFeaturedTitle.text = program.displayCode
-                featuredBinding.tvFeaturedSubtitle.text =
-                    "${program.estimatedMinutes} mnt   /   ${program.exercises.size} gerakan"
+                featuredBinding.tvFeaturedSubtitle.text = metaText
                 featuredBinding.rowFeaturedPresetRoot.setOnClickListener {
                     openPresetDetail(program.id)
+                }
+                featuredBinding.btnFeaturedPlay.setOnClickListener {
+                    startActivity(ActiveWorkoutActivity.createIntent(requireContext(), program.id))
                 }
                 binding.containerTrainPresets.addView(featuredBinding.root)
             } else {
@@ -65,8 +77,8 @@ class TrainFragment : Fragment(R.layout.fragment_train) {
                 )
                 rowBinding.tvRowIndex.text = String.format(Locale.US, "%02d", index + 1)
                 rowBinding.tvRowTitle.text = program.displayCode
-                rowBinding.tvRowSubtitle.text = program.summary
-                rowBinding.tvRowTag.text = "${program.estimatedMinutes} mnt"
+                rowBinding.tvRowSubtitle.text = metaText
+                rowBinding.tvRowTag.text = program.categoryTag
                 rowBinding.rowPresetRoot.setOnClickListener {
                     openPresetDetail(program.id)
                 }
@@ -112,22 +124,28 @@ class TrainFragment : Fragment(R.layout.fragment_train) {
 
         fun updateFilterTabsUi() {
             val ctx = requireContext()
-            val activeText = ContextCompat.getColor(ctx, R.color.fp_text_ivory)
-            val mutedText = ContextCompat.getColor(ctx, R.color.fp_text_muted)
-            val voltColor = ContextCompat.getColor(ctx, R.color.fp_accent_volt)
+            val selectedFg = ContextCompat.getColor(ctx, R.color.fp_on_chip_on)
+            val unselectedFg = ContextCompat.getColor(ctx, R.color.fp_on_chip)
+            val fontSelected = ResourcesCompat.getFont(ctx, R.font.archivo_semibold)
+            val fontUnselected = ResourcesCompat.getFont(ctx, R.font.archivo_medium)
 
-            val tabs: List<Triple<String, TextView, View>> = listOf(
-                Triple(ExerciseLibraryHelper.FILTER_ALL, binding.tvFilterAll, binding.barFilterAll),
-                Triple(ExerciseLibraryHelper.FILTER_UPPER, binding.tvFilterUpper, binding.barFilterUpper),
-                Triple(ExerciseLibraryHelper.FILTER_LOWER, binding.tvFilterLower, binding.barFilterLower),
-                Triple(ExerciseLibraryHelper.FILTER_CORE, binding.tvFilterCore, binding.barFilterCore)
+            val tabs: List<Pair<String, TextView>> = listOf(
+                ExerciseLibraryHelper.FILTER_ALL to binding.tvFilterAll,
+                ExerciseLibraryHelper.FILTER_UPPER to binding.tvFilterUpper,
+                ExerciseLibraryHelper.FILTER_LOWER to binding.tvFilterLower,
+                ExerciseLibraryHelper.FILTER_CORE to binding.tvFilterCore
             )
-            tabs.forEach { (key, labelView, barView) ->
+            tabs.forEach { (key, chipView) ->
                 val selected = activeFocusFilter == key
-                labelView.setTextColor(if (selected) activeText else mutedText)
-                barView.setBackgroundColor(if (selected) voltColor else Color.TRANSPARENT)
+                chipView.setBackgroundResource(
+                    if (selected) R.drawable.bg_chip_selected else R.drawable.bg_chip
+                )
+                chipView.setTextColor(if (selected) selectedFg else unselectedFg)
+                chipView.typeface = if (selected) fontSelected else fontUnselected
             }
         }
+
+        updateFilterTabsUi()
 
         binding.tabFilterAll.setOnClickListener {
             activeFocusFilter = ExerciseLibraryHelper.FILTER_ALL
@@ -161,7 +179,7 @@ class TrainFragment : Fragment(R.layout.fragment_train) {
         }
         binding.etSearchExercise.doAfterTextChanged { refreshDisplayedCatalog() }
 
-        // 4. Tambah gerakan baru ke Room Database (Praktek_13 Sec 11)
+        // 4. Tambah gerakan baru ke Room Database
         binding.btnAddExercise.setOnClickListener {
             showAddExerciseDialog(dao)
         }

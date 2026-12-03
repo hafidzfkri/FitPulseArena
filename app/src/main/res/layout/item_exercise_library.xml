@@ -1,77 +1,71 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Editorial Exercise Catalog Row: Sequential Number + Selective Compound Crop + Clean Typographic Spec -->
+<!-- Exercise Library Card Row (20dp Tonal Card + Tactile Press Scale) -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/rowExerciseRoot"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="?attr/selectableItemBackground"
+    android:layout_marginBottom="10dp"
+    android:background="@drawable/bg_card_tonal"
     android:clickable="true"
     android:focusable="true"
-    android:orientation="vertical">
+    android:gravity="center_vertical"
+    android:minHeight="68dp"
+    android:orientation="horizontal"
+    android:paddingHorizontal="16dp"
+    android:paddingVertical="14dp"
+    android:stateListAnimator="@animator/press_scale_tactile">
+
+    <TextView
+        android:id="@+id/tvExerciseIndex"
+        android:layout_width="32dp"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/barlow_condensed_bold"
+        android:fontFeatureSettings="tnum"
+        android:text="01"
+        android:textColor="@color/fp_text_muted"
+        android:textSize="20sp" />
+
+    <ImageView
+        android:id="@+id/ivExerciseThumb"
+        android:layout_width="46dp"
+        android:layout_height="44dp"
+        android:layout_marginEnd="12dp"
+        android:background="@drawable/bg_chip"
+        android:clipToOutline="true"
+        android:importantForAccessibility="no"
+        android:scaleType="centerCrop"
+        android:visibility="gone" />
 
     <LinearLayout
-        android:layout_width="match_parent"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
-        android:paddingVertical="13dp">
+        android:layout_weight="1"
+        android:orientation="vertical">
 
         <TextView
-            android:id="@+id/tvExerciseIndex"
-            style="@style/TextAppearance.FitPulse.Meta"
-            android:layout_width="28dp"
-            android:layout_height="wrap_content"
-            android:fontFamily="@font/barlow_condensed_semibold"
-            android:fontFeatureSettings="tnum"
-            android:text="01"
-            android:textSize="16sp" />
-
-        <ImageView
-            android:id="@+id/ivExerciseThumb"
-            android:layout_width="46dp"
-            android:layout_height="40dp"
-            android:layout_marginEnd="12dp"
-            android:background="@drawable/bg_surface_card"
-            android:importantForAccessibility="no"
-            android:scaleType="centerCrop"
-            android:visibility="gone" />
-
-        <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:orientation="vertical">
-
-            <TextView
-                android:id="@+id/tvExerciseName"
-                style="@style/TextAppearance.FitPulse.CompactLabel"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:fontFamily="@font/archivo_semibold"
-                android:textSize="15sp" />
-
-            <TextView
-                android:id="@+id/tvExerciseSubtitle"
-                style="@style/TextAppearance.FitPulse.Meta"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="2dp" />
-        </LinearLayout>
-
-        <TextView
-            android:id="@+id/tvExerciseSetsReps"
+            android:id="@+id/tvExerciseName"
+            style="@style/TextAppearance.FitPulse.CompactLabel"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="10dp"
-            android:fontFamily="@font/barlow_condensed_bold"
-            android:fontFeatureSettings="tnum"
-            android:textColor="@color/fp_text_ivory"
-            android:textSize="19sp" />
+            android:fontFamily="@font/archivo_semibold"
+            android:textSize="15sp" />
+
+        <TextView
+            android:id="@+id/tvExerciseSubtitle"
+            style="@style/TextAppearance.FitPulse.Meta"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp" />
     </LinearLayout>
 
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="@dimen/fp_hairline"
-        android:background="@color/fp_rule_hairline" />
+    <TextView
+        android:id="@+id/tvExerciseSetsReps"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="10dp"
+        android:fontFamily="@font/barlow_condensed_bold"
+        android:fontFeatureSettings="tnum"
+        android:textColor="@color/fp_text_ivory"
+        android:textSize="20sp" />
 
 </LinearLayout>

@@ -1,91 +1,97 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Featured Preset Band 01: Asymmetric Split with Left Datum Rule & Monochrome Detail Crop -->
+<!-- Featured Recommended Card (24dp Dark Hero Card + Circular Volt Play Button) -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/rowFeaturedPresetRoot"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="@color/fp_surface_card"
+    android:layout_marginBottom="@dimen/fp_card_gap"
+    android:background="@drawable/bg_hero"
     android:clickable="true"
     android:focusable="true"
-    android:foreground="?attr/selectableItemBackground"
-    android:orientation="vertical">
-
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="@dimen/fp_hairline"
-        android:background="@color/fp_rule_hairline" />
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:padding="@dimen/fp_hero_padding"
+    android:stateListAnimator="@animator/press_scale_tactile">
 
     <LinearLayout
-        android:layout_width="match_parent"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:gravity="center_vertical"
-        android:orientation="horizontal">
-
-        <!-- 2dp Surgical Volt Left Datum Rule -->
-        <View
-            android:layout_width="3dp"
-            android:layout_height="match_parent"
-            android:background="@color/fp_accent_volt" />
+        android:layout_marginEnd="14dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
 
         <LinearLayout
-            android:layout_width="0dp"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:orientation="horizontal"
-            android:paddingHorizontal="14dp"
-            android:paddingVertical="14dp">
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/archivo_bold"
+                android:letterSpacing="0.06"
+                android:text="@string/train_recommended_eyebrow"
+                android:textAllCaps="true"
+                android:textColor="@color/fp_volt_fill"
+                android:textSize="12sp" />
+
+            <!-- Preserved ID for ViewBinding compatibility -->
             <TextView
                 android:id="@+id/tvFeaturedIndex"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginEnd="12dp"
-                android:fontFamily="@font/barlow_condensed_bold"
+                android:layout_marginStart="8dp"
+                android:fontFamily="@font/barlow_condensed_semibold"
                 android:fontFeatureSettings="tnum"
-                android:includeFontPadding="false"
                 android:text="01"
-                android:textColor="@color/fp_text_ivory"
-                android:textSize="34sp" />
-
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:orientation="vertical">
-
-                <TextView
-                    android:id="@+id/tvFeaturedTitle"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:fontFamily="@font/barlow_condensed_bold"
-                    android:includeFontPadding="false"
-                    android:letterSpacing="-0.01"
-                    android:textColor="@color/fp_text_ivory"
-                    android:textSize="24sp" />
-
-                <TextView
-                    android:id="@+id/tvFeaturedSubtitle"
-                    style="@style/TextAppearance.FitPulse.Meta"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:fontFeatureSettings="tnum" />
-            </LinearLayout>
+                android:textColor="@color/fp_on_hero_muted"
+                android:textSize="13sp" />
         </LinearLayout>
 
-        <ImageView
-            android:id="@+id/ivFeaturedCrop"
-            android:layout_width="76dp"
-            android:layout_height="68dp"
-            android:layout_marginEnd="12dp"
-            android:importantForAccessibility="no"
-            android:scaleType="centerCrop"
-            android:src="@drawable/img_preset_plate_detail" />
+        <TextView
+            android:id="@+id/tvFeaturedTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:fontFamily="@font/barlow_condensed_bold"
+            android:includeFontPadding="false"
+            android:letterSpacing="-0.01"
+            android:textColor="@color/fp_on_hero_primary"
+            android:textSize="40sp" />
+
+        <TextView
+            android:id="@+id/tvFeaturedSubtitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:fontFamily="@font/archivo_regular"
+            android:fontFeatureSettings="tnum"
+            android:textColor="@color/fp_on_hero_muted"
+            android:textSize="14sp" />
     </LinearLayout>
 
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="@dimen/fp_hairline"
-        android:background="@color/fp_rule_hairline" />
+    <!-- Preserved ID ivFeaturedCrop kept hidden so 76x74px asset does not pixelate -->
+    <ImageView
+        android:id="@+id/ivFeaturedCrop"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:importantForAccessibility="no"
+        android:src="@drawable/img_preset_plate_detail"
+        android:visibility="gone" />
+
+    <!-- 52dp Circular Volt Play Button -->
+    <ImageButton
+        android:id="@+id/btnFeaturedPlay"
+        android:layout_width="52dp"
+        android:layout_height="52dp"
+        android:background="@drawable/bg_circle_volt"
+        android:contentDescription="@string/cd_start_recommended_workout"
+        android:padding="14dp"
+        android:scaleType="centerInside"
+        android:src="@drawable/ic_play_arrow"
+        android:stateListAnimator="@animator/press_scale_tactile"
+        app:tint="@color/fp_on_volt" />
 
 </LinearLayout>

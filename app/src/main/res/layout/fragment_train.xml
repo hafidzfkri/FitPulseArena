@@ -3,6 +3,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/fp_bg_obsidian"
+    android:clipToPadding="false"
     android:fillViewport="true">
 
     <LinearLayout
@@ -10,167 +11,175 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="@dimen/fp_screen_margin">
+        android:paddingHorizontal="@dimen/fp_screen_margin"
+        android:paddingTop="16dp"
+        android:paddingBottom="24dp">
 
-        <!-- Header: Condensed TRAIN Title + Quiet Coach Notes Action -->
+        <!-- 1. Title + Subtitle + Coach Notes Pill Button -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="center_vertical"
             android:orientation="horizontal">
 
-            <TextView
-                android:id="@+id/tvTrainTitle"
-                style="@style/TextAppearance.FitPulse.DisplayWorkout"
+            <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
+                android:layout_marginEnd="12dp"
                 android:layout_weight="1"
-                android:includeFontPadding="false"
-                android:text="@string/train_header_title" />
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tvTrainTitle"
+                    style="@style/TextAppearance.FitPulse.ScreenTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:includeFontPadding="false"
+                    android:text="@string/train_header_title" />
+
+                <TextView
+                    style="@style/TextAppearance.FitPulse.Body"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="@string/train_header_subtitle"
+                    android:textColor="@color/fp_text_muted" />
+            </LinearLayout>
 
             <TextView
                 android:id="@+id/btnTrainingTips"
                 style="@style/TextAppearance.FitPulse.CompactLabel"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:background="?attr/selectableItemBackground"
+                android:layout_height="@dimen/fp_touch_target_min"
+                android:background="@drawable/bg_chip"
                 android:clickable="true"
                 android:focusable="true"
-                android:minHeight="44dp"
-                android:gravity="center_vertical"
-                android:paddingHorizontal="8dp"
-                android:text="@string/train_btn_tips"
-                android:textColor="@color/fp_text_secondary" />
+                android:fontFamily="@font/archivo_semibold"
+                android:gravity="center"
+                android:paddingHorizontal="14dp"
+                android:stateListAnimator="@animator/press_scale_tactile"
+                android:text="@string/train_btn_tips" />
         </LinearLayout>
 
-        <!-- Flush Underline Search Bar (Zero Heavy Box) -->
-        <LinearLayout
+        <!-- 2. Filter Chip Row (36dp visual pill height inside 48dp touch target, horizontally scrollable for 360dp / 1.3x font) -->
+        <HorizontalScrollView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
-
-            <EditText
-                android:id="@+id/etSearchExercise"
-                style="@style/TextAppearance.FitPulse.Body"
-                android:layout_width="0dp"
-                android:layout_height="46dp"
-                android:layout_weight="1"
-                android:background="@null"
-                android:hint="@string/train_search_hint"
-                android:imeOptions="actionSearch"
-                android:importantForAutofill="no"
-                android:inputType="text"
-                android:textColor="@color/fp_text_ivory"
-                android:textColorHint="@color/fp_text_muted" />
-
-            <TextView
-                android:id="@+id/btnSearchExercise"
-                style="@style/TextAppearance.FitPulse.CompactLabel"
-                android:layout_width="wrap_content"
-                android:layout_height="46dp"
-                android:background="?attr/selectableItemBackground"
-                android:clickable="true"
-                android:focusable="true"
-                android:gravity="center"
-                android:paddingHorizontal="10dp"
-                android:text="@string/train_btn_search" />
-        </LinearLayout>
-
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="@dimen/fp_hairline"
-            android:background="@color/fp_rule_hairline" />
-
-        <!-- Non-Pill Underline Focus Filter Strip -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:orientation="horizontal">
+            android:clipToPadding="false"
+            android:scrollbars="none">
 
             <LinearLayout
-                android:id="@+id/tabFilterAll"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginEnd="20dp"
-                android:background="?attr/selectableItemBackground"
-                android:clickable="true"
-                android:focusable="true"
-                android:minHeight="40dp"
-                android:gravity="center_vertical"
-                android:orientation="vertical">
-                <TextView android:id="@+id/tvFilterAll" style="@style/TextAppearance.FitPulse.CompactLabel" android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingVertical="6dp" android:text="@string/train_filter_all" />
-                <View android:id="@+id/barFilterAll" android:layout_width="match_parent" android:layout_height="2dp" android:background="@color/fp_accent_volt" />
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:id="@+id/tabFilterAll"
+                    android:layout_width="wrap_content"
+                    android:layout_height="@dimen/fp_touch_target_min"
+                    android:layout_marginEnd="8dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:stateListAnimator="@animator/press_scale_tactile">
+                    <TextView
+                        android:id="@+id/tvFilterAll"
+                        android:layout_width="wrap_content"
+                        android:layout_height="@dimen/fp_chip_height"
+                        android:background="@drawable/bg_chip_selected"
+                        android:fontFamily="@font/archivo_semibold"
+                        android:gravity="center"
+                        android:paddingHorizontal="16dp"
+                        android:text="@string/train_filter_all"
+                        android:textColor="@color/fp_on_chip_on"
+                        android:textSize="13sp" />
+                    <View android:id="@+id/barFilterAll" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/tabFilterUpper"
+                    android:layout_width="wrap_content"
+                    android:layout_height="@dimen/fp_touch_target_min"
+                    android:layout_marginEnd="8dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:stateListAnimator="@animator/press_scale_tactile">
+                    <TextView
+                        android:id="@+id/tvFilterUpper"
+                        android:layout_width="wrap_content"
+                        android:layout_height="@dimen/fp_chip_height"
+                        android:background="@drawable/bg_chip"
+                        android:fontFamily="@font/archivo_medium"
+                        android:gravity="center"
+                        android:paddingHorizontal="16dp"
+                        android:text="@string/train_filter_upper"
+                        android:textColor="@color/fp_on_chip"
+                        android:textSize="13sp" />
+                    <View android:id="@+id/barFilterUpper" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/tabFilterLower"
+                    android:layout_width="wrap_content"
+                    android:layout_height="@dimen/fp_touch_target_min"
+                    android:layout_marginEnd="8dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:stateListAnimator="@animator/press_scale_tactile">
+                    <TextView
+                        android:id="@+id/tvFilterLower"
+                        android:layout_width="wrap_content"
+                        android:layout_height="@dimen/fp_chip_height"
+                        android:background="@drawable/bg_chip"
+                        android:fontFamily="@font/archivo_medium"
+                        android:gravity="center"
+                        android:paddingHorizontal="16dp"
+                        android:text="@string/train_filter_lower"
+                        android:textColor="@color/fp_on_chip"
+                        android:textSize="13sp" />
+                    <View android:id="@+id/barFilterLower" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/tabFilterCore"
+                    android:layout_width="wrap_content"
+                    android:layout_height="@dimen/fp_touch_target_min"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:stateListAnimator="@animator/press_scale_tactile">
+                    <TextView
+                        android:id="@+id/tvFilterCore"
+                        android:layout_width="wrap_content"
+                        android:layout_height="@dimen/fp_chip_height"
+                        android:background="@drawable/bg_chip"
+                        android:fontFamily="@font/archivo_medium"
+                        android:gravity="center"
+                        android:paddingHorizontal="16dp"
+                        android:text="@string/train_filter_core"
+                        android:textColor="@color/fp_on_chip"
+                        android:textSize="13sp" />
+                    <View android:id="@+id/barFilterCore" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone" />
+                </LinearLayout>
             </LinearLayout>
+        </HorizontalScrollView>
 
-            <LinearLayout
-                android:id="@+id/tabFilterUpper"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginEnd="20dp"
-                android:background="?attr/selectableItemBackground"
-                android:clickable="true"
-                android:focusable="true"
-                android:minHeight="40dp"
-                android:gravity="center_vertical"
-                android:orientation="vertical">
-                <TextView android:id="@+id/tvFilterUpper" style="@style/TextAppearance.FitPulse.Meta" android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingVertical="6dp" android:text="@string/train_filter_upper" />
-                <View android:id="@+id/barFilterUpper" android:layout_width="match_parent" android:layout_height="2dp" android:background="@android:color/transparent" />
-            </LinearLayout>
-
-            <LinearLayout
-                android:id="@+id/tabFilterLower"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginEnd="20dp"
-                android:background="?attr/selectableItemBackground"
-                android:clickable="true"
-                android:focusable="true"
-                android:minHeight="40dp"
-                android:gravity="center_vertical"
-                android:orientation="vertical">
-                <TextView android:id="@+id/tvFilterLower" style="@style/TextAppearance.FitPulse.Meta" android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingVertical="6dp" android:text="@string/train_filter_lower" />
-                <View android:id="@+id/barFilterLower" android:layout_width="match_parent" android:layout_height="2dp" android:background="@android:color/transparent" />
-            </LinearLayout>
-
-            <LinearLayout
-                android:id="@+id/tabFilterCore"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:background="?attr/selectableItemBackground"
-                android:clickable="true"
-                android:focusable="true"
-                android:minHeight="40dp"
-                android:gravity="center_vertical"
-                android:orientation="vertical">
-                <TextView android:id="@+id/tvFilterCore" style="@style/TextAppearance.FitPulse.Meta" android:layout_width="wrap_content" android:layout_height="wrap_content" android:paddingVertical="6dp" android:text="@string/train_filter_core" />
-                <View android:id="@+id/barFilterCore" android:layout_width="match_parent" android:layout_height="2dp" android:background="@android:color/transparent" />
-            </LinearLayout>
-        </LinearLayout>
-
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="@dimen/fp_hairline"
-            android:background="@color/fp_rule_hairline" />
-
-        <!-- Section 1: 3 Preset Workout Triptych (Distinguished by Composition, Not 3 Identical Cards) -->
-        <TextView
-            style="@style/TextAppearance.FitPulse.Meta"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            android:text="@string/train_section_programs" />
-
+        <!-- 3. Preset Programs: Dark Recommended Hero Card + White Tonal Preset Cards -->
         <LinearLayout
             android:id="@+id/containerTrainPresets"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
+            android:layout_marginTop="10dp"
             android:orientation="vertical" />
 
-        <!-- Section 2: Numbered Exercise Index (Room Database + Flow + ListAdapter DiffUtil) -->
+        <!-- 4. Exercise Library Header + Search Card + Room RecyclerView -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -179,11 +188,10 @@
             android:orientation="horizontal">
 
             <TextView
-                style="@style/TextAppearance.FitPulse.ScreenTitle"
+                style="@style/TextAppearance.FitPulse.CardTitleCondensed"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/train_section_library"
-                android:textSize="17sp" />
+                android:text="@string/train_section_library" />
 
             <TextView
                 android:id="@+id/tvExerciseCount"
@@ -198,34 +206,74 @@
                 android:id="@+id/btnAddExercise"
                 style="@style/TextAppearance.FitPulse.CompactLabel"
                 android:layout_width="wrap_content"
-                android:layout_height="40dp"
-                android:background="?attr/selectableItemBackground"
+                android:layout_height="@dimen/fp_touch_target_min"
+                android:background="@drawable/bg_chip"
                 android:clickable="true"
                 android:focusable="true"
+                android:fontFamily="@font/archivo_semibold"
                 android:gravity="center"
-                android:paddingHorizontal="10dp"
+                android:paddingHorizontal="14dp"
+                android:stateListAnimator="@animator/press_scale_tactile"
                 android:text="@string/train_btn_add_exercise" />
         </LinearLayout>
 
-        <View
+        <!-- Clean Rounded Search Input Card -->
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="@dimen/fp_hairline"
-            android:layout_marginTop="6dp"
-            android:background="@color/fp_rule_hairline" />
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/bg_card_tonal"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="16dp"
+            android:paddingEnd="8dp">
+
+            <EditText
+                android:id="@+id/etSearchExercise"
+                style="@style/TextAppearance.FitPulse.Body"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/fp_touch_target_min"
+                android:layout_weight="1"
+                android:background="@null"
+                android:hint="@string/train_search_hint"
+                android:imeOptions="actionSearch"
+                android:importantForAutofill="no"
+                android:inputType="text"
+                android:textColor="@color/fp_text_ivory"
+                android:textColorHint="@color/fp_text_muted" />
+
+            <TextView
+                android:id="@+id/btnSearchExercise"
+                style="@style/TextAppearance.FitPulse.CompactLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="@dimen/fp_touch_target_min"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:clickable="true"
+                android:focusable="true"
+                android:fontFamily="@font/archivo_semibold"
+                android:gravity="center"
+                android:minWidth="@dimen/fp_touch_target_min"
+                android:paddingHorizontal="12dp"
+                android:text="@string/train_btn_search" />
+        </LinearLayout>
 
         <TextView
             android:id="@+id/tvEmptyExerciseSearch"
-            style="@style/TextAppearance.FitPulse.Meta"
+            style="@style/TextAppearance.FitPulse.Body"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:paddingVertical="18dp"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_card_tonal"
+            android:padding="18dp"
             android:text="@string/train_empty_search"
+            android:textColor="@color/fp_text_muted"
             android:visibility="gone" />
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/rvExerciseLibrary"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
             android:nestedScrollingEnabled="false" />
 
     </LinearLayout>
