@@ -107,5 +107,14 @@ class ArtDirectionRedesignLogicTest {
         assertEquals(0L, MotionHelper.resolveDurationMillis(baseDurationMs = 240L, animatorDurationScale = 0f))
         assertEquals(240L, MotionHelper.resolveDurationMillis(baseDurationMs = 240L, animatorDurationScale = 1f))
         assertEquals(820L, MotionHelper.resolveDurationMillis(baseDurationMs = 820L, animatorDurationScale = 1f))
+        assertEquals(0L, MotionHelper.resolveDurationMillis(baseDurationMs = 400L, animatorDurationScale = 0f))
+    }
+
+    @Test
+    fun `MotionHelper caps staggered card entrance at maximum 5 elements`() {
+        assertEquals(0, MotionHelper.capStaggerCount(0))
+        assertEquals(4, MotionHelper.capStaggerCount(4))
+        assertEquals(5, MotionHelper.capStaggerCount(5))
+        assertEquals(5, MotionHelper.capStaggerCount(9))
     }
 }

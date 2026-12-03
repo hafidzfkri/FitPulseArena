@@ -18,14 +18,12 @@ import kotlinx.coroutines.launch
  */
 class ProgressFragment : Fragment(R.layout.fragment_progress) {
 
+    private var hasAnimatedInitialChart = false
+
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         val binding = FragmentProgressBinding.bind(view)
         val dao = FitPulseDatabase.getInstance(requireContext()).fitPulseDao()
-
-        if (savedInstanceState == null) {
-            MotionHelper.revealEntrance(binding.progressContentRoot, baseDurationMs = 220L, translateDp = 8f)
-        }
 
         val historyAdapter = SessionHistoryAdapter()
         binding.rvSessionHistory.layoutManager = LinearLayoutManager(requireContext())
@@ -55,18 +53,44 @@ class ProgressFragment : Fragment(R.layout.fragment_progress) {
 
                 if (isEmpty) {
                     historyAdapter.submitList(emptyList())
+                    if (!hasAnimatedInitialChart && savedInstanceState == null) {
+                        hasAnimatedInitialChart = true
+                        MotionHelper.revealEntrance(binding.containerProgressEmpty)
+                    }
                     return@collect
                 }
+
+                val shouldAnimate = !hasAnimatedInitialChart && savedInstanceState == null
+                hasAnimatedInitialChart = true
 
                 val snapshot = ProgressionHelper.evaluate(sessions)
                 val weeklyGoal = ProfilePrefsManager(ctx).getWeeklyGoal()
                 val eightWeekCounts = ProgressionHelper.computeEightWeekSessionCounts(sessions)
 
-                // 1. Dominant Performance Insight in Dark Hero Card
-                binding.tvStatTotalWorkouts.text = getString(
-                    R.string.progress_dominant_sessions_format,
-                    snapshot.totalCompletedWorkouts
-                )
+                if (shouldAnimate) {
+                    MotionHelper.revealStaggered(
+                        listOf(
+                            binding.cardProgressHero,
+                            binding.rowProgressMilestones,
+                            binding.cardProgressLevelXp,
+                            binding.rvSessionHistory
+                        )
+                    )
+                }
+
+                // 1. Dominant Performance Insight in Dark Hero Card (400ms Count-Up)
+                val sessionsFmt = ctx.getString(R.string.progress_dominant_sessions_format)
+                if (shouldAnimate) {
+                    MotionHelper.animateCountUp(
+                        binding.tvStatTotalWorkouts,
+                        snapshot.totalCompletedWorkouts
+                    ) { count -> String.format(sessionsFmt, count) }
+                } else {
+                    binding.tvStatTotalWorkouts.text = String.format(
+                        sessionsFmt,
+                        snapshot.totalCompletedWorkouts
+                    )
+                }
                 binding.tvDominantSubInsight.text = getString(
                     R.string.progress_dominant_sub_format,
                     snapshot.currentWeekSessionCount,
@@ -99,6 +123,9 @@ class ProgressFragment : Fragment(R.layout.fragment_progress) {
                     barView.layoutParams = lp
                 }
                 binding.tvCurrentWeekBarCount.text = eightWeekCounts.last().toString()
+                if (shouldAnimate) {
+                    MotionHelper.growBarsFromBottom(weekBarViews)
+                }
 
                 // 3. Level/XP Card & 3 Milestone Cards
                 binding.tvProgressLevelLine.text = getString(
@@ -108,7 +135,14 @@ class ProgressFragment : Fragment(R.layout.fragment_progress) {
                     snapshot.currentLevel * snapshot.xpPerLevel
                 )
                 binding.progressProgressLevelXp.max = snapshot.xpPerLevel
-                binding.progressProgressLevelXp.progress = snapshot.xpInCurrentLevel
+                if (shouldAnimate) {
+                    MotionHelper.animateProgress(
+                        binding.progressProgressLevelXp,
+                        snapshot.xpInCurrentLevel
+                    )
+                } else {
+                    binding.progressProgressLevelXp.progress = snapshot.xpInCurrentLevel
+                }
 
                 val activeColor = ContextCompat.getColor(ctx, R.color.fp_text_ivory)
                 val mutedColor = ContextCompat.getColor(ctx, R.color.fp_text_muted)

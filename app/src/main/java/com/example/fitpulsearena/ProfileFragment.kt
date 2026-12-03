@@ -24,6 +24,7 @@ class ProfileFragment : Fragment(R.layout.fragment_profile) {
     private var _binding: FragmentProfileBinding? = null
     private val binding get() = _binding!!
     private var suppressDarkModeSwitchCallback = false
+    private var hasAnimatedInitialXp = false
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -35,24 +36,39 @@ class ProfileFragment : Fragment(R.layout.fragment_profile) {
         val dao = FitPulseDatabase.getInstance(ctx).fitPulseDao()
 
         if (savedInstanceState == null) {
-            MotionHelper.revealEntrance(binding.profileContentRoot, baseDurationMs = 220L, translateDp = 8f)
+            MotionHelper.revealStaggered(
+                listOf(
+                    binding.profileIdentityBlock,
+                    binding.rowProfileMetrics,
+                    binding.btnEditProfile,
+                    binding.cardProfileSettings
+                )
+            )
         }
 
         renderProfileHeaderAndTiles(profilePrefs)
         renderSettingsRows(settings)
         applyDynamicTextScale(settings)
 
-        // Observe Level & XP for Header Bar
+        // Observe Level & XP for Header Bar (400ms Count-Up + Smooth XP Bar Fill)
         viewLifecycleOwner.lifecycleScope.launch {
             dao.observeAllSessions().collect { sessions ->
                 val snapshot = ProgressionHelper.evaluate(sessions)
-                binding.tvProfileLevelXp.text = getString(
-                    R.string.profile_level_xp_format,
-                    snapshot.currentLevel,
-                    snapshot.totalXp
-                )
-                binding.progressProfileXp.max = snapshot.xpPerLevel
-                binding.progressProfileXp.progress = snapshot.xpInCurrentLevel
+                val shouldAnimate = !hasAnimatedInitialXp && savedInstanceState == null
+                hasAnimatedInitialXp = true
+                val xpFmt = ctx.getString(R.string.profile_level_xp_format)
+                val lvl = snapshot.currentLevel
+                if (shouldAnimate) {
+                    MotionHelper.animateCountUp(binding.tvProfileLevelXp, snapshot.totalXp) { xpVal ->
+                        String.format(xpFmt, lvl, xpVal)
+                    }
+                    binding.progressProfileXp.max = snapshot.xpPerLevel
+                    MotionHelper.animateProgress(binding.progressProfileXp, snapshot.xpInCurrentLevel)
+                } else {
+                    binding.tvProfileLevelXp.text = String.format(xpFmt, lvl, snapshot.totalXp)
+                    binding.progressProfileXp.max = snapshot.xpPerLevel
+                    binding.progressProfileXp.progress = snapshot.xpInCurrentLevel
+                }
             }
         }
 

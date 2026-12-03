@@ -320,16 +320,7 @@ class ActiveWorkoutActivity : AppCompatActivity() {
             container.addView(dotView)
 
             if (isActive && animateActiveDot) {
-                val dur = MotionHelper.duration(this, 200L)
-                if (dur > 0L) {
-                    dotView.pivotX = 0f
-                    dotView.scaleX = 0.36f
-                    dotView.animate()
-                        .scaleX(1f)
-                        .setDuration(dur)
-                        .setInterpolator(MotionHelper.EASE_OUT_ATHLETIC)
-                        .start()
-                }
+                MotionHelper.animateElongatedDot(dotView)
             }
         }
     }
@@ -345,19 +336,7 @@ class ActiveWorkoutActivity : AppCompatActivity() {
 
         resetButtonLabelRunnable?.let { binding.btnLogSet.removeCallbacks(it) }
         binding.btnLogSet.text = getString(R.string.active_btn_log_set_checked, setNumber)
-
-        val dur = MotionHelper.duration(this, 180L)
-        if (dur > 0L) {
-            binding.btnLogSet.animate().cancel()
-            binding.btnLogSet.scaleX = 0.97f
-            binding.btnLogSet.scaleY = 0.97f
-            binding.btnLogSet.animate()
-                .scaleX(1f)
-                .scaleY(1f)
-                .setDuration(dur)
-                .setInterpolator(MotionHelper.EASE_OUT_ATHLETIC)
-                .start()
-        }
+        MotionHelper.pulseCheckButton(binding.btnLogSet)
 
         val restoreRunnable = Runnable {
             if (!isFinishing && !isDestroyed) {

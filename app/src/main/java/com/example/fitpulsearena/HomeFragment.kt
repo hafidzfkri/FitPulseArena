@@ -21,6 +21,7 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
     private var _binding: FragmentHomeBinding? = null
     private val binding get() = _binding!!
     private var latestWeeklySessionsCount = 0
+    private var hasAnimatedInitialMetrics = false
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
@@ -28,7 +29,14 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
         val dao = FitPulseDatabase.getInstance(requireContext()).fitPulseDao()
 
         if (savedInstanceState == null) {
-            MotionHelper.revealEntrance(binding.homeContentRoot, baseDurationMs = 220L, translateDp = 8f)
+            MotionHelper.revealStaggered(
+                listOf(
+                    binding.homeHeaderBlock,
+                    binding.heroPosterBlock,
+                    binding.cardWeeklyProgress,
+                    binding.rowHomeStats
+                )
+            )
         }
 
         val featured = PresetWorkoutsData.programs.first()
@@ -78,15 +86,26 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
                 latestWeeklySessionsCount = snapshot.currentWeekSessionCount
                 val weeklyGoal = ProfilePrefsManager(ctx).getWeeklyGoal().coerceAtLeast(1)
 
-                // 1. Level Chip
-                binding.tvLevelMeta.text = getString(
-                    R.string.home_level_meta_format,
-                    snapshot.currentLevel,
-                    snapshot.totalXp
-                )
+                // 1. Level Chip & Weekly Ring + Count-Up on Initial Load
+                val shouldAnimateNumbers = !hasAnimatedInitialMetrics && savedInstanceState == null
+                hasAnimatedInitialMetrics = true
+
+                val levelFormat = ctx.getString(R.string.home_level_meta_format)
+                val levelNum = snapshot.currentLevel
+                if (shouldAnimateNumbers) {
+                    MotionHelper.animateCountUp(binding.tvLevelMeta, snapshot.totalXp) { valXp ->
+                        String.format(levelFormat, levelNum, valXp)
+                    }
+                } else {
+                    binding.tvLevelMeta.text = String.format(levelFormat, levelNum, snapshot.totalXp)
+                }
 
                 // 2. Weekly Ring + Headline + 7-Day Strip
-                updateWeeklySummaryUi(snapshot.currentWeekSessionCount, weeklyGoal)
+                updateWeeklySummaryUi(
+                    completedThisWeek = snapshot.currentWeekSessionCount,
+                    weeklyGoal = weeklyGoal,
+                    animateRing = shouldAnimateNumbers
+                )
 
                 val primaryInk = ContextCompat.getColor(ctx, R.color.fp_text_ivory)
                 val mutedInk = ContextCompat.getColor(ctx, R.color.fp_text_muted)
@@ -120,15 +139,25 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
                     binding.tvChallengeRewardBadge.setTextColor(mutedInk)
                 }
 
-                // 4. Three Side-by-Side Stat Cards
-                binding.tvHomeStatSessions.text = snapshot.totalCompletedWorkouts.toString()
-                binding.tvHomeStatMinutes.text = snapshot.totalDurationMinutes.toString()
-                binding.tvHomeStatXp.text = snapshot.totalXp.toString()
+                // 4. Three Side-by-Side Stat Cards (400ms Count-Up via MotionHelper)
+                if (shouldAnimateNumbers) {
+                    MotionHelper.animateCountUp(binding.tvHomeStatSessions, snapshot.totalCompletedWorkouts)
+                    MotionHelper.animateCountUp(binding.tvHomeStatMinutes, snapshot.totalDurationMinutes)
+                    MotionHelper.animateCountUp(binding.tvHomeStatXp, snapshot.totalXp)
+                } else {
+                    binding.tvHomeStatSessions.text = snapshot.totalCompletedWorkouts.toString()
+                    binding.tvHomeStatMinutes.text = snapshot.totalDurationMinutes.toString()
+                    binding.tvHomeStatXp.text = snapshot.totalXp.toString()
+                }
             }
         }
     }
 
-    private fun updateWeeklySummaryUi(completedThisWeek: Int, weeklyGoal: Int) {
+    private fun updateWeeklySummaryUi(
+        completedThisWeek: Int,
+        weeklyGoal: Int,
+        animateRing: Boolean = false
+    ) {
         val safeGoal = weeklyGoal.coerceAtLeast(1)
         binding.tvWeeklyRatio.text = getString(
             R.string.home_weekly_ratio_format,
@@ -149,7 +178,11 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
         val ringPermille = ((completedThisWeek.toFloat() / safeGoal.toFloat()) * 1000f)
             .toInt()
             .coerceIn(0, 1000)
-        binding.ringWeeklyProgress.progress = ringPermille
+        if (animateRing) {
+            MotionHelper.animateProgress(binding.ringWeeklyProgress, ringPermille)
+        } else {
+            binding.ringWeeklyProgress.progress = ringPermille
+        }
     }
 
     override fun onResume() {

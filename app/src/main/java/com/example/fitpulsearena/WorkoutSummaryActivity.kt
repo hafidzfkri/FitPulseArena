@@ -74,8 +74,19 @@ class WorkoutSummaryActivity : AppCompatActivity() {
         binding.tvSummaryReps.text = totalReps.toString()
 
         if (savedInstanceState == null) {
-            MotionHelper.revealEntrance(binding.summaryContentBlock, baseDurationMs = 280L, translateDp = 8f)
-            animateXpEarned(xpEarned)
+            MotionHelper.revealStaggered(
+                listOf(
+                    binding.cardSummaryHero,
+                    binding.rowSummaryStatsTop,
+                    binding.rowSummaryStatsBottom,
+                    binding.btnShareSummary,
+                    binding.btnDoneSummary
+                )
+            )
+            val xpFormat = getString(R.string.summary_stat_xp_value)
+            xpAnimator = MotionHelper.animateCountUp(binding.tvSummaryXp, xpEarned) { valXp ->
+                String.format(xpFormat, valXp)
+            }
         } else {
             binding.tvSummaryXp.text = getString(R.string.summary_stat_xp_value, xpEarned)
         }
@@ -110,23 +121,6 @@ class WorkoutSummaryActivity : AppCompatActivity() {
 
         binding.btnDoneSummary.setOnClickListener {
             finish()
-        }
-    }
-
-    private fun animateXpEarned(targetXp: Int) {
-        val dur = MotionHelper.duration(this, 380L)
-        if (dur == 0L || targetXp <= 0) {
-            binding.tvSummaryXp.text = getString(R.string.summary_stat_xp_value, targetXp)
-            return
-        }
-        xpAnimator = ValueAnimator.ofInt(0, targetXp).apply {
-            duration = dur
-            interpolator = MotionHelper.EASE_OUT_ATHLETIC
-            addUpdateListener { anim ->
-                val value = anim.animatedValue as Int
-                binding.tvSummaryXp.text = getString(R.string.summary_stat_xp_value, value)
-            }
-            start()
         }
     }
 

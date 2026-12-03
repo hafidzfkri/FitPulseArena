@@ -38,7 +38,7 @@ class TrainFragment : Fragment(R.layout.fragment_train) {
         val dao = FitPulseDatabase.getInstance(requireContext()).fitPulseDao()
 
         if (savedInstanceState == null) {
-            MotionHelper.revealEntrance(binding.trainContentRoot, baseDurationMs = 220L, translateDp = 8f)
+            // Staggered entrance applied after preset cards are inflated below (<= 5 elements)
         }
 
         binding.btnTrainingTips.setOnClickListener {
@@ -84,6 +84,19 @@ class TrainFragment : Fragment(R.layout.fragment_train) {
                 }
                 binding.containerTrainPresets.addView(rowBinding.root)
             }
+        }
+
+        if (savedInstanceState == null) {
+            val presetCards = (0 until binding.containerTrainPresets.childCount).map {
+                binding.containerTrainPresets.getChildAt(it)
+            }
+            MotionHelper.revealStaggered(
+                buildList {
+                    add(binding.tvTrainTitle)
+                    addAll(presetCards)
+                    add(binding.rvExerciseLibrary)
+                }
+            )
         }
 
         // 2. Setup RecyclerView + ExerciseAdapter (ListAdapter + DiffUtil)
