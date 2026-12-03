@@ -1,3 +1,9 @@
+import java.nio.file.FileVisitResult
+import java.nio.file.Files
+import java.nio.file.Path
+import java.nio.file.SimpleFileVisitor
+import java.nio.file.attribute.BasicFileAttributes
+import java.nio.file.attribute.DosFileAttributeView
 import java.util.Properties
 
 plugins {
@@ -15,6 +21,61 @@ val localProps = Properties().apply {
 
 project.findProperty("cliBuildDir")?.toString()?.takeIf { it.isNotBlank() }?.let { customDir ->
     layout.buildDirectory.set(file(customDir))
+}
+
+val isWindowsHost = System.getProperty("os.name").lowercase().contains("win")
+if (isWindowsHost) {
+    fun clearDosReadOnly(root: File) {
+        if (!root.exists()) return
+        runCatching {
+            Files.walkFileTree(
+                root.toPath(),
+                object : SimpleFileVisitor<Path>() {
+                    override fun preVisitDirectory(
+                        dir: Path,
+                        attrs: BasicFileAttributes
+                    ): FileVisitResult {
+                        runCatching {
+                            Files.getFileAttributeView(
+                                dir,
+                                DosFileAttributeView::class.java
+                            )?.setReadOnly(false)
+                        }
+                        return FileVisitResult.CONTINUE
+                    }
+
+                    override fun visitFile(
+                        file: Path,
+                        attrs: BasicFileAttributes
+                    ): FileVisitResult {
+                        runCatching {
+                            Files.getFileAttributeView(
+                                file,
+                                DosFileAttributeView::class.java
+                            )?.setReadOnly(false)
+                        }
+                        return FileVisitResult.CONTINUE
+                    }
+                }
+            )
+        }
+    }
+
+    val appBuildRoot = layout.buildDirectory.asFile.get()
+    tasks.configureEach {
+        if (name == "preBuild") {
+            doFirst { clearDosReadOnly(appBuildRoot) }
+        } else if (
+            name.startsWith("merge") ||
+            name.startsWith("package") ||
+            name.startsWith("compile") ||
+            name.startsWith("ksp")
+        ) {
+            doFirst {
+                outputs.files.files.forEach { outFile -> clearDosReadOnly(outFile) }
+            }
+        }
+    }
 }
 
 android {
