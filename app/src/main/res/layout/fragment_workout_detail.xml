@@ -1,87 +1,106 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/fp_bg_obsidian"
+    android:clipToPadding="false"
     android:fillViewport="true">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="@dimen/fp_screen_margin">
+        android:paddingHorizontal="@dimen/fp_screen_margin"
+        android:paddingTop="12dp"
+        android:paddingBottom="24dp">
 
         <TextView
             android:id="@+id/btnBackDetail"
             style="@style/TextAppearance.FitPulse.CompactLabel"
             android:layout_width="wrap_content"
-            android:layout_height="40dp"
-            android:background="?attr/selectableItemBackground"
+            android:layout_height="@dimen/fp_touch_target_min"
+            android:background="@drawable/bg_chip"
             android:clickable="true"
             android:focusable="true"
-            android:gravity="center_vertical"
-            android:paddingEnd="14dp"
-            android:text="@string/detail_btn_back"
-            android:textColor="@color/fp_text_secondary" />
+            android:fontFamily="@font/archivo_semibold"
+            android:gravity="center"
+            android:paddingHorizontal="16dp"
+            android:stateListAnimator="@animator/press_scale_tactile"
+            android:text="@string/detail_btn_back" />
+
+        <!-- Dark 24dp Program Overview Card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:background="@drawable/bg_hero"
+            android:orientation="vertical"
+            android:padding="@dimen/fp_hero_padding">
+
+            <TextView
+                android:id="@+id/tvDetailMeta"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/archivo_bold"
+                android:fontFeatureSettings="tnum"
+                android:letterSpacing="0.04"
+                android:textAllCaps="true"
+                android:textColor="@color/fp_volt_fill"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/tvDetailHeading"
+                style="@style/TextAppearance.FitPulse.DisplayHero"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:includeFontPadding="false"
+                android:textSize="42sp" />
+
+            <TextView
+                android:id="@+id/tvDetailSubtitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:fontFamily="@font/archivo_medium"
+                android:textColor="@color/fp_on_hero_secondary"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/tvDetailSummary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:fontFamily="@font/archivo_regular"
+                android:lineSpacingExtra="2dp"
+                android:textColor="@color/fp_on_hero_muted"
+                android:textSize="13sp" />
+        </LinearLayout>
 
         <TextView
-            android:id="@+id/tvDetailMeta"
             style="@style/TextAppearance.FitPulse.Meta"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:fontFeatureSettings="tnum" />
-
-        <TextView
-            android:id="@+id/tvDetailHeading"
-            style="@style/TextAppearance.FitPulse.DisplayHero"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:includeFontPadding="false" />
-
-        <TextView
-            android:id="@+id/tvDetailSubtitle"
-            style="@style/TextAppearance.FitPulse.CompactLabel"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
-            android:textSize="15sp" />
-
-        <TextView
-            android:id="@+id/tvDetailSummary"
-            style="@style/TextAppearance.FitPulse.Body"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="6dp" />
-
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="@dimen/fp_datum_rule"
-            android:layout_marginTop="18dp"
-            android:background="@color/fp_rule_hairline" />
-
-        <TextView
-            style="@style/TextAppearance.FitPulse.CompactLabel"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="18dp"
-            android:text="@string/detail_section_movements" />
+            android:layout_marginTop="20dp"
+            android:fontFamily="@font/archivo_bold"
+            android:letterSpacing="0.06"
+            android:text="@string/detail_section_movements"
+            android:textAllCaps="true" />
 
         <LinearLayout
             android:id="@+id/containerDetailSteps"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
+            android:layout_marginTop="10dp"
             android:orientation="vertical" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnStartFromDetail"
             style="@style/VoltPrimaryButtonStyle"
             android:layout_width="match_parent"
-            android:layout_height="52dp"
-            android:layout_marginTop="24dp"
+            android:layout_height="@dimen/fp_button_height"
+            android:layout_marginTop="16dp"
             android:text="@string/detail_btn_start_session" />
 
     </LinearLayout>
-</ScrollView>
+</androidx.core.widget.NestedScrollView>

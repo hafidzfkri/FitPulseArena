@@ -9,7 +9,6 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
 import androidx.lifecycle.lifecycleScope
-import androidx.recyclerview.widget.DividerItemDecoration
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.fitpulsearena.databinding.ActivityTrainingTipsBinding
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
@@ -59,9 +58,6 @@ class TrainingTipsActivity : AppCompatActivity() {
         )
 
         binding.rvTrainingTips.layoutManager = LinearLayoutManager(this)
-        binding.rvTrainingTips.addItemDecoration(
-            DividerItemDecoration(this, DividerItemDecoration.VERTICAL)
-        )
         binding.rvTrainingTips.adapter = postAdapter
 
         binding.btnToggleCoachFilter.setOnClickListener {

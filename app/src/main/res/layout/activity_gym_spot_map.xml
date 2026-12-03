@@ -19,65 +19,65 @@
             android:id="@+id/btnBackMap"
             style="@style/EditorialOutlineButtonStyle"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:minHeight="40dp"
-            android:paddingHorizontal="14dp"
+            android:layout_height="@dimen/fp_touch_target_min"
+            android:minHeight="@dimen/fp_touch_target_min"
+            android:paddingHorizontal="16dp"
             android:text="@string/detail_btn_back"
             app:icon="@drawable/ic_arrow_back"
             app:iconGravity="textStart"
             app:iconTint="@color/fp_text_ivory" />
 
         <TextView
-            style="@style/TextAppearance.FitPulse.Body"
+            style="@style/TextAppearance.FitPulse.CardTitleCondensed"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginHorizontal="12dp"
             android:layout_weight="1"
-            android:fontFamily="@font/archivo_semibold"
+            android:includeFontPadding="false"
             android:text="@string/map_header_title"
-            android:textSize="16sp" />
+            android:textAllCaps="true" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnRefreshGps"
             style="@style/VoltPrimaryButtonStyle"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:minHeight="40dp"
-            android:paddingHorizontal="14dp"
+            android:layout_height="@dimen/fp_touch_target_min"
+            android:minHeight="@dimen/fp_touch_target_min"
+            android:paddingHorizontal="16dp"
             android:text="@string/map_btn_locate" />
     </LinearLayout>
 
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="@dimen/fp_hairline"
-        android:background="@color/fp_rule_hairline" />
-
-    <!-- SupportMapFragment mengisi sisa ruang tengah (Praktek_11 Sec 06) -->
-    <androidx.fragment.app.FragmentContainerView
-        android:id="@+id/mapFragment"
-        android:name="com.google.android.gms.maps.SupportMapFragment"
+    <!-- SupportMapFragment inside rounded 20dp tonal container -->
+    <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1" />
+        android:layout_marginHorizontal="@dimen/fp_screen_margin"
+        android:layout_weight="1"
+        android:background="@drawable/bg_card_tonal"
+        android:clipToOutline="true">
 
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="@dimen/fp_hairline"
-        android:background="@color/fp_rule_hairline" />
+        <androidx.fragment.app.FragmentContainerView
+            android:id="@+id/mapFragment"
+            android:name="com.google.android.gms.maps.SupportMapFragment"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+    </FrameLayout>
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/fp_surface_card"
+        android:layout_marginHorizontal="@dimen/fp_screen_margin"
+        android:layout_marginVertical="14dp"
+        android:background="@drawable/bg_card_tonal"
         android:orientation="vertical"
-        android:padding="@dimen/fp_screen_margin">
+        android:padding="@dimen/fp_card_padding">
 
         <TextView
             style="@style/TextAppearance.FitPulse.Meta"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/map_status_label"
-            android:textColor="@color/fp_accent_amber" />
+            android:fontFamily="@font/archivo_semibold"
+            android:text="@string/map_status_label" />
 
         <TextView
             android:id="@+id/tvMapStatus"
@@ -86,7 +86,8 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
             android:fontFeatureSettings="tnum"
-            android:text="@string/map_status_waiting" />
+            android:text="@string/map_status_waiting"
+            android:textColor="@color/fp_text_ivory" />
     </LinearLayout>
 
 </LinearLayout>

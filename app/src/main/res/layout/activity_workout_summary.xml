@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/summaryRoot"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/fp_bg_obsidian"
+    android:clipToPadding="false"
     android:fillViewport="true">
 
     <LinearLayout
@@ -11,58 +12,75 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="@dimen/fp_screen_margin">
+        android:paddingHorizontal="@dimen/fp_screen_margin"
+        android:paddingTop="20dp"
+        android:paddingBottom="24dp">
 
-        <TextView
-            style="@style/TextAppearance.FitPulse.Meta"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/summary_badge_completed" />
-
-        <TextView
-            android:id="@+id/tvSummaryWorkoutCode"
-            style="@style/TextAppearance.FitPulse.DisplayHero"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:includeFontPadding="false" />
-
-        <TextView
-            android:id="@+id/tvSummaryWorkoutTitle"
-            style="@style/TextAppearance.FitPulse.CompactLabel"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:textSize="15sp" />
-
-        <TextView
-            android:id="@+id/tvSummaryTimestamp"
-            style="@style/TextAppearance.FitPulse.Meta"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="2dp"
-            android:fontFeatureSettings="tnum" />
-
-        <!-- Open 2x2 Architectural Summary Matrix (Divided by 1dp Hairlines, Zero Rounded Card) -->
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="@dimen/fp_datum_rule"
-            android:layout_marginTop="24dp"
-            android:background="@color/fp_rule_hairline" />
-
+        <!-- 1. Dark 24dp Completed Session Hero Card -->
         <LinearLayout
+            android:id="@+id/cardSummaryHero"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:background="@drawable/bg_hero"
+            android:orientation="vertical"
+            android:padding="@dimen/fp_hero_padding">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/archivo_bold"
+                android:letterSpacing="0.06"
+                android:text="@string/summary_badge_completed"
+                android:textAllCaps="true"
+                android:textColor="@color/fp_volt_fill"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/tvSummaryWorkoutCode"
+                style="@style/TextAppearance.FitPulse.DisplayHero"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:includeFontPadding="false" />
+
+            <TextView
+                android:id="@+id/tvSummaryWorkoutTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:fontFamily="@font/archivo_medium"
+                android:textColor="@color/fp_on_hero_secondary"
+                android:textSize="15sp" />
+
+            <TextView
+                android:id="@+id/tvSummaryTimestamp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:fontFamily="@font/archivo_regular"
+                android:fontFeatureSettings="tnum"
+                android:textColor="@color/fp_on_hero_muted"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <!-- 2. 2x2 Tonal 20dp Stat Cards -->
+        <LinearLayout
+            android:id="@+id/rowSummaryStatsTop"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/fp_card_gap"
+            android:baselineAligned="false"
             android:orientation="horizontal"
             android:weightSum="2">
 
             <LinearLayout
                 android:layout_width="0dp"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
+                android:layout_marginEnd="6dp"
                 android:layout_weight="1"
+                android:background="@drawable/bg_card_tonal"
                 android:orientation="vertical"
-                android:paddingVertical="18dp"
-                android:paddingEnd="12dp">
+                android:padding="@dimen/fp_card_padding">
 
                 <TextView
                     style="@style/TextAppearance.FitPulse.Meta"
@@ -75,21 +93,18 @@
                     style="@style/TextAppearance.FitPulse.StatLarge"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp" />
+                    android:layout_marginTop="4dp"
+                    android:includeFontPadding="false" />
             </LinearLayout>
-
-            <View
-                android:layout_width="@dimen/fp_hairline"
-                android:layout_height="match_parent"
-                android:background="@color/fp_rule_hairline" />
 
             <LinearLayout
                 android:layout_width="0dp"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
+                android:layout_marginStart="6dp"
                 android:layout_weight="1"
+                android:background="@drawable/bg_card_tonal"
                 android:orientation="vertical"
-                android:paddingVertical="18dp"
-                android:paddingStart="16dp">
+                android:padding="@dimen/fp_card_padding">
 
                 <TextView
                     style="@style/TextAppearance.FitPulse.Meta"
@@ -102,28 +117,28 @@
                     style="@style/TextAppearance.FitPulse.StatLarge"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp" />
+                    android:layout_marginTop="4dp"
+                    android:includeFontPadding="false" />
             </LinearLayout>
         </LinearLayout>
 
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="@dimen/fp_hairline"
-            android:background="@color/fp_rule_hairline" />
-
         <LinearLayout
+            android:id="@+id/rowSummaryStatsBottom"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/fp_card_gap"
+            android:baselineAligned="false"
             android:orientation="horizontal"
             android:weightSum="2">
 
             <LinearLayout
                 android:layout_width="0dp"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
+                android:layout_marginEnd="6dp"
                 android:layout_weight="1"
+                android:background="@drawable/bg_card_tonal"
                 android:orientation="vertical"
-                android:paddingVertical="18dp"
-                android:paddingEnd="12dp">
+                android:padding="@dimen/fp_card_padding">
 
                 <TextView
                     style="@style/TextAppearance.FitPulse.Meta"
@@ -136,21 +151,18 @@
                     style="@style/TextAppearance.FitPulse.StatLarge"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp" />
+                    android:layout_marginTop="4dp"
+                    android:includeFontPadding="false" />
             </LinearLayout>
-
-            <View
-                android:layout_width="@dimen/fp_hairline"
-                android:layout_height="match_parent"
-                android:background="@color/fp_rule_hairline" />
 
             <LinearLayout
                 android:layout_width="0dp"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
+                android:layout_marginStart="6dp"
                 android:layout_weight="1"
+                android:background="@drawable/bg_card_tonal"
                 android:orientation="vertical"
-                android:paddingVertical="18dp"
-                android:paddingStart="16dp">
+                android:padding="@dimen/fp_card_padding">
 
                 <TextView
                     style="@style/TextAppearance.FitPulse.Meta"
@@ -163,15 +175,11 @@
                     style="@style/TextAppearance.FitPulse.StatLarge"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
+                    android:layout_marginTop="4dp"
+                    android:includeFontPadding="false"
                     android:textColor="@color/fp_accent_volt" />
             </LinearLayout>
         </LinearLayout>
-
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="@dimen/fp_hairline"
-            android:background="@color/fp_rule_hairline" />
 
         <View
             android:layout_width="match_parent"
@@ -182,7 +190,7 @@
             android:id="@+id/btnShareSummary"
             style="@style/EditorialOutlineButtonStyle"
             android:layout_width="match_parent"
-            android:layout_height="50dp"
+            android:layout_height="@dimen/fp_button_height"
             android:layout_marginTop="@dimen/fp_section_gap"
             android:text="@string/summary_btn_share" />
 
@@ -190,9 +198,9 @@
             android:id="@+id/btnDoneSummary"
             style="@style/VoltPrimaryButtonStyle"
             android:layout_width="match_parent"
-            android:layout_height="52dp"
+            android:layout_height="@dimen/fp_button_height"
             android:layout_marginTop="10dp"
             android:text="@string/summary_btn_done" />
 
     </LinearLayout>
-</ScrollView>
+</androidx.core.widget.NestedScrollView>
