@@ -85,16 +85,4 @@ object ProfileValidator {
             calculatedBmi = calculateBmi(weight, height)
         )
     }
-
-    fun bodySpForSize(sizeKey: String): Float = when (sizeKey) {
-        SettingsManager.SIZE_SMALL -> 12f
-        SettingsManager.SIZE_LARGE -> 17f
-        else -> 14f
-    }
-
-    fun titleSpForSize(sizeKey: String): Float = when (sizeKey) {
-        SettingsManager.SIZE_SMALL -> 18f
-        SettingsManager.SIZE_LARGE -> 25f
-        else -> 21f
-    }
 }

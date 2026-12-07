@@ -25,21 +25,11 @@ class SettingsManager(context: Context) {
         prefs.edit().putString(KEY_THEME, theme).apply()
     }
 
-    fun getTextSize(): String = prefs.getString(KEY_TEXT_SIZE, SIZE_MEDIUM) ?: SIZE_MEDIUM
-
-    fun setTextSize(size: String) {
-        prefs.edit().putString(KEY_TEXT_SIZE, size).apply()
-    }
-
     fun isReminderEnabled(): Boolean = prefs.getBoolean(KEY_REMINDER, false)
 
     fun setReminderEnabled(enabled: Boolean) {
         prefs.edit().putBoolean(KEY_REMINDER, enabled).apply()
     }
-
-    fun bodyTextSizeSp(): Float = ProfileValidator.bodySpForSize(getTextSize())
-
-    fun titleTextSizeSp(): Float = ProfileValidator.titleSpForSize(getTextSize())
 
     fun buildActiveSummary(context: Context): String {
         val langLabel = context.getString(
@@ -48,13 +38,6 @@ class SettingsManager(context: Context) {
         val themeLabel = context.getString(
             if (getTheme() == THEME_DARK) R.string.settings_short_dark else R.string.settings_short_light
         )
-        val sizeLabel = context.getString(
-            when (getTextSize()) {
-                SIZE_SMALL -> R.string.settings_size_small
-                SIZE_LARGE -> R.string.settings_size_large
-                else -> R.string.settings_size_medium
-            }
-        )
         val reminderLabel = context.getString(
             if (isReminderEnabled()) R.string.settings_short_on else R.string.settings_short_off
         )
@@ -62,10 +45,13 @@ class SettingsManager(context: Context) {
             R.string.settings_summary_format,
             langLabel,
             themeLabel,
-            sizeLabel,
+            getStringOrDefaultSize(context),
             reminderLabel
         )
     }
+
+    private fun getStringOrDefaultSize(context: Context): String =
+        context.getString(R.string.settings_size_medium)
 
     fun resetSettings() {
         prefs.edit().clear().apply()
@@ -76,7 +62,6 @@ class SettingsManager(context: Context) {
 
         const val KEY_LANGUAGE = "language"
         const val KEY_THEME = "theme"
-        const val KEY_TEXT_SIZE = "text_size"
         const val KEY_REMINDER = "notifikasi"
 
         const val LANG_ID = "id"
@@ -84,10 +69,6 @@ class SettingsManager(context: Context) {
 
         const val THEME_DARK = "dark"
         const val THEME_LIGHT = "light"
-
-        const val SIZE_SMALL = "small"
-        const val SIZE_MEDIUM = "medium"
-        const val SIZE_LARGE = "large"
 
         /**
          * Menerapkan tema dan bahasa secara idempoten agar bebas infinite recreate loop (Praktek_7).

@@ -48,11 +48,4 @@ class ProfileAndSettingsLogicTest {
         assertEquals("Raka Pratama", valid.cleanName)
         assertEquals(23.0, valid.calculatedBmi!!, 0.01)
     }
-
-    @Test
-    fun `text size scale maps small medium and large to distinct sp values`() {
-        assertEquals(12f, ProfileValidator.bodySpForSize(SettingsManager.SIZE_SMALL), 0.01f)
-        assertEquals(14f, ProfileValidator.bodySpForSize(SettingsManager.SIZE_MEDIUM), 0.01f)
-        assertEquals(17f, ProfileValidator.bodySpForSize(SettingsManager.SIZE_LARGE), 0.01f)
-    }
 }

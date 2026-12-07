@@ -2,7 +2,6 @@ package com.example.fitpulsearena
 
 import android.content.Intent
 import android.os.Bundle
-import android.util.TypedValue
 import android.view.View
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
@@ -48,7 +47,6 @@ class ProfileFragment : Fragment(R.layout.fragment_profile) {
 
         renderProfileHeaderAndTiles(profilePrefs)
         renderSettingsRows(settings)
-        applyDynamicTextScale(settings)
 
         // Observe Level & XP for Header Bar (400ms Count-Up + Smooth XP Bar Fill)
         viewLifecycleOwner.lifecycleScope.launch {
@@ -202,58 +200,6 @@ class ProfileFragment : Fragment(R.layout.fragment_profile) {
                 .show()
         }
 
-        binding.rowTheme.setOnClickListener {
-            val themes = arrayOf(
-                getString(R.string.settings_theme_dark),
-                getString(R.string.settings_theme_light)
-            )
-            val currentIdx = if (settings.getTheme() == SettingsManager.THEME_LIGHT) 1 else 0
-            MaterialAlertDialogBuilder(ctx)
-                .setTitle(R.string.profile_dialog_theme_title)
-                .setSingleChoiceItems(themes, currentIdx) { dialog, which ->
-                    val targetTheme = if (which == 1) {
-                        SettingsManager.THEME_LIGHT
-                    } else {
-                        SettingsManager.THEME_DARK
-                    }
-                    dialog.dismiss()
-                    if (settings.getTheme() != targetTheme) {
-                        settings.setTheme(targetTheme)
-                        SettingsManager.applyAppThemeAndLocale(ctx)
-                    }
-                }
-                .setNegativeButton(R.string.btn_cancel, null)
-                .show()
-        }
-
-        binding.rowTextSize.setOnClickListener {
-            val sizes = arrayOf(
-                getString(R.string.settings_size_small),
-                getString(R.string.settings_size_medium),
-                getString(R.string.settings_size_large)
-            )
-            val currentIdx = when (settings.getTextSize()) {
-                SettingsManager.SIZE_SMALL -> 0
-                SettingsManager.SIZE_LARGE -> 2
-                else -> 1
-            }
-            MaterialAlertDialogBuilder(ctx)
-                .setTitle(R.string.profile_dialog_text_size_title)
-                .setSingleChoiceItems(sizes, currentIdx) { dialog, which ->
-                    val targetSize = when (which) {
-                        0 -> SettingsManager.SIZE_SMALL
-                        2 -> SettingsManager.SIZE_LARGE
-                        else -> SettingsManager.SIZE_MEDIUM
-                    }
-                    settings.setTextSize(targetSize)
-                    renderSettingsRows(settings)
-                    applyDynamicTextScale(settings)
-                    dialog.dismiss()
-                }
-                .setNegativeButton(R.string.btn_cancel, null)
-                .show()
-        }
-
         binding.swWorkoutReminder.setOnCheckedChangeListener { _, isChecked ->
             if (settings.isReminderEnabled() != isChecked) {
                 settings.setReminderEnabled(isChecked)
@@ -288,7 +234,6 @@ class ProfileFragment : Fragment(R.layout.fragment_profile) {
         super.onResume()
         val settings = SettingsManager(requireContext())
         renderSettingsRows(settings)
-        applyDynamicTextScale(settings)
     }
 
     private fun showEditProfileDialog(profilePrefs: ProfilePrefsManager) {
@@ -444,28 +389,7 @@ class ProfileFragment : Fragment(R.layout.fragment_profile) {
         } else {
             "${getString(R.string.settings_lang_id)} ›"
         }
-        binding.tvThemeValue.text = if (!isDark) {
-            "${getString(R.string.settings_short_light)} ›"
-        } else {
-            "${getString(R.string.settings_short_dark)} ›"
-        }
-        binding.tvTextSizeValue.text = when (settings.getTextSize()) {
-            SettingsManager.SIZE_SMALL -> "${getString(R.string.settings_size_small)} ›"
-            SettingsManager.SIZE_LARGE -> "${getString(R.string.settings_size_large)} ›"
-            else -> "${getString(R.string.settings_size_medium)} ›"
-        }
         binding.swWorkoutReminder.isChecked = settings.isReminderEnabled()
-    }
-
-    private fun applyDynamicTextScale(settings: SettingsManager) {
-        binding.tvProfileAthleteName.setTextSize(
-            TypedValue.COMPLEX_UNIT_SP,
-            settings.titleTextSizeSp() + 11f
-        )
-        binding.tvProfileLevelXp.setTextSize(
-            TypedValue.COMPLEX_UNIT_SP,
-            settings.bodyTextSizeSp()
-        )
     }
 
     override fun onDestroyView() {

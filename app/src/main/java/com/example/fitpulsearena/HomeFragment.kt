@@ -2,7 +2,6 @@ package com.example.fitpulsearena
 
 import android.graphics.Typeface
 import android.os.Bundle
-import android.util.TypedValue
 import android.view.View
 import android.widget.TextView
 import androidx.core.content.ContextCompat
@@ -189,14 +188,12 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
         super.onResume()
         val ctx = requireContext()
         val profilePrefs = ProfilePrefsManager(ctx)
-        val settings = SettingsManager(ctx)
         val goal = profilePrefs.getWeeklyGoal().coerceAtLeast(1)
 
         binding.tvGreeting.text = getString(
             R.string.greeting_named_format,
             profilePrefs.getName()
         )
-        binding.tvGreeting.setTextSize(TypedValue.COMPLEX_UNIT_SP, settings.bodyTextSizeSp())
         updateWeeklySummaryUi(latestWeeklySessionsCount, goal)
     }
 
